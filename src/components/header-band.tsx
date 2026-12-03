@@ -34,7 +34,7 @@ export function PageHeaderBand({
 }) {
   return (
     <HeaderBand>
-      <Container className="py-[var(--section-py)]">
+      <Container className="py-16 md:py-24">
         {label ? (
           <p className="text-[14px] font-semibold text-label-on-dark">
             {label}
@@ -42,7 +42,7 @@ export function PageHeaderBand({
         ) : null}
         <h1
           className={cn(
-            "mt-3 text-[clamp(36px,3.2vw,64px)] leading-[1.12] font-semibold tracking-[-0.02em] text-white",
+            "mt-3 text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[48px]",
             !label && "mt-0",
             titleClassName
           )}
@@ -50,7 +50,7 @@ export function PageHeaderBand({
           {title}
         </h1>
         {subline ? (
-          <p className="mt-4 max-w-[56ch] text-[clamp(18px,1.2vw,22px)] leading-[1.55] text-muted-on-dark">
+          <p className="mt-4 max-w-[720px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px]">
             {subline}
           </p>
         ) : null}

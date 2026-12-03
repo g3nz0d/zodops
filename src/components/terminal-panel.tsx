@@ -60,7 +60,7 @@ export function TerminalPanel({
         showStats ? "bg-white" : "bg-ink"
       )}
     >
-      <div className="bg-ink px-6 pt-5 pb-6">
+      <div className="bg-ink px-5 pt-5 pb-6">
         <div className="mb-4 flex items-center gap-2">
           <span className="size-[10px] rounded-full bg-[#ff5f57]" />
           <span className="size-[10px] rounded-full bg-[#febc2e]" />
@@ -70,7 +70,7 @@ export function TerminalPanel({
             {title}
           </span>
         </div>
-        <pre className="overflow-x-auto font-mono text-[12.5px] leading-[1.8]">
+        <pre className="overflow-x-auto font-mono text-[12px] leading-[1.8]">
           {lines.map((line, index) => (
             <div key={`${line.text}-${index}`} className={kindClass[line.kind]}>
               {line.text || "\u00A0"}

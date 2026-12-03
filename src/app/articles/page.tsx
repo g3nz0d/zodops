@@ -20,7 +20,7 @@ export default function ArticlesPage() {
         subline="Implementation-level guides for securing cloud, data and agents."
       />
 
-      <section className="py-[var(--section-py)]">
+      <section className="py-16 md:py-24">
         <Container>
           <Suspense
             fallback={

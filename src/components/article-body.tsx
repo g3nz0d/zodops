@@ -13,7 +13,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
           return (
             <p
               key={index}
-              className="text-[18px] leading-[1.75] text-prose"
+              className="text-[17px] leading-[1.75] text-prose"
             >
               <InlineCopy text={block.text} />
             </p>
@@ -37,7 +37,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
           return (
             <ul
               key={index}
-              className="space-y-2 pl-5 text-[18px] leading-[1.75] text-prose"
+              className="space-y-2 pl-5 text-[17px] leading-[1.75] text-prose"
             >
               {block.items.map((item) => (
                 <li key={item} className="list-disc marker:text-brand">

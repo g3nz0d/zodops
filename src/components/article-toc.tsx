@@ -9,10 +9,12 @@ import { cn } from "@/lib/utils"
 export function ArticleToc({
   blocks,
   label = "ON THIS PAGE",
+  className,
 }: {
   blocks: Block[]
   topic?: Topic
   label?: string
+  className?: string
 }) {
   const headings = useMemo(
     () =>
@@ -63,7 +65,7 @@ export function ArticleToc({
   return (
     <aside
       aria-label="Table of contents"
-      className="hidden lg:sticky lg:top-8 lg:block lg:self-start"
+      className={cn("hidden lg:sticky lg:top-8 lg:block lg:self-start", className)}
     >
       <p className="text-[13px] font-bold tracking-[0.08em] text-meta uppercase">
         {label}

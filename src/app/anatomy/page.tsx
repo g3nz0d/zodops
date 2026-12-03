@@ -44,10 +44,10 @@ export default function AnatomyPage() {
         subline="Teardowns of real configurations. What they grant, and the line you'd change. Not tutorials."
       />
 
-      <section className="py-[var(--section-py)]">
+      <section className="py-16 md:py-24">
         <Container>
           {items.length > 0 ? (
-            <div className="grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-2 3xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {items.map((item) => {
                 const topic = primaryAnatomyTopic(item)
                 const miss = item.glance.find(
@@ -59,7 +59,7 @@ export default function AnatomyPage() {
                       href={`/anatomy/${item.slug}/`}
                       className="card-hover flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
-                      <div className="overflow-x-auto bg-ink px-[var(--card-pad)] py-6 font-mono text-[14px] leading-[1.8]">
+                      <div className="overflow-x-auto bg-ink px-8 py-6 font-mono text-[14px] leading-[1.8]">
                         <div className="whitespace-nowrap text-[#5B6B82]">
                           {item.configSnippet.comment}
                         </div>
@@ -73,7 +73,7 @@ export default function AnatomyPage() {
                         </div>
                       </div>
 
-                      <div className="flex flex-1 flex-col p-[var(--card-pad)]">
+                      <div className="flex flex-1 flex-col p-8">
                         <p className="text-[13px] font-semibold text-brand">
                           {anatomyStackLabel[item.stack]} · {topic.label} ·{" "}
                           {item.minutes} min

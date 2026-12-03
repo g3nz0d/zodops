@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-[var(--section-py)]">
+        <Container className="py-16 md:py-24">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -85,11 +85,11 @@ export default async function CaseStudyPage({ params }: Props) {
             </Link>
           </nav>
 
-          <h1 className="mt-4 max-w-[24ch] text-[clamp(36px,3.2vw,64px)] leading-[1.12] font-semibold tracking-[-0.02em] text-white">
+          <h1 className="mt-4 max-w-4xl text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[48px]">
             {study.title}
           </h1>
 
-          <p className="mt-4 max-w-[56ch] text-[clamp(18px,1.2vw,22px)] leading-[1.55] text-muted-on-dark">
+          <p className="mt-4 max-w-[720px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px]">
             {study.excerpt}
           </p>
 
@@ -101,36 +101,42 @@ export default async function CaseStudyPage({ params }: Props) {
         </Container>
       </HeaderBand>
 
-      <article className="py-[var(--section-py)]">
+      <article className="py-16 md:py-24">
         <Container>
-          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,72ch)_280px] lg:justify-between lg:gap-14">
-            <div className="min-w-0 max-w-[72ch]">
-              {study.glanceHeading ? (
-                <h2
-                  id={slugifyHeading(study.glanceHeading)}
-                  className="mb-4 scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand"
-                >
-                  {study.glanceHeading}
-                </h2>
-              ) : null}
-              <div className="mb-12">
-                <GlanceBox
-                  rows={study.glance}
-                  caption={
-                    study.glanceCaption ??
-                    "Case study summary: environment, role, tools, and timeline"
-                  }
-                />
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+            <div className="min-w-0 lg:col-span-8">
+              <div className="max-w-[72ch]">
+                {study.glanceHeading ? (
+                  <h2
+                    id={slugifyHeading(study.glanceHeading)}
+                    className="mb-4 scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand"
+                  >
+                    {study.glanceHeading}
+                  </h2>
+                ) : null}
+                <div className="mb-12">
+                  <GlanceBox
+                    rows={study.glance}
+                    caption={
+                      study.glanceCaption ??
+                      "Case study summary: environment, role, tools, and timeline"
+                    }
+                  />
+                </div>
+
+                <CaseStudyBody blocks={study.body} />
+
+                {study.related && study.related.length > 0 ? (
+                  <RelatedLinks links={study.related} />
+                ) : null}
               </div>
-
-              <CaseStudyBody blocks={study.body} />
-
-              {study.related && study.related.length > 0 ? (
-                <RelatedLinks links={study.related} />
-              ) : null}
             </div>
 
-            <ArticleToc blocks={tocBlocks} label="ON THIS PAGE" />
+            <ArticleToc
+              blocks={tocBlocks}
+              label="ON THIS PAGE"
+              className="lg:col-span-4"
+            />
           </div>
         </Container>
       </article>

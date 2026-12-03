@@ -24,7 +24,7 @@ export function TopicCard({
       <Link
         href={`/tech/${topic.slug}/`}
         className={cn(
-          "card-hover flex flex-col gap-4 rounded-[20px] bg-surface p-[var(--card-pad)] sm:flex-row sm:items-center sm:justify-between sm:gap-10"
+          "card-hover flex flex-col gap-4 rounded-[20px] bg-surface p-8 sm:flex-row sm:items-center sm:justify-between sm:gap-10"
         )}
       >
         <div className="min-w-0">
@@ -46,7 +46,7 @@ export function TopicCard({
   return (
     <Link
       href={`/tech/${topic.slug}/`}
-      className="card-hover flex min-h-[148px] flex-col rounded-[20px] bg-surface p-[var(--card-pad)]"
+      className="card-hover flex min-h-[148px] flex-col rounded-[20px] bg-surface p-8"
     >
       <h3 className="text-[18px] font-semibold tracking-tight text-ink">
         {topic.name}

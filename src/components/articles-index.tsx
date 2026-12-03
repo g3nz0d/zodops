@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 
 import {
   firstSentence,
-  formatDate,
+  formatShortDate,
   getTopic,
   publishedArticles,
   topicBySlug,
@@ -48,13 +48,13 @@ export function ArticlesIndex() {
           onClick={() => selectTopic("all")}
           aria-pressed={activeTopic === "all"}
           className={cn(
-            "rounded-full border px-[18px] py-2 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+            "rounded-full border px-4 py-[9px] text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
             activeTopic === "all"
               ? "border-ink bg-ink text-white"
-              : "border-line bg-white text-body hover:border-ink/40 hover:text-ink"
+              : "border-[#DCE2EA] bg-white text-body hover:border-ink/40 hover:text-ink"
           )}
         >
-          All ({publishedArticles.length})
+          All {publishedArticles.length}
         </button>
         {activeTopics.map((topic) => {
           const isActive = activeTopic === topic.slug
@@ -66,43 +66,48 @@ export function ArticlesIndex() {
               onClick={() => selectTopic(topic.slug)}
               aria-pressed={isActive}
               className={cn(
-                "rounded-full border px-[18px] py-2 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                "rounded-full border px-4 py-[9px] text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
                 isActive
                   ? "border-ink bg-ink text-white"
-                  : "border-line bg-white text-body hover:border-ink/40 hover:text-ink"
+                  : "border-[#DCE2EA] bg-white text-body hover:border-ink/40 hover:text-ink"
               )}
             >
-              {topic.label} ({count})
+              {topic.label} {count}
             </button>
           )
         })}
       </div>
 
       {articles.length > 0 ? (
-        <div className="mt-10 grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-3 3xl:grid-cols-4">
+        <div className="mt-10 border-t border-line">
           {articles.map((article) => {
             const topic = topicBySlug(article.topic)
             return (
-              <article key={article.slug} className="h-full min-w-0">
-                <Link
-                  href={`/articles/${article.slug}/`}
-                  className="card-hover flex h-full flex-col rounded-[20px] bg-white p-[var(--card-pad)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              <Link
+                key={article.slug}
+                href={`/articles/${article.slug}/`}
+                className="group flex flex-col gap-2 border-b border-line px-4 py-[26px] transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:flex-row md:items-baseline md:gap-6"
+              >
+                <time
+                  dateTime={article.date}
+                  className="shrink-0 font-mono text-[13px] text-meta md:w-[120px]"
                 >
-                  <p className="text-[13px] font-medium text-meta">
-                    {formatDate(article.date)} · {topic.label} ·{" "}
-                    {article.minutes} min
-                  </p>
-                  <h2 className="mt-3 text-[21px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink">
+                  {formatShortDate(article.date)}
+                </time>
+
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-[21px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-brand">
                     {article.title}
                   </h2>
-                  <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-body">
+                  <p className="mt-1.5 text-[16px] leading-[1.6] text-body">
                     {firstSentence(article.excerpt)}
                   </p>
-                  <span className="mt-6 text-[14px] font-semibold text-brand">
-                    Read →
-                  </span>
-                </Link>
-              </article>
+                </div>
+
+                <span className="shrink-0 text-[14px] text-meta md:w-[200px] md:text-right">
+                  {topic.label} · {article.minutes} min
+                </span>
+              </Link>
             )
           })}
         </div>
@@ -112,9 +117,9 @@ export function ArticlesIndex() {
         </p>
       )}
 
-      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-line bg-surface p-[var(--card-pad)] sm:flex-row sm:items-center">
+      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[18px] border border-line bg-surface px-7 py-6 sm:flex-row sm:items-center">
         <p className="text-[15px] leading-relaxed text-body">
-          Want new write-ups when they drop?
+          Get new articles in your feed reader.
         </p>
         <a
           href="/rss.xml"
