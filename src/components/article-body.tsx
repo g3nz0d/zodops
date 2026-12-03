@@ -3,6 +3,7 @@ import { InlineCopy } from "@/components/inline-copy"
 import { TableBlock } from "@/components/table-block"
 import type { Block } from "@/lib/content"
 import { slugifyHeading } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
 export function ArticleBody({ blocks }: { blocks: Block[] }) {
   return (
@@ -12,7 +13,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
           return (
             <p
               key={index}
-              className="text-[16.5px] leading-[1.75] text-foreground/85"
+              className="text-[18px] leading-[1.75] text-prose"
             >
               <InlineCopy text={block.text} />
             </p>
@@ -23,7 +24,10 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
             <h2
               key={index}
               id={slugifyHeading(block.text)}
-              className="pt-4 text-xl font-semibold tracking-tight text-foreground scroll-mt-24"
+              className={cn(
+                "scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand",
+                index === 0 ? "mt-0" : "!mt-12"
+              )}
             >
               {block.text}
             </h2>
@@ -33,7 +37,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
           return (
             <ul
               key={index}
-              className="space-y-2 pl-5 text-[16.5px] leading-[1.75] text-foreground/85"
+              className="space-y-2 pl-5 text-[18px] leading-[1.75] text-prose"
             >
               {block.items.map((item) => (
                 <li key={item} className="list-disc marker:text-brand">

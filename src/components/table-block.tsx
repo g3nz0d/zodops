@@ -1,11 +1,6 @@
 import { InlineCopy } from "@/components/inline-copy"
 import { cn } from "@/lib/utils"
 
-/**
- * Two-line titles (short labels) should sit on one line.
- * Longer titles that would wrap to three or more lines keep wrapping
- * so wide tables still fit the column.
- */
 const TWO_LINE_TITLE = 34
 
 function keepOnOneLine(text: string): boolean {
@@ -22,28 +17,23 @@ export function TableBlock({
   rows: string[][]
   compact?: boolean
 }) {
-  const visibleRows = rows.filter((row) => row.some((cell) => cell.trim() !== ""))
+  const visibleRows = rows.filter((row) =>
+    row.some((cell) => cell.trim() !== "")
+  )
 
   return (
-    <div
-      className={cn(
-        "overflow-x-auto rounded-xl border border-brand",
-        compact && "bg-brand/5"
-      )}
-    >
-      <table className="w-full border-collapse text-left text-[13.5px]">
+    <div className="overflow-x-auto rounded-[14px] border border-line bg-white">
+      <table className="w-full border-collapse text-left text-[14px]">
         <thead>
-          <tr className={compact ? undefined : "bg-brand/5"}>
+          <tr className="bg-surface">
             {headers.map((header, index) => (
               <th
                 key={index}
                 className={cn(
-                  "px-4 font-semibold tracking-[0.02em] text-foreground",
+                  "px-4 py-[14px] text-[13px] font-semibold text-body",
                   keepOnOneLine(header) && "whitespace-nowrap",
-                  compact
-                    ? "whitespace-nowrap py-2.5 text-[12px]"
-                    : "border-b border-brand/30 py-3",
-                  compact && visibleRows.length > 0 && "border-b border-brand/30"
+                  visibleRows.length > 0 && "border-b border-line",
+                  compact && "py-2.5 text-[12.5px]"
                 )}
               >
                 {header}
@@ -54,25 +44,20 @@ export function TableBlock({
         {visibleRows.length > 0 ? (
           <tbody>
             {visibleRows.map((row, rowIndex) => (
-              <tr
-                key={rowIndex}
-                className={
-                  !compact && rowIndex % 2 === 1 ? "bg-muted/40" : undefined
-                }
-              >
+              <tr key={rowIndex}>
                 {row.map((cell, cellIndex) => (
                   <td
                     key={cellIndex}
                     className={cn(
-                      "px-4 py-3 leading-relaxed text-foreground/85",
+                      "px-4 py-[14px] leading-relaxed text-prose",
                       rowIndex !== visibleRows.length - 1 &&
-                        "border-b border-border",
+                        "border-b border-line",
                       cellIndex === 0 &&
                         keepOnOneLine(cell) &&
                         "whitespace-nowrap"
                     )}
                   >
-                    <InlineCopy text={cell} />
+                    <InlineCopy text={cell} inTable />
                   </td>
                 ))}
               </tr>

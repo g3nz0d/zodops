@@ -15,18 +15,18 @@ export function CodeBlock({
   return (
     <div>
       {changed.size > 0 ? (
-        <p className="mb-2 text-[13.5px] leading-relaxed text-muted-foreground">
+        <p className="mb-2 text-[14px] leading-relaxed text-meta">
           <span className="font-medium text-[#ED7014]">Orange</span>{" "}
           {changedNote ?? "marks what changed from the config above."}
         </p>
       ) : null}
-      <figure className="overflow-hidden rounded-xl border border-brand bg-navy">
+      <figure className="overflow-hidden rounded-[14px] border border-line bg-ink">
         {caption ? (
-          <figcaption className="border-b border-white/8 px-4 py-2 font-mono text-[11px] text-white/50">
+          <figcaption className="border-b border-white/[0.08] px-4 py-2.5 font-mono text-[12px] text-faint-on-dark">
             {caption}
           </figcaption>
         ) : null}
-        <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-navy-foreground">
+        <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7] text-navy-foreground">
           {changed.size === 0
             ? code
             : lines.map((line, index) => (

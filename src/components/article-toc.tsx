@@ -1,64 +1,93 @@
-import Link from "next/link"
+"use client"
+
+import { useEffect, useMemo, useState } from "react"
 
 import type { Block, Topic } from "@/lib/content"
 import { slugifyHeading } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
 export function ArticleToc({
   blocks,
-  topic,
-  label = "In this article",
+  label = "ON THIS PAGE",
 }: {
   blocks: Block[]
-  topic: Topic
+  topic?: Topic
   label?: string
 }) {
-  const headings = blocks.filter(
-    (block): block is { type: "h2"; text: string } => block.type === "h2"
+  const headings = useMemo(
+    () =>
+      blocks
+        .filter(
+          (block): block is { type: "h2"; text: string } => block.type === "h2"
+        )
+        .map((block) => ({
+          id: slugifyHeading(block.text),
+          text: block.text,
+        })),
+    [blocks]
   )
 
-  return (
-    <aside className="lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-xl border border-brand bg-[#f8f9fb] p-5">
-        {headings.length > 0 ? (
-          <>
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-              {label}
-            </p>
-            <nav className="mt-3 space-y-2.5">
-              {headings.map((heading) => (
-                <a
-                  key={heading.text}
-                  href={`#${slugifyHeading(heading.text)}`}
-                  className="block text-[13.5px] leading-snug text-foreground/80 hover:text-brand"
-                >
-                  {heading.text}
-                </a>
-              ))}
-            </nav>
-            <div className="mt-5 border-t border-border pt-5">
-              <TopicLink topic={topic} />
-            </div>
-          </>
-        ) : (
-          <TopicLink topic={topic} />
-        )}
-      </div>
-    </aside>
-  )
-}
+  const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "")
 
-function TopicLink({ topic }: { topic: Topic }) {
+  useEffect(() => {
+    if (headings.length === 0) return
+
+    const elements = headings
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null)
+
+    if (elements.length === 0) return
+
+    function updateActive() {
+      const scrollY = window.scrollY + 120
+      let current = elements[0].id
+      for (const el of elements) {
+        if (el.offsetTop <= scrollY) {
+          current = el.id
+        } else {
+          break
+        }
+      }
+      setActiveId(current)
+    }
+
+    updateActive()
+    window.addEventListener("scroll", updateActive, { passive: true })
+    return () => window.removeEventListener("scroll", updateActive)
+  }, [headings])
+
+  if (headings.length === 0) {
+    return null
+  }
+
   return (
-    <>
-      <p className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-        Filed under
+    <aside
+      aria-label="Table of contents"
+      className="hidden lg:sticky lg:top-8 lg:block lg:self-start"
+    >
+      <p className="text-[13px] font-bold tracking-[0.08em] text-meta uppercase">
+        {label}
       </p>
-      <Link
-        href={`/tech/${topic.slug}/`}
-        className="mt-2 block text-[14px] font-medium text-brand hover:underline"
-      >
-        {topic.name} →
-      </Link>
-    </>
+      <nav className="mt-4 border-l-2 border-line">
+        {headings.map((heading) => {
+          const isActive = activeId === heading.id
+          return (
+            <a
+              key={heading.id}
+              href={`#${heading.id}`}
+              onClick={() => setActiveId(heading.id)}
+              className={cn(
+                "-ml-[2px] block border-l-2 py-1.5 pl-4 text-[15px] leading-snug transition-colors",
+                isActive
+                  ? "border-brand font-medium text-brand"
+                  : "border-transparent text-body hover:text-ink"
+              )}
+            >
+              {heading.text}
+            </a>
+          )
+        })}
+      </nav>
+    </aside>
   )
 }
