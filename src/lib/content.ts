@@ -230,6 +230,9 @@ export const articles: Article[] = [
       {
         type: "code",
         caption: "Model call telemetry record",
+        changedLines: [2, 3, 7],
+        changedNote:
+          "marks the caller identity, its scope, and the behavioral signals where misuse starts to show.",
         code: `{
   "identity": "svc-reporting@corp",      // person, agent, or automation — never shared
   "scope": ["read:tickets", "summarize"],
