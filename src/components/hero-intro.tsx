@@ -68,8 +68,8 @@ const scannerFindings = [
 
 export function AgentScannerCard() {
   return (
-    <div className="max-w-full overflow-hidden rounded-[18px] border border-[rgba(126,166,255,0.28)] bg-[rgba(7,12,22,0.85)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-      <div className="border-b border-white/[0.08] px-5 pt-6 pb-5 sm:px-[26px]">
+    <div className="max-w-full overflow-hidden rounded-[20px] border border-[rgba(126,166,255,0.28)] bg-[rgba(7,12,22,0.85)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
+      <div className="border-b border-white/[0.08] p-6 sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="pulse-dot shrink-0" aria-hidden="true" />
@@ -90,7 +90,7 @@ export function AgentScannerCard() {
         </p>
       </div>
 
-      <div className="px-5 pt-[18px] pb-[22px] sm:px-[26px]">
+      <div className="p-6 sm:p-8">
         <div className="overflow-x-auto font-mono text-[11px] leading-[1.9] sm:text-[12.5px]">
           <div className="text-[#7EB6FF]">$ scan ./mcp.json</div>
           <div className="mt-1 space-y-0.5">

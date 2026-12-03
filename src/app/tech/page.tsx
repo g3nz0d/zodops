@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { Container } from "@/components/container"
 import { PageHeaderBand } from "@/components/header-band"
 import { TopicCard } from "@/components/topic-card"
 import { topics } from "@/lib/content"
@@ -19,15 +20,17 @@ export default function TechPage() {
         title="Choose your front line."
         subline="Each topic pairs deep write-ups with battle-tested playbooks."
       />
-      <section className="container-page py-16">
-        <div className="space-y-5">
-          {lead ? <TopicCard topic={lead} featured /> : null}
-          <div className="grid gap-5 sm:grid-cols-2">
-            {rest.map((topic) => (
-              <TopicCard key={topic.slug} topic={topic} />
-            ))}
+      <section className="py-16 md:py-24">
+        <Container>
+          <div className="space-y-6">
+            {lead ? <TopicCard topic={lead} featured /> : null}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {rest.map((topic) => (
+                <TopicCard key={topic.slug} topic={topic} />
+              ))}
+            </div>
           </div>
-        </div>
+        </Container>
       </section>
     </>
   )

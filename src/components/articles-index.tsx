@@ -105,7 +105,7 @@ export function ArticlesIndex() {
               <Link
                 key={article.slug}
                 href={`/articles/${article.slug}/`}
-                className="group flex flex-col gap-2 border-b border-line px-4 py-[26px] transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:flex-row md:items-baseline md:gap-6"
+                className="group flex flex-col gap-2 border-b border-line py-[26px] transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:flex-row md:items-baseline md:gap-6"
               >
                 <div className="flex items-center justify-between gap-4 md:block md:w-[120px] md:shrink-0">
                   <time
@@ -143,7 +143,7 @@ export function ArticlesIndex() {
         </p>
       )}
 
-      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[18px] border border-line bg-surface px-7 py-6 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-line bg-surface p-8 sm:flex-row sm:items-center">
         <p className="text-[16px] font-medium text-ink">
           Get new articles in your feed reader.
         </p>

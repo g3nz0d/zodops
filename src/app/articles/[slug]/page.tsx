@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { ArticleBody } from "@/components/article-body"
 import { ArticleToc } from "@/components/article-toc"
+import { Container } from "@/components/container"
 import { HeaderBand } from "@/components/header-band"
 import {
   articles,
@@ -50,7 +51,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-[72px]">
+        <Container className="py-16 md:py-24">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -93,83 +94,85 @@ export default async function ArticlePage({ params }: Props) {
               </span>
             </p>
           </div>
-        </div>
+        </Container>
       </HeaderBand>
 
-      <article className="container-page py-14 sm:py-16">
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,700px)_minmax(240px,280px)] lg:justify-between lg:gap-[72px]">
-          <div className="min-w-0 max-w-[700px]">
-            <ArticleBody blocks={article.body} />
+      <article className="py-16 md:py-24">
+        <Container>
+          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-14">
+            <div className="min-w-0 max-w-[720px]">
+              <ArticleBody blocks={article.body} />
 
-            {article.sources && article.sources.length > 0 ? (
-              <div className="mt-12 border-t border-line pt-8">
-                <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
-                  Sources
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
-                  {article.sources.map((source) => (
-                    <li key={source.href} className="list-none">
-                      <a
-                        href={source.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-brand hover:underline"
-                      >
-                        {source.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+              {article.sources && article.sources.length > 0 ? (
+                <div className="mt-12 border-t border-line pt-8">
+                  <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
+                    Sources
+                  </h2>
+                  <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
+                    {article.sources.map((source) => (
+                      <li key={source.href} className="list-none">
+                        <a
+                          href={source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-brand hover:underline"
+                        >
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
-            <div className="mt-14 flex flex-col items-start gap-5 border-t border-line pt-10 sm:flex-row sm:items-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/zodi.jpg"
-                alt="Zodi Tagedini"
-                width={64}
-                height={64}
-                className="size-16 shrink-0 rounded-full object-cover object-top"
-              />
-              <div>
-                <p className="text-[17px] font-semibold text-ink">
-                  Written by Zodi Tagedini
-                </p>
-                <p className="mt-1 text-[15px] leading-relaxed text-body">
-                  Enterprise security architect and veteran. Thirteen years in
-                  cloud and data security.
-                </p>
-                <a
-                  href={site.linkedin}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mt-2.5 inline-block text-[14px] font-semibold text-brand hover:underline"
-                >
-                  Connect on LinkedIn →
-                </a>
+              <div className="mt-14 flex flex-col items-start gap-5 border-t border-line pt-10 sm:flex-row sm:items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/zodi.jpg"
+                  alt="Zodi Tagedini"
+                  width={64}
+                  height={64}
+                  className="size-16 shrink-0 rounded-full object-cover object-top"
+                />
+                <div>
+                  <p className="text-[17px] font-semibold text-ink">
+                    Written by Zodi Tagedini
+                  </p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-body">
+                    Enterprise security architect and veteran. Thirteen years in
+                    cloud and data security.
+                  </p>
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-2.5 inline-block text-[14px] font-semibold text-brand hover:underline"
+                  >
+                    Connect on LinkedIn →
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
 
-          <ArticleToc blocks={article.body} label="ON THIS PAGE" />
-        </div>
+            <ArticleToc blocks={article.body} label="ON THIS PAGE" />
+          </div>
+        </Container>
       </article>
 
       {keepReading.length > 0 ? (
-        <section className="border-t border-line-soft bg-surface py-16">
-          <div className="container-page">
+        <section className="border-t border-line-soft bg-surface py-16 md:py-24">
+          <Container>
             <h2 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-brand">
               Keep Reading
             </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
               {keepReading.map((item) => {
                 const itemTopic = topicBySlug(item.topic)
                 return (
-                  <article key={item.slug} className="h-full">
+                  <article key={item.slug} className="h-full min-w-0">
                     <Link
                       href={`/articles/${item.slug}/`}
-                      className="card-hover flex h-full flex-col rounded-[18px] bg-white p-[26px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      className="card-hover flex h-full flex-col rounded-[20px] bg-white p-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
                       <p className="text-[13px] font-medium text-meta">
                         {itemTopic.label} · {item.minutes} min
@@ -182,7 +185,7 @@ export default async function ArticlePage({ params }: Props) {
                 )
               })}
             </div>
-          </div>
+          </Container>
         </section>
       ) : null}
     </>

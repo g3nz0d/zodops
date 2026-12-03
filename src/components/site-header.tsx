@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, Rss, X } from "lucide-react"
 
+import { Container } from "@/components/container"
 import { GithubIcon } from "@/components/github-icon"
 import { Logo } from "@/components/logo"
 import { isAnatomyVisible } from "@/lib/anatomy"
@@ -72,7 +73,7 @@ export function HeaderNavGroup({ className }: { className?: string }) {
           })}
         </nav>
 
-        <div className="flex items-center gap-1 md:ml-6">
+        <div className="flex items-center gap-0.5 sm:gap-1 md:ml-6">
           <a
             href={site.github}
             target="_blank"
@@ -93,13 +94,13 @@ export function HeaderNavGroup({ className }: { className?: string }) {
             href={ctaHref}
             target="_blank"
             rel="noreferrer noopener"
-            className="ml-1.5 inline-flex items-center rounded-[9px] bg-brand px-3.5 py-[9px] text-[14px] leading-none font-semibold text-white transition-colors hover:bg-[#235bd4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light sm:px-4"
+            className="ml-1 inline-flex items-center rounded-[9px] bg-brand px-3 py-[9px] text-[14px] leading-none font-semibold text-white transition-colors hover:bg-[#235bd4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light sm:ml-1.5 sm:px-4"
           >
             {ctaLabel}
           </a>
           <button
             type="button"
-            className="ml-1 inline-flex size-9 items-center justify-center rounded-lg text-muted-on-dark transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light md:hidden"
+            className="ml-0.5 inline-flex size-9 items-center justify-center rounded-lg text-muted-on-dark transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -170,9 +171,9 @@ export function HeaderNavGroup({ className }: { className?: string }) {
 
 export function SiteHeader() {
   return (
-    <header className="container-page flex h-[76px] items-center justify-between gap-4">
+    <Container as="header" className="flex h-[76px] items-center justify-between gap-2 sm:gap-4">
       <HeaderLogoLink />
       <HeaderNavGroup />
-    </header>
+    </Container>
   )
 }

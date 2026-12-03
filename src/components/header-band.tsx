@@ -1,10 +1,7 @@
 import type { ReactNode } from "react"
 
-import {
-  HeaderLogoLink,
-  HeaderNavGroup,
-  SiteHeader,
-} from "@/components/site-header"
+import { Container } from "@/components/container"
+import { SiteHeader } from "@/components/site-header"
 import { cn } from "@/lib/utils"
 
 export function HeaderBand({
@@ -37,7 +34,7 @@ export function PageHeaderBand({
 }) {
   return (
     <HeaderBand>
-      <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-[72px]">
+      <Container className="py-16 md:py-24">
         {label ? (
           <p className="text-[14px] font-semibold text-label-on-dark">
             {label}
@@ -58,40 +55,7 @@ export function PageHeaderBand({
           </p>
         ) : null}
         {children}
-      </div>
+      </Container>
     </HeaderBand>
-  )
-}
-
-/**
- * Header band variant for the Home hero where the right-hand card column
- * shares the exact desktop grid track with the header nav group so their
- * horizontal centers line up without a hard-coded pixel offset.
- */
-export function AlignedHeroHeaderBand({
-  left,
-  right,
-}: {
-  left: ReactNode
-  right: ReactNode
-}) {
-  return (
-    <section className="header-band-bg w-full text-white">
-      <div className="container-page grid grid-cols-[auto_1fr] items-center lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-14">
-        <div className="flex h-[76px] items-center">
-          <HeaderLogoLink />
-        </div>
-        <div className="flex h-[76px] items-center justify-end">
-          <HeaderNavGroup />
-        </div>
-
-        <div className="col-span-2 pt-10 pb-8 lg:col-span-1 lg:py-[72px] lg:self-center">
-          {left}
-        </div>
-        <div className="col-span-2 pb-14 lg:col-span-1 lg:py-[72px] lg:self-center lg:justify-self-center">
-          {right}
-        </div>
-      </div>
-    </section>
   )
 }

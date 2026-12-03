@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { ArticleBody } from "@/components/article-body"
 import { ArticleToc } from "@/components/article-toc"
+import { Container } from "@/components/container"
 import { GlanceBox } from "@/components/glance-box"
 import { HeaderBand } from "@/components/header-band"
 import { RelatedLinks } from "@/components/related-links"
@@ -55,7 +56,7 @@ export default async function AnatomyDetailPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-[72px]">
+        <Container className="py-16 md:py-24">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -83,50 +84,52 @@ export default async function AnatomyDetailPage({ params }: Props) {
             {anatomyStackLabel[item.stack]} · {formatDate(item.date)} ·{" "}
             {item.minutes} min read
           </p>
-        </div>
+        </Container>
       </HeaderBand>
 
-      <article className="container-page py-14 sm:py-16">
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,700px)_minmax(240px,280px)] lg:justify-between lg:gap-[72px]">
-          <div className="min-w-0 max-w-[700px]">
-            <div className="mb-12">
-              <GlanceBox
-                rows={item.glance}
-                caption="Anatomy summary: system, stack, and the miss"
-              />
+      <article className="py-16 md:py-24">
+        <Container>
+          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-14">
+            <div className="min-w-0 max-w-[720px]">
+              <div className="mb-12">
+                <GlanceBox
+                  rows={item.glance}
+                  caption="Anatomy summary: system, stack, and the miss"
+                />
+              </div>
+
+              <ArticleBody blocks={item.body} />
+
+              {item.related && item.related.length > 0 ? (
+                <RelatedLinks links={item.related} />
+              ) : null}
+
+              {item.sources && item.sources.length > 0 ? (
+                <div className="mt-12 border-t border-line pt-8">
+                  <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
+                    Sources
+                  </h2>
+                  <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
+                    {item.sources.map((source) => (
+                      <li key={source.href} className="list-none">
+                        <a
+                          href={source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-brand hover:underline"
+                        >
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
 
-            <ArticleBody blocks={item.body} />
-
-            {item.related && item.related.length > 0 ? (
-              <RelatedLinks links={item.related} />
-            ) : null}
-
-            {item.sources && item.sources.length > 0 ? (
-              <div className="mt-12 border-t border-line pt-8">
-                <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
-                  Sources
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
-                  {item.sources.map((source) => (
-                    <li key={source.href} className="list-none">
-                      <a
-                        href={source.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-brand hover:underline"
-                      >
-                        {source.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            <ArticleToc blocks={item.body} label="ON THIS PAGE" />
           </div>
-
-          <ArticleToc blocks={item.body} label="ON THIS PAGE" />
-        </div>
+        </Container>
       </article>
     </>
   )

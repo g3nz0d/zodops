@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
 import { PageHeaderBand } from "@/components/header-band"
 import {
@@ -66,61 +67,63 @@ export default function CasesPage() {
         subline="Real engagements in enterprise healthcare and financial services: the problem, what I did, and what changed."
       />
 
-      <section className="container-page py-14 sm:py-16">
-        <div className="flex flex-col gap-7">
-          {studies.map((study) => {
-            const topic = primaryTopic(study)
-            const facts = caseCardFacts(study)
-            return (
-              <article key={study.slug}>
-                <Link
-                  href={`/cases/${study.slug}/`}
-                  className="card-hover flex flex-col overflow-hidden rounded-[24px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:flex-row"
-                >
-                  <div className="flex min-w-0 flex-1 flex-col p-7 sm:p-[44px]">
-                    <p className="text-[14px] font-semibold text-brand">
-                      {study.industry ? `${study.industry} · ` : ""}
-                      {topic.label} · {study.minutes} min
-                    </p>
-                    <h2 className="mt-3 text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink sm:text-[28px]">
-                      {study.title}
-                    </h2>
-                    <p className="mt-3.5 max-w-[560px] flex-1 text-[16px] leading-[1.6] text-body sm:text-[17px]">
-                      {study.excerpt}
-                    </p>
-                    <span className="mt-7 inline-block text-[15px] font-semibold text-brand">
-                      Read the case →
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col justify-between gap-5 border-t border-line bg-surface p-7 sm:px-9 sm:py-10 lg:w-[360px] lg:shrink-0 lg:border-t-0 lg:border-l">
-                    <div className="space-y-5">
-                      {facts.map((fact) => (
-                        <div key={fact.label}>
-                          <p className="text-[12px] font-semibold tracking-[0.06em] text-meta uppercase">
-                            {fact.label}
-                          </p>
-                          <p className="mt-1 text-[15px] leading-[1.5] text-ink">
-                            {fact.value}
-                          </p>
-                        </div>
-                      ))}
+      <section className="py-16 md:py-24">
+        <Container>
+          <div className="flex flex-col gap-6">
+            {studies.map((study) => {
+              const topic = primaryTopic(study)
+              const facts = caseCardFacts(study)
+              return (
+                <article key={study.slug}>
+                  <Link
+                    href={`/cases/${study.slug}/`}
+                    className="card-hover flex flex-col overflow-hidden rounded-[20px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:flex-row"
+                  >
+                    <div className="flex min-w-0 flex-1 flex-col p-8">
+                      <p className="text-[14px] font-semibold text-brand">
+                        {study.industry ? `${study.industry} · ` : ""}
+                        {topic.label} · {study.minutes} min
+                      </p>
+                      <h2 className="mt-3 text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink sm:text-[28px]">
+                        {study.title}
+                      </h2>
+                      <p className="mt-3.5 max-w-[560px] flex-1 text-[16px] leading-[1.6] text-body sm:text-[17px]">
+                        {study.excerpt}
+                      </p>
+                      <span className="mt-7 inline-block text-[15px] font-semibold text-brand">
+                        Read the case →
+                      </span>
                     </div>
 
-                    <div className="rounded-[12px] border border-[#DCE6FB] bg-white px-4 py-3.5">
-                      <p className="text-[12px] font-bold tracking-[0.06em] text-brand uppercase">
-                        OUTCOME
-                      </p>
-                      <p className="mt-1.5 text-[15px] leading-[1.45] font-semibold text-ink">
-                        {study.outcome}
-                      </p>
+                    <div className="flex flex-col justify-between gap-5 border-t border-line bg-surface p-8 lg:w-[360px] lg:shrink-0 lg:border-t-0 lg:border-l">
+                      <div className="space-y-5">
+                        {facts.map((fact) => (
+                          <div key={fact.label}>
+                            <p className="text-[12px] font-semibold tracking-[0.06em] text-meta uppercase">
+                              {fact.label}
+                            </p>
+                            <p className="mt-1 text-[15px] leading-[1.5] text-ink">
+                              {fact.value}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="rounded-[12px] border border-[#DCE6FB] bg-white px-4 py-3.5">
+                        <p className="text-[12px] font-bold tracking-[0.06em] text-brand uppercase">
+                          OUTCOME
+                        </p>
+                        <p className="mt-1.5 text-[15px] leading-[1.45] font-semibold text-ink">
+                          {study.outcome}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </article>
-            )
-          })}
-        </div>
+                  </Link>
+                </article>
+              )
+            })}
+          </div>
+        </Container>
       </section>
 
       <CtaBanner

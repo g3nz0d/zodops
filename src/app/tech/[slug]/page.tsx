@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { ArticleCard } from "@/components/article-card"
 import { CaseStudyCard } from "@/components/case-study-card"
+import { Container } from "@/components/container"
 import { PageHeaderBand } from "@/components/header-band"
 import { articlesByTopic, getTopic, topicSlugs } from "@/lib/content"
 import { casesByTopic } from "@/lib/work"
@@ -53,36 +54,38 @@ export default async function TopicPage({ params }: Props) {
         subline={topic.longDescription}
       />
 
-      <section className="container-page py-16">
-        <div>
-          <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-brand">
-            Articles on {topic.name}
-          </h2>
-          {posts.length === 0 ? (
-            <p className="mt-4 text-body">
-              First articles in progress. Check back soon.
-            </p>
-          ) : (
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((article) => (
-                <ArticleCard key={article.slug} article={article} />
-              ))}
-            </div>
-          )}
-        </div>
-
-        {studies.length > 0 ? (
-          <div className="mt-16">
+      <section className="py-16 md:py-24">
+        <Container>
+          <div>
             <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-brand">
-              Cases on {topic.name}
+              Articles on {topic.name}
             </h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {studies.map((study) => (
-                <CaseStudyCard key={study.slug} study={study} />
-              ))}
-            </div>
+            {posts.length === 0 ? (
+              <p className="mt-10 text-body">
+                First articles in progress. Check back soon.
+              </p>
+            ) : (
+              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {posts.map((article) => (
+                  <ArticleCard key={article.slug} article={article} />
+                ))}
+              </div>
+            )}
           </div>
-        ) : null}
+
+          {studies.length > 0 ? (
+            <div className="mt-16 md:mt-24">
+              <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-brand">
+                Cases on {topic.name}
+              </h2>
+              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {studies.map((study) => (
+                  <CaseStudyCard key={study.slug} study={study} />
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </Container>
       </section>
     </>
   )

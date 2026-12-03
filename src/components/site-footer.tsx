@@ -1,5 +1,6 @@
 import { Rss } from "lucide-react"
 
+import { Container } from "@/components/container"
 import { GithubIcon } from "@/components/github-icon"
 import { LinkedinIcon } from "@/components/linkedin-icon"
 import { site } from "@/lib/site"
@@ -9,8 +10,8 @@ const iconButtonClassName =
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line-soft py-7">
-      <div className="container-page flex items-center justify-center gap-3">
+    <footer className="border-t border-line-soft py-10">
+      <Container className="flex items-center gap-3">
         <a
           href={site.linkedin}
           target="_blank"
@@ -36,7 +37,7 @@ export function SiteFooter() {
         >
           <Rss className="size-5" aria-hidden="true" />
         </a>
-      </div>
+      </Container>
     </footer>
   )
 }

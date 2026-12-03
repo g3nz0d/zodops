@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { ArticleToc } from "@/components/article-toc"
 import { CaseStudyBody } from "@/components/case-study-body"
+import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
 import { GlanceBox } from "@/components/glance-box"
 import { HeaderBand } from "@/components/header-band"
@@ -68,7 +69,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-[72px]">
+        <Container className="py-16 md:py-24">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -97,39 +98,41 @@ export default async function CaseStudyPage({ params }: Props) {
             {study.date ? `${formatDate(study.date)} · ` : ""}
             {study.minutes} min read
           </p>
-        </div>
+        </Container>
       </HeaderBand>
 
-      <article className="container-page py-14 sm:py-16">
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,700px)_minmax(240px,280px)] lg:justify-between lg:gap-[72px]">
-          <div className="min-w-0 max-w-[700px]">
-            {study.glanceHeading ? (
-              <h2
-                id={slugifyHeading(study.glanceHeading)}
-                className="mb-4 scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand"
-              >
-                {study.glanceHeading}
-              </h2>
-            ) : null}
-            <div className="mb-12">
-              <GlanceBox
-                rows={study.glance}
-                caption={
-                  study.glanceCaption ??
-                  "Case study summary: environment, role, tools, and timeline"
-                }
-              />
+      <article className="py-16 md:py-24">
+        <Container>
+          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-14">
+            <div className="min-w-0 max-w-[720px]">
+              {study.glanceHeading ? (
+                <h2
+                  id={slugifyHeading(study.glanceHeading)}
+                  className="mb-4 scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand"
+                >
+                  {study.glanceHeading}
+                </h2>
+              ) : null}
+              <div className="mb-12">
+                <GlanceBox
+                  rows={study.glance}
+                  caption={
+                    study.glanceCaption ??
+                    "Case study summary: environment, role, tools, and timeline"
+                  }
+                />
+              </div>
+
+              <CaseStudyBody blocks={study.body} />
+
+              {study.related && study.related.length > 0 ? (
+                <RelatedLinks links={study.related} />
+              ) : null}
             </div>
 
-            <CaseStudyBody blocks={study.body} />
-
-            {study.related && study.related.length > 0 ? (
-              <RelatedLinks links={study.related} />
-            ) : null}
+            <ArticleToc blocks={tocBlocks} label="ON THIS PAGE" />
           </div>
-
-          <ArticleToc blocks={tocBlocks} label="ON THIS PAGE" />
-        </div>
+        </Container>
       </article>
 
       <CtaBanner

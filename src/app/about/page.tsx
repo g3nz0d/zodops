@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
 import { HeaderBand } from "@/components/header-band"
 import { TerminalPanel, type TerminalLine } from "@/components/terminal-panel"
@@ -35,7 +36,7 @@ export default function AboutPage() {
   return (
     <>
       <HeaderBand>
-        <div className="container-page pt-10 sm:pt-14">
+        <Container className="pt-16 md:pt-24">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="lg:pb-12">
               <p className="text-[14px] font-semibold text-label-on-dark">
@@ -70,7 +71,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 border-t border-white/[0.08] py-[26px] sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 border-t border-white/[0.08] pt-7 pb-16 sm:grid-cols-4 md:pb-24">
             <div>
               <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
                 {site.years}
@@ -112,73 +113,76 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
-        </div>
+        </Container>
       </HeaderBand>
 
-      <section className="container-page py-16 lg:py-[88px]">
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,492px)] lg:items-start lg:justify-between lg:gap-14">
-          <div className="max-w-[640px] space-y-6 text-[19px] leading-[1.75] text-prose">
-            <p className="text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[26px]">
-              I&rsquo;m Zodi, a security architect and military veteran based in
-              San Diego.
-            </p>
-            <p>
-              For 13 years I&rsquo;ve built security controls that have to work
-              in the real world, not just on a whiteboard.
-            </p>
-            <p>
-              Most of that time has been spent inside enterprise cloud, DevOps,
-              container, and data-protection programs, where the stakes cut both
-              ways. A bad control slows thousands of engineers. A missing one
-              exposes everything they ship. The craft is finding the line that
-              protects the business without getting in its way.
-            </p>
-            <p>
-              Today that same problem has a new shape. Agents read your data,
-              call your tools, and act with credentials of their own. The
-              question is no longer just who has access&hellip;it&rsquo;s what
-              an agent can do with it. That&rsquo;s where I spend my time now:
-              agent permissions, tool and MCP trust, and keeping sensitive data
-              from flowing where it shouldn&rsquo;t.
-            </p>
-            <p>
-              ZodOps is my working notebook. Inside are write-ups on image
-              provenance, IAM graphs, admission policy, DSPM, DLP, and agent
-              security. Each one aims to be practical enough to use and specific
-              enough to build on. My rule of thumb: if a design can&rsquo;t be
-              committed to a repo, it isn&rsquo;t finished.
-            </p>
-            <p>
-              If you&rsquo;re building in agent or data security, or wrestling
-              with a control that keeps getting bypassed, I&rsquo;d love to hear
-              about it.
-            </p>
-            <p>Ping me and let&rsquo;s talk shop.</p>
-
-            <blockquote className="mt-8 border-l-[3px] border-brand pl-6 text-[22px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[24px]">
-              The model isn&apos;t the risk. Its permissions are.
-            </blockquote>
-          </div>
-
-          <div className="min-w-0 space-y-5">
-            <TerminalPanel
-              title="~/about/zodi.sh"
-              lines={aboutLines}
-              showStats={false}
-            />
-
-            <div className="rounded-[18px] border border-line bg-white p-6">
-              <p className="text-[12px] font-semibold tracking-[0.06em] text-meta uppercase">
-                INDUSTRIES
+      <section className="py-16 md:py-24">
+        <Container>
+          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,720px)_minmax(440px,492px)] lg:items-start lg:justify-between lg:gap-14">
+            <div className="max-w-[720px] space-y-6 text-[19px] leading-[1.75] text-prose">
+              <p className="text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[26px]">
+                I&rsquo;m Zodi, a security architect and military veteran based
+                in San Diego.
               </p>
-              <p className="mt-2.5 text-[15px] leading-[1.6] text-body">
-                DoD &amp; federal · Healthcare · Financial services · Insurance
-                · Energy &amp; utilities · Telecom · Retail · Education · Tech
-                &amp; SaaS
+              <p>
+                For 13 years I&rsquo;ve built security controls that have to
+                work in the real world, not just on a whiteboard.
               </p>
+              <p>
+                Most of that time has been spent inside enterprise cloud,
+                DevOps, container, and data-protection programs, where the
+                stakes cut both ways. A bad control slows thousands of
+                engineers. A missing one exposes everything they ship. The craft
+                is finding the line that protects the business without getting
+                in its way.
+              </p>
+              <p>
+                Today that same problem has a new shape. Agents read your data,
+                call your tools, and act with credentials of their own. The
+                question is no longer just who has access&hellip;it&rsquo;s what
+                an agent can do with it. That&rsquo;s where I spend my time now:
+                agent permissions, tool and MCP trust, and keeping sensitive
+                data from flowing where it shouldn&rsquo;t.
+              </p>
+              <p>
+                ZodOps is my working notebook. Inside are write-ups on image
+                provenance, IAM graphs, admission policy, DSPM, DLP, and agent
+                security. Each one aims to be practical enough to use and
+                specific enough to build on. My rule of thumb: if a design
+                can&rsquo;t be committed to a repo, it isn&rsquo;t finished.
+              </p>
+              <p>
+                If you&rsquo;re building in agent or data security, or wrestling
+                with a control that keeps getting bypassed, I&rsquo;d love to
+                hear about it.
+              </p>
+              <p>Ping me and let&rsquo;s talk shop.</p>
+
+              <blockquote className="mt-8 border-l-[3px] border-brand pl-6 text-[22px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[24px]">
+                The model isn&apos;t the risk. Its permissions are.
+              </blockquote>
+            </div>
+
+            <div className="min-w-0 space-y-6">
+              <TerminalPanel
+                title="~/about/zodi.sh"
+                lines={aboutLines}
+                showStats={false}
+              />
+
+              <div className="rounded-[20px] border border-line bg-white p-8">
+                <p className="text-[12px] font-semibold tracking-[0.06em] text-meta uppercase">
+                  INDUSTRIES
+                </p>
+                <p className="mt-2.5 text-[15px] leading-[1.6] text-body">
+                  DoD &amp; federal · Healthcare · Financial services ·
+                  Insurance · Energy &amp; utilities · Telecom · Retail ·
+                  Education · Tech &amp; SaaS
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       <CtaBanner
