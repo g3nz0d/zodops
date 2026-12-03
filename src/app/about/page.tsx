@@ -119,12 +119,12 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-[112px] lg:gap-y-0">
+          <p className="text-[28px] leading-[1.3] font-semibold tracking-[-0.015em] text-brand lg:whitespace-nowrap">
+            I build security that protects the business without slowing it down.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-[112px] lg:gap-y-0">
             <div className="min-w-0 space-y-7 text-[17px] leading-[1.75] text-prose">
-              <p className="text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[26px]">
-                I build security that protects the business without slowing it
-                down.
-              </p>
               <p>
                 For 13 years I&rsquo;ve built security controls that have to
                 work in the real world, not just on a whiteboard.
