@@ -4,7 +4,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 export const writingCardClassName =
-  "writing-card flex h-full flex-col rounded-[20px] bg-white p-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+  "writing-card flex h-full flex-col rounded-[20px] bg-white p-[var(--card-pad)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 
 export const writingCardEyebrowClassName =
   "text-[13px] font-medium text-meta"

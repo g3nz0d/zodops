@@ -2,8 +2,7 @@ import type { ElementType, ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
 
-export const containerClassName =
-  "mx-auto w-full max-w-[1536px] px-6 md:px-10 xl:px-16"
+export const containerClassName = "w-full px-[clamp(24px,5vw,112px)]"
 
 export function Container({
   as: Component = "div",

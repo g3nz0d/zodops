@@ -20,11 +20,11 @@ export default function TechPage() {
         title="Choose your front line."
         subline="Each topic pairs deep write-ups with battle-tested playbooks."
       />
-      <section className="py-16 md:py-24">
+      <section className="py-[var(--section-py)]">
         <Container>
-          <div className="space-y-6">
+          <div className="space-y-[var(--grid-gap)]">
             {lead ? <TopicCard topic={lead} featured /> : null}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-2">
               {rest.map((topic) => (
                 <TopicCard key={topic.slug} topic={topic} />
               ))}

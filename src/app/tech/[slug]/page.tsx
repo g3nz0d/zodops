@@ -54,7 +54,7 @@ export default async function TopicPage({ params }: Props) {
         subline={topic.longDescription}
       />
 
-      <section className="py-16 md:py-24">
+      <section className="py-[var(--section-py)]">
         <Container>
           <div>
             <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-brand">
@@ -65,7 +65,7 @@ export default async function TopicPage({ params }: Props) {
                 First articles in progress. Check back soon.
               </p>
             ) : (
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="mt-10 grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-3">
                 {posts.map((article) => (
                   <ArticleCard key={article.slug} article={article} />
                 ))}
@@ -74,11 +74,11 @@ export default async function TopicPage({ params }: Props) {
           </div>
 
           {studies.length > 0 ? (
-            <div className="mt-16 md:mt-24">
+            <div className="mt-[var(--section-py)]">
               <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-brand">
                 Cases on {topic.name}
               </h2>
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="mt-10 grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-3">
                 {studies.map((study) => (
                   <CaseStudyCard key={study.slug} study={study} />
                 ))}

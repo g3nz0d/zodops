@@ -12,19 +12,19 @@ export default function HomePage() {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 md:py-24">
-          <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
-            <div className="min-w-0">
+        <Container className="py-[var(--hero-py)]">
+          <div className="flex flex-col gap-[var(--grid-gap)] lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <div className="min-w-0 flex-1">
               <HeroIntro />
             </div>
-            <div className="w-full min-w-0 lg:w-auto lg:shrink-0">
+            <div className="w-full min-w-0 lg:w-[clamp(380px,32vw,620px)] lg:shrink-0">
               <AgentScannerCard />
             </div>
           </div>
         </Container>
       </HeaderBand>
 
-      <section className="py-16 md:py-24">
+      <section className="py-[var(--section-py)]">
         <Container>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-brand">
@@ -39,14 +39,14 @@ export default function HomePage() {
           </div>
 
           {latest.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-3">
               {latest.map((article) => {
                 const topic = topicBySlug(article.topic)
                 return (
                   <article key={article.slug} className="h-full min-w-0">
                     <Link
                       href={`/articles/${article.slug}/`}
-                      className="card-hover flex h-full flex-col rounded-[20px] bg-white p-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      className="card-hover flex h-full flex-col rounded-[20px] bg-white p-[var(--card-pad)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
                       <p className="text-[13px] font-medium text-meta">
                         {topic.label} · {article.minutes} min
@@ -73,12 +73,12 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section className="pb-[var(--section-py)]">
         <Container>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-2">
             <Link
               href="/cases/"
-              className="card-hover flex items-center justify-between gap-6 rounded-[20px] bg-surface p-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="card-hover flex items-center justify-between gap-6 rounded-[20px] bg-surface p-[var(--card-pad)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <div>
                 <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-ink">
@@ -98,7 +98,7 @@ export default function HomePage() {
 
             <Link
               href="/anatomy/"
-              className="card-hover flex items-center justify-between gap-6 rounded-[20px] bg-surface p-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="card-hover flex items-center justify-between gap-6 rounded-[20px] bg-surface p-[var(--card-pad)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <div>
                 <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-ink">

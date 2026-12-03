@@ -11,9 +11,9 @@ export function CtaBanner({
   description?: string
 }) {
   return (
-    <section className="pb-16 md:pb-24">
+    <section className="pb-[var(--section-py)]">
       <Container>
-        <div className="cta-band-bg flex flex-col gap-8 rounded-[28px] p-8 sm:p-14 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div className="cta-band-bg flex flex-col gap-8 rounded-[28px] p-[var(--card-pad)] sm:p-14 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-2xl">
             {label ? (
               <p className="mb-3 text-[14px] font-semibold text-label-on-dark">

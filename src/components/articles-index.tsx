@@ -4,152 +4,121 @@ import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 
 import {
-  type Article,
-  type TopicSlug,
   firstSentence,
-  formatShortDate,
+  formatDate,
+  getTopic,
   publishedArticles,
   topicBySlug,
-  topicSlugs,
   topics,
+  type TopicSlug,
 } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
-function isFieldNote(article: Article) {
-  return article.topic === "field-notes" || Boolean(article.fieldNotes)
-}
-
-function articlesForTopic(slug: TopicSlug) {
-  if (slug === "field-notes") {
-    return publishedArticles.filter(isFieldNote)
-  }
-  return publishedArticles.filter((article) => article.topic === slug)
-}
-
-function isTopicSlug(value: string | null): value is TopicSlug {
-  return value !== null && topicSlugs.includes(value as TopicSlug)
+function topicCount(slug: TopicSlug): number {
+  return publishedArticles.filter((article) => article.topic === slug).length
 }
 
 export function ArticlesIndex() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const requested = searchParams.get("topic")
-  const notesFallback = searchParams.get("notes") === "1"
-  const activeTopic = isTopicSlug(requested)
-    ? requested
-    : notesFallback
-      ? "field-notes"
-      : null
-  const articles = activeTopic
-    ? articlesForTopic(activeTopic)
-    : publishedArticles
-  const active = topics.find((topic) => topic.slug === activeTopic)
+  const rawTopic = searchParams.get("topic")
+  const activeTopic: TopicSlug | "all" =
+    rawTopic && getTopic(rawTopic) ? (rawTopic as TopicSlug) : "all"
 
-  function showAll() {
-    router.replace("/articles/", { scroll: false })
-  }
+  const activeTopics = topics.filter((topic) => topicCount(topic.slug) > 0)
+  const articles =
+    activeTopic === "all"
+      ? publishedArticles
+      : publishedArticles.filter((article) => article.topic === activeTopic)
 
-  function showTopic(slug: TopicSlug) {
-    router.replace(`/articles/?topic=${slug}`, { scroll: false })
+  function selectTopic(next: TopicSlug | "all") {
+    const href = next === "all" ? "/articles/" : `/articles/?topic=${next}`
+    router.replace(href, { scroll: false })
   }
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div
+        role="group"
+        aria-label="Filter articles by topic"
+        className="flex flex-wrap gap-2"
+      >
         <button
           type="button"
-          onClick={showAll}
-          aria-pressed={activeTopic === null}
+          onClick={() => selectTopic("all")}
+          aria-pressed={activeTopic === "all"}
           className={cn(
-            "rounded-full border px-4 py-[9px] text-[14px] leading-none font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-            activeTopic === null
+            "rounded-full border px-[18px] py-2 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+            activeTopic === "all"
               ? "border-ink bg-ink text-white"
-              : "border-[#DCE2EA] bg-white text-ink hover:border-ink/40 hover:bg-surface"
+              : "border-line bg-white text-body hover:border-ink/40 hover:text-ink"
           )}
         >
-          All {publishedArticles.length}
+          All ({publishedArticles.length})
         </button>
-        {topics.map((topic) => {
-          const selected = activeTopic === topic.slug
+        {activeTopics.map((topic) => {
+          const isActive = activeTopic === topic.slug
+          const count = topicCount(topic.slug)
           return (
             <button
               key={topic.slug}
               type="button"
-              onClick={() => showTopic(topic.slug)}
-              aria-pressed={selected}
+              onClick={() => selectTopic(topic.slug)}
+              aria-pressed={isActive}
               className={cn(
-                "rounded-full border px-4 py-[9px] text-[14px] leading-none font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-                selected
+                "rounded-full border px-[18px] py-2 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                isActive
                   ? "border-ink bg-ink text-white"
-                  : "border-[#DCE2EA] bg-white text-ink hover:border-ink/40 hover:bg-surface"
+                  : "border-line bg-white text-body hover:border-ink/40 hover:text-ink"
               )}
             >
-              {topic.label} {articlesForTopic(topic.slug).length}
+              {topic.label} ({count})
             </button>
           )
         })}
       </div>
 
-      {activeTopic === "field-notes" ? (
-        <p className="mt-4 text-[14px] leading-relaxed text-meta italic">
-          Working through something still being figured out, not settled
-          guidance.
-        </p>
-      ) : null}
-
       {articles.length > 0 ? (
-        <div className="mt-10 border-t border-line">
+        <div className="mt-10 grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-3 3xl:grid-cols-4">
           {articles.map((article) => {
             const topic = topicBySlug(article.topic)
             return (
-              <Link
-                key={article.slug}
-                href={`/articles/${article.slug}/`}
-                className="group flex flex-col gap-2 border-b border-line py-[26px] transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:flex-row md:items-baseline md:gap-6"
-              >
-                <div className="flex items-center justify-between gap-4 md:block md:w-[120px] md:shrink-0">
-                  <time
-                    dateTime={article.date}
-                    className="font-mono text-[13px] text-meta"
-                  >
-                    {formatShortDate(article.date)}
-                  </time>
-                  <span className="text-[13px] text-meta md:hidden">
-                    {topic.label} · {article.minutes} min
-                  </span>
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-[21px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-brand">
+              <article key={article.slug} className="h-full min-w-0">
+                <Link
+                  href={`/articles/${article.slug}/`}
+                  className="card-hover flex h-full flex-col rounded-[20px] bg-white p-[var(--card-pad)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  <p className="text-[13px] font-medium text-meta">
+                    {formatDate(article.date)} · {topic.label} ·{" "}
+                    {article.minutes} min
+                  </p>
+                  <h2 className="mt-3 text-[21px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink">
                     {article.title}
                   </h2>
-                  <p className="mt-1.5 text-[16px] leading-[1.6] text-body">
+                  <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-body">
                     {firstSentence(article.excerpt)}
                   </p>
-                </div>
-
-                <div className="hidden text-right text-[14px] text-meta md:block md:w-[200px] md:shrink-0">
-                  {topic.label} · {article.minutes} min
-                </div>
-              </Link>
+                  <span className="mt-6 text-[14px] font-semibold text-brand">
+                    Read →
+                  </span>
+                </Link>
+              </article>
             )
           })}
         </div>
       ) : (
         <p className="mt-10 text-body">
-          {active
-            ? `No articles in ${active.label} yet.`
-            : "First essays are in progress. Check back soon."}
+          No articles in this topic yet. Check back soon.
         </p>
       )}
 
-      <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-line bg-surface p-8 sm:flex-row sm:items-center">
-        <p className="text-[16px] font-medium text-ink">
-          Get new articles in your feed reader.
+      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-line bg-surface p-[var(--card-pad)] sm:flex-row sm:items-center">
+        <p className="text-[15px] leading-relaxed text-body">
+          Want new write-ups when they drop?
         </p>
         <a
           href="/rss.xml"
-          className="shrink-0 text-[15px] font-semibold text-brand transition-colors hover:underline"
+          className="shrink-0 text-[15px] font-semibold text-brand hover:underline"
         >
           Subscribe via RSS →
         </a>

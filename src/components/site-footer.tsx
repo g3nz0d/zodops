@@ -11,7 +11,7 @@ const iconButtonClassName =
 export function SiteFooter() {
   return (
     <footer className="border-t border-line-soft py-10">
-      <Container className="flex items-center gap-3">
+      <Container className="flex items-center justify-center gap-3">
         <a
           href={site.linkedin}
           target="_blank"

@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 md:py-24">
+        <Container className="py-[var(--section-py)]">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -85,11 +85,11 @@ export default async function CaseStudyPage({ params }: Props) {
             </Link>
           </nav>
 
-          <h1 className="mt-4 max-w-4xl text-[34px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[46px]">
+          <h1 className="mt-4 max-w-[24ch] text-[clamp(36px,3.2vw,64px)] leading-[1.12] font-semibold tracking-[-0.02em] text-white">
             {study.title}
           </h1>
 
-          <p className="mt-4 max-w-[720px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[21px]">
+          <p className="mt-4 max-w-[56ch] text-[clamp(18px,1.2vw,22px)] leading-[1.55] text-muted-on-dark">
             {study.excerpt}
           </p>
 
@@ -101,10 +101,10 @@ export default async function CaseStudyPage({ params }: Props) {
         </Container>
       </HeaderBand>
 
-      <article className="py-16 md:py-24">
+      <article className="py-[var(--section-py)]">
         <Container>
-          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-14">
-            <div className="min-w-0 max-w-[720px]">
+          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,72ch)_280px] lg:justify-between lg:gap-14">
+            <div className="min-w-0 max-w-[72ch]">
               {study.glanceHeading ? (
                 <h2
                   id={slugifyHeading(study.glanceHeading)}

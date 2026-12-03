@@ -36,16 +36,16 @@ export default function AboutPage() {
   return (
     <>
       <HeaderBand>
-        <Container className="pt-16 md:pt-24">
+        <Container className="pt-[var(--section-py)]">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="lg:pb-12">
               <p className="text-[14px] font-semibold text-label-on-dark">
                 About · Zodi Tagedini
               </p>
-              <h1 className="mt-3 max-w-2xl text-[34px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[46px]">
+              <h1 className="mt-3 max-w-[20ch] text-[clamp(36px,3.2vw,64px)] leading-[1.12] font-semibold tracking-[-0.02em] text-white">
                 Now securing what agents can touch.
               </h1>
-              <p className="mt-4 max-w-xl text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px]">
+              <p className="mt-4 max-w-[44ch] text-[clamp(18px,1.2vw,22px)] leading-[1.55] text-muted-on-dark">
                 Enterprise security architect. Military veteran. Based in San
                 Diego.
               </p>
@@ -71,7 +71,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 border-t border-white/[0.08] pt-7 pb-16 sm:grid-cols-4 md:pb-24">
+          <div className="grid grid-cols-2 gap-[var(--grid-gap)] border-t border-white/[0.08] pt-7 pb-[var(--section-py)] sm:grid-cols-4">
             <div>
               <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
                 {site.years}
@@ -116,10 +116,10 @@ export default function AboutPage() {
         </Container>
       </HeaderBand>
 
-      <section className="py-16 md:py-24">
+      <section className="py-[var(--section-py)]">
         <Container>
-          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,720px)_minmax(440px,492px)] lg:items-start lg:justify-between lg:gap-14">
-            <div className="max-w-[720px] space-y-6 text-[19px] leading-[1.75] text-prose">
+          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,72ch)_clamp(460px,32vw,580px)] lg:items-start lg:justify-between lg:gap-14">
+            <div className="max-w-[72ch] space-y-6 text-[19px] leading-[1.75] text-prose">
               <p className="text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[26px]">
                 I&rsquo;m Zodi, a security architect and military veteran based
                 in San Diego.
@@ -170,7 +170,7 @@ export default function AboutPage() {
                 showStats={false}
               />
 
-              <div className="rounded-[20px] border border-line bg-white p-8">
+              <div className="rounded-[20px] border border-line bg-white p-[var(--card-pad)]">
                 <p className="text-[12px] font-semibold tracking-[0.06em] text-meta uppercase">
                   INDUSTRIES
                 </p>

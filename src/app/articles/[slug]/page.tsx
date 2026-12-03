@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 md:py-24">
+        <Container className="py-[var(--section-py)]">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -67,11 +67,11 @@ export default async function ArticlePage({ params }: Props) {
             </Link>
           </nav>
 
-          <h1 className="mt-4 max-w-4xl text-[34px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[46px]">
+          <h1 className="mt-4 max-w-[24ch] text-[clamp(36px,3.2vw,64px)] leading-[1.12] font-semibold tracking-[-0.02em] text-white">
             {article.title}
           </h1>
 
-          <p className="mt-4 max-w-[720px] whitespace-pre-line text-[18px] leading-[1.55] text-muted-on-dark sm:text-[21px]">
+          <p className="mt-4 max-w-[56ch] whitespace-pre-line text-[clamp(18px,1.2vw,22px)] leading-[1.55] text-muted-on-dark">
             {article.excerpt}
           </p>
 
@@ -97,10 +97,10 @@ export default async function ArticlePage({ params }: Props) {
         </Container>
       </HeaderBand>
 
-      <article className="py-16 md:py-24">
+      <article className="py-[var(--section-py)]">
         <Container>
-          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-14">
-            <div className="min-w-0 max-w-[720px]">
+          <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,72ch)_280px] lg:justify-between lg:gap-14">
+            <div className="min-w-0 max-w-[72ch]">
               <ArticleBody blocks={article.body} />
 
               {article.sources && article.sources.length > 0 ? (
@@ -160,19 +160,19 @@ export default async function ArticlePage({ params }: Props) {
       </article>
 
       {keepReading.length > 0 ? (
-        <section className="border-t border-line-soft bg-surface py-16 md:py-24">
+        <section className="border-t border-line-soft bg-surface py-[var(--section-py)]">
           <Container>
             <h2 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-brand">
               Keep Reading
             </h2>
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-3">
               {keepReading.map((item) => {
                 const itemTopic = topicBySlug(item.topic)
                 return (
                   <article key={item.slug} className="h-full min-w-0">
                     <Link
                       href={`/articles/${item.slug}/`}
-                      className="card-hover flex h-full flex-col rounded-[20px] bg-white p-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      className="card-hover flex h-full flex-col rounded-[20px] bg-white p-[var(--card-pad)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
                       <p className="text-[13px] font-medium text-meta">
                         {itemTopic.label} · {item.minutes} min
