@@ -4,25 +4,24 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 export const writingCardClassName =
-  "writing-card flex h-full flex-col rounded-xl border border-brand bg-white p-6 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.28)] transition-[color,background-color,box-shadow,border-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  "writing-card flex h-full flex-col rounded-[20px] bg-white p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 
 export const writingCardEyebrowClassName =
-  "writing-card-ink text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase transition-colors duration-200"
+  "text-[13px] font-medium text-meta"
 
 export const writingCardTitleClassName =
-  "writing-card-ink mt-4 text-[17px] leading-snug font-semibold tracking-tight text-foreground transition-colors duration-200"
+  "mt-3 text-[20px] leading-snug font-semibold tracking-[-0.015em] text-ink"
 
 export const writingCardExcerptClassName =
-  "writing-card-ink mt-3 flex-1 text-[14px] leading-relaxed text-muted-foreground transition-colors duration-200"
+  "mt-3 flex-1 text-[15px] leading-relaxed text-body"
 
 export const writingCardMetaClassName =
-  "writing-card-ink mt-3 text-[12px] tracking-[0.02em] text-muted-foreground/80 transition-colors duration-200"
+  "mt-3 text-[13px] text-meta"
 
 export const writingCardReadClassName =
-  "writing-card-read mt-6 text-[11px] font-semibold tracking-[0.16em] text-brand uppercase transition-colors duration-200"
+  "mt-6 text-[14px] font-semibold text-brand"
 
-export const writingCardBadgeHoverClassName =
-  "writing-card-badge transition-colors duration-200"
+export const writingCardBadgeHoverClassName = ""
 
 export function WritingCard({
   href,

@@ -1,24 +1,24 @@
 import Link from "next/link"
 
+import { PageHeaderBand } from "@/components/header-band"
+
 export default function NotFound() {
   return (
-    <section className="container-page flex min-h-[50vh] flex-col items-center justify-center py-20 text-center">
-      <p className="text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
-        404
-      </p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-        That page is not in the repo.
-      </h1>
-      <p className="mt-3 max-w-md text-muted-foreground">
-        It may have moved, or it never shipped. The articles index is the safest
-        next hop.
-      </p>
-      <Link
-        href="/articles/"
-        className="mt-8 inline-flex h-10 items-center rounded-md bg-navy px-4 text-[11px] font-semibold tracking-[0.14em] text-navy-foreground uppercase hover:bg-navy/90"
+    <>
+      <PageHeaderBand
+        label="404"
+        title="That page is not in the repo."
+        subline="It may have moved, or it never shipped. The articles index is the safest next hop."
       >
-        View articles
-      </Link>
-    </section>
+        <div className="mt-8">
+          <Link
+            href="/articles/"
+            className="inline-flex items-center rounded-[11px] bg-brand px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#235bd4]"
+          >
+            View articles →
+          </Link>
+        </div>
+      </PageHeaderBand>
+    </>
   )
 }

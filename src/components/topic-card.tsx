@@ -1,11 +1,6 @@
 import Link from "next/link"
 
-import {
-  articlesByTopic,
-  topicBorderClassName,
-  topicHoverClassName,
-  type Topic,
-} from "@/lib/content"
+import { articlesByTopic, type Topic } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
 function countLabel(count: number): string {
@@ -29,23 +24,19 @@ export function TopicCard({
       <Link
         href={`/tech/${topic.slug}/`}
         className={cn(
-          "flex flex-col gap-4 rounded-2xl border bg-[#f3f5f7] p-7 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:p-10",
-          topicBorderClassName[topic.slug],
-          topicHoverClassName[topic.slug]
+          "card-hover flex flex-col gap-4 rounded-[20px] bg-surface p-7 sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:p-10"
         )}
       >
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-brand uppercase">
-            Featured topic
-          </p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <p className="text-[13px] font-semibold text-brand">Featured topic</p>
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             {topic.name}
           </h3>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-body">
             {topic.description}
           </p>
         </div>
-        <p className="shrink-0 text-[11px] font-semibold tracking-[0.14em] text-brand uppercase">
+        <p className="shrink-0 text-[14px] font-semibold text-brand">
           {countLabel(count)} →
         </p>
       </Link>
@@ -55,19 +46,15 @@ export function TopicCard({
   return (
     <Link
       href={`/tech/${topic.slug}/`}
-      className={cn(
-        "flex min-h-[148px] flex-col rounded-xl border bg-[#f3f5f7] p-6 transition-colors",
-        topicBorderClassName[topic.slug],
-        topicHoverClassName[topic.slug]
-      )}
+      className="card-hover flex min-h-[148px] flex-col rounded-[20px] bg-surface p-6"
     >
-      <h3 className="text-[17px] font-semibold tracking-tight text-foreground">
+      <h3 className="text-[18px] font-semibold tracking-tight text-ink">
         {topic.name}
       </h3>
-      <p className="mt-2 flex-1 text-[14px] leading-relaxed text-muted-foreground">
+      <p className="mt-2 flex-1 text-[14px] leading-relaxed text-body">
         {topic.description}
       </p>
-      <p className="mt-4 text-[11px] font-semibold tracking-[0.14em] text-brand uppercase">
+      <p className="mt-4 text-[14px] font-semibold text-brand">
         {countLabel(count)} →
       </p>
     </Link>

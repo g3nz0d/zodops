@@ -3,24 +3,40 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { Menu, Rss, X } from "lucide-react"
 
 import { GithubIcon } from "@/components/github-icon"
 import { Logo } from "@/components/logo"
-import { RssIcon } from "@/components/rss-icon"
 import { isAnatomyVisible } from "@/lib/anatomy"
 import { ctaHref, ctaLabel, nav, site } from "@/lib/site"
 import { isCasesVisible } from "@/lib/work"
 import { cn } from "@/lib/utils"
 
-export function SiteHeader() {
-  const pathname = usePathname()
-  const [open, setOpen] = useState(false)
-  const items = nav.filter((item) => {
+function useVisibleNav() {
+  return nav.filter((item) => {
     if (item.href === "/cases/") return isCasesVisible()
     if (item.href === "/anatomy/") return isAnatomyVisible()
     return true
   })
+}
+
+export function HeaderLogoLink({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <Link
+      href="/"
+      className="inline-flex items-center rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
+      aria-label="ZodOps home"
+      onClick={onNavigate}
+    >
+      <Logo theme="dark" />
+    </Link>
+  )
+}
+
+export function HeaderNavGroup({ className }: { className?: string }) {
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const items = useVisibleNav()
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : ""
@@ -31,77 +47,72 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
-        <div className="container-page grid h-[72px] grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
-          <Link
-            href="/"
-            className="justify-self-start rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            aria-label="ZodOps home"
-            onClick={() => setOpen(false)}
+      <div className={cn("flex items-center", className)}>
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-[30px] md:flex"
+        >
+          {items.map((item) => {
+            const active =
+              pathname === item.href || pathname.startsWith(item.href)
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "text-[14px] font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-light",
+                  active
+                    ? "text-white"
+                    : "text-muted-on-dark hover:text-white"
+                )}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
+        </nav>
+
+        <div className="flex items-center gap-1 md:ml-6">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="GitHub"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-on-dark transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
           >
-            <Logo />
-          </Link>
-
-          <nav className="hidden items-center justify-center gap-6 lg:gap-8 md:flex">
-            {items.map((item) => {
-              const active =
-                pathname === item.href || pathname.startsWith(item.href)
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "text-[11px] font-medium tracking-[0.18em] uppercase transition-colors",
-                    active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
-          </nav>
-
-          <div className="hidden items-center gap-2.5 justify-self-end md:flex">
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub"
-              className="inline-flex size-9 items-center justify-center rounded-md border border-brand text-brand hover:bg-brand/5"
-            >
-              <GithubIcon />
-            </a>
-            <a
-              href="/rss.xml"
-              aria-label="Subscribe via RSS"
-              className="inline-flex size-9 items-center justify-center rounded-md bg-[#f26522] text-white hover:bg-[#e05a1c]"
-            >
-              <RssIcon />
-            </a>
-            <Link
-              href={ctaHref}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex h-9 items-center rounded-md bg-brand px-3.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand/90"
-            >
-              {ctaLabel}
-            </Link>
-          </div>
-
+            <GithubIcon className="size-[18px]" />
+          </a>
+          <a
+            href="/rss.xml"
+            aria-label="Subscribe via RSS"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-on-dark transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
+          >
+            <Rss className="size-[18px]" aria-hidden="true" />
+          </a>
+          <a
+            href={ctaHref}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="ml-1.5 inline-flex items-center rounded-[9px] bg-brand px-3.5 py-[9px] text-[14px] leading-none font-semibold text-white transition-colors hover:bg-[#235bd4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light sm:px-4"
+          >
+            {ctaLabel}
+          </a>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center justify-self-end rounded-md text-foreground hover:bg-muted md:hidden"
+            className="ml-1 inline-flex size-9 items-center justify-center rounded-lg text-muted-on-dark transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? (
+              <X className="size-5" aria-hidden="true" />
+            ) : (
+              <Menu className="size-5" aria-hidden="true" />
+            )}
           </button>
         </div>
-      </header>
+      </div>
 
       {open ? (
         <div
@@ -109,68 +120,59 @@ export function SiteHeader() {
           className="fixed inset-0 z-[100] md:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Site menu"
+          aria-label="Site navigation"
         >
           <button
             type="button"
-            className="absolute inset-0 bg-navy/40"
+            className="absolute inset-0 bg-ink/70 backdrop-blur-xs"
             aria-label="Close menu"
             onClick={() => setOpen(false)}
           />
-          <nav className="absolute top-0 right-0 flex h-full w-[min(100%,18rem)] flex-col gap-1 bg-white px-5 py-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <Logo />
+          <nav className="absolute top-0 right-0 flex h-full w-[min(100%,18rem)] flex-col border-l border-white/10 bg-ink px-6 py-5 shadow-2xl">
+            <div className="mb-6 flex h-11 items-center justify-between">
+              <HeaderLogoLink onNavigate={() => setOpen(false)} />
               <button
                 type="button"
-                className="inline-flex size-10 items-center justify-center rounded-md hover:bg-muted"
+                className="inline-flex size-9 items-center justify-center rounded-lg text-muted-on-dark hover:text-white"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
               >
-                <X className="size-5" />
+                <X className="size-5" aria-hidden="true" />
               </button>
             </div>
-            {items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-md px-1 py-3 text-sm font-medium tracking-[0.14em] text-foreground uppercase"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="mt-3 flex items-center gap-2.5">
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="GitHub"
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-brand text-brand hover:bg-brand/5"
-                onClick={() => setOpen(false)}
-              >
-                <GithubIcon />
-              </a>
-              <a
-                href="/rss.xml"
-                aria-label="Subscribe via RSS"
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-[#f26522] text-white hover:bg-[#e05a1c]"
-                onClick={() => setOpen(false)}
-              >
-                <RssIcon />
-              </a>
-              <Link
-                href={ctaHref}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-md bg-brand text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:bg-brand/90"
-                onClick={() => setOpen(false)}
-              >
-                {ctaLabel}
-              </Link>
+            <div className="flex flex-col gap-1">
+              {items.map((item) => {
+                const active =
+                  pathname === item.href || pathname.startsWith(item.href)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                      "rounded-lg px-2 py-3 text-[16px] font-medium transition-colors",
+                      active
+                        ? "bg-white/5 text-white"
+                        : "text-muted-on-dark hover:bg-white/5 hover:text-white"
+                    )}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
             </div>
           </nav>
         </div>
       ) : null}
     </>
+  )
+}
+
+export function SiteHeader() {
+  return (
+    <header className="container-page flex h-[76px] items-center justify-between gap-4">
+      <HeaderLogoLink />
+      <HeaderNavGroup />
+    </header>
   )
 }

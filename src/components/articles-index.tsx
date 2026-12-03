@@ -13,11 +13,11 @@ import {
 import { cn } from "@/lib/utils"
 
 const topicChipClassName: Record<TopicSlug, string> = {
-  "ai-agent-security": "bg-red-700/20 text-red-800",
-  "cloud-security": "bg-[#d6ebfe] text-[#2f86e0]",
-  "data-security": "bg-emerald-500/20 text-emerald-700",
-  "field-notes": "bg-[#fde4cc] text-[#c45a10]",
-  "security-automation": "bg-yellow-200 text-yellow-800",
+  "ai-agent-security": "border border-[#DCE2EA] bg-white text-ink",
+  "cloud-security": "border border-[#DCE2EA] bg-white text-ink",
+  "data-security": "border border-[#DCE2EA] bg-white text-ink",
+  "field-notes": "border border-[#DCE2EA] bg-white text-ink",
+  "security-automation": "border border-[#DCE2EA] bg-white text-ink",
 }
 
 function isFieldNote(article: Article) {

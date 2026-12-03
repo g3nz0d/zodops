@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Inter, JetBrains_Mono } from "next/font/google"
 
 import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
 import { site } from "@/lib/site"
 
 import "./globals.css"
@@ -40,16 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 -z-10 bg-white bg-cover bg-no-repeat"
-          style={{
-            backgroundImage: "url(/bg-network.webp)",
-            backgroundPosition: "right center",
-          }}
-        />
-        <SiteHeader />
+      <body className="flex min-h-full flex-col bg-white font-sans text-ink">
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>

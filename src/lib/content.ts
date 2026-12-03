@@ -17,32 +17,27 @@ export type Topic = {
 }
 
 export const topicBadgeClassName: Record<TopicSlug, string> = {
-  "ai-agent-security": "bg-red-700/10 text-red-700",
-  "cloud-security": "bg-[#75bbfd]/20 text-[#2f86e0]",
-  "data-security": "bg-emerald-500/10 text-emerald-600",
-  "field-notes": "bg-[#ED7014]/15 text-[#c45a10]",
-  "security-automation": "bg-yellow-500/20 text-yellow-700",
+  "ai-agent-security": "border border-line bg-surface text-body",
+  "cloud-security": "border border-line bg-surface text-body",
+  "data-security": "border border-line bg-surface text-body",
+  "field-notes": "border border-line bg-surface text-body",
+  "security-automation": "border border-line bg-surface text-body",
 }
 
 export const topicBorderClassName: Record<TopicSlug, string> = {
-  "ai-agent-security": "border-red-700",
-  "cloud-security": "border-[#75bbfd]",
-  "data-security": "border-emerald-500",
-  "field-notes": "border-[#ED7014]",
-  "security-automation": "border-yellow-500",
+  "ai-agent-security": "border-line",
+  "cloud-security": "border-line",
+  "data-security": "border-line",
+  "field-notes": "border-line",
+  "security-automation": "border-line",
 }
 
 export const topicHoverClassName: Record<TopicSlug, string> = {
-  "ai-agent-security":
-    "hover:!bg-red-200 focus-visible:!bg-red-200 active:!bg-red-300",
-  "cloud-security":
-    "hover:!bg-[#d6ebfe] focus-visible:!bg-[#d6ebfe] active:!bg-[#c4e1fe]",
-  "data-security":
-    "hover:!bg-emerald-100 focus-visible:!bg-emerald-100 active:!bg-emerald-200",
-  "field-notes":
-    "hover:!bg-[#fde4cc] focus-visible:!bg-[#fde4cc] active:!bg-[#fcd4b0]",
-  "security-automation":
-    "hover:!bg-yellow-100 focus-visible:!bg-yellow-100 active:!bg-yellow-200",
+  "ai-agent-security": "hover:border-brand focus-visible:border-brand",
+  "cloud-security": "hover:border-brand focus-visible:border-brand",
+  "data-security": "hover:border-brand focus-visible:border-brand",
+  "field-notes": "hover:border-brand focus-visible:border-brand",
+  "security-automation": "hover:border-brand focus-visible:border-brand",
 }
 
 export const topics: Topic[] = [

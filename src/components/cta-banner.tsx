@@ -1,42 +1,38 @@
 import { site } from "@/lib/site"
 
-export function CtaBanner() {
+export function CtaBanner({
+  label,
+  heading = "Building something bold in agent security?",
+  description = "I'm looking for a team building what's next. Let's talk shop.",
+}: {
+  label?: string
+  heading?: string
+  description?: string
+}) {
   return (
-    <section className="container-page pb-16">
-      <div className="flex flex-col gap-8 rounded-2xl border border-brand bg-navy px-7 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-        <div className="max-w-xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-[2rem]">
-            Building something bold in agent security?
+    <section className="container-page pb-20 pt-4">
+      <div className="cta-band-bg flex flex-col gap-8 rounded-[28px] p-8 sm:p-14 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div className="max-w-2xl">
+          {label ? (
+            <p className="mb-3 text-[14px] font-semibold text-label-on-dark">
+              {label}
+            </p>
+          ) : null}
+          <h2 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-white sm:text-[34px]">
+            {heading}
           </h2>
-          <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-white/70">
-            <p>
-              Thirteen years securing cloud and data. Lately, hunting shadow assistants
-              with DSPM, DLP, and CASB tools: catching secret keys pasted into
-              chatbots, separating sanctioned assistants from the rest, and closing MCP
-              server gaps before they leak. No slideware. Just hands in the
-              configs and logs.
-            </p>
-            <p>
-              Now I&apos;m looking for a new team building what&apos;s next in
-              agent security.
-            </p>
-            <p>Ping me. Let&apos;s talk shop.</p>
-          </div>
+          <p className="mt-3 text-[17px] leading-[1.55] text-muted-on-dark sm:text-[18px]">
+            {description}
+          </p>
         </div>
-        <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto lg:min-w-[13.5rem]">
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex h-10 items-center justify-center rounded-md bg-brand px-4 text-sm font-medium text-white outline-none hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Email me
-          </a>
+        <div className="shrink-0">
           <a
             href={site.linkedin}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex h-10 items-center justify-center rounded-md bg-brand px-4 text-sm font-medium text-white outline-none hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-[12px] bg-brand px-[26px] py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-[#235bd4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
           >
-            Connect on LinkedIn
+            Connect on LinkedIn →
           </a>
         </div>
       </div>

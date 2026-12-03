@@ -39,9 +39,23 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* ZodOps design tokens */
+  --color-ink: var(--ink);
   --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-label-on-dark: var(--label-on-dark);
+  --color-muted-on-dark: var(--muted-on-dark);
+  --color-faint-on-dark: var(--faint-on-dark);
+  --color-body: var(--body);
+  --color-meta: var(--meta);
+  --color-prose: var(--prose);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-surface: var(--surface);
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -52,27 +66,40 @@
 }
 
 :root {
+  --ink: #0B1220;
+  --brand: #2F6FED;
+  --brand-light: #7EA6FF;
+  --label-on-dark: #9DBBFF;
+  --muted-on-dark: #B4C0D3;
+  --faint-on-dark: #9AA8BD;
+  --body: #4B5563;
+  --meta: #6B7280;
+  --prose: #1F2937;
+  --line: #E3E8EF;
+  --line-soft: #E8ECF2;
+  --surface: #F5F7FA;
+
   --background: #ffffff;
-  --foreground: #12161c;
+  --foreground: #0B1220;
   --card: #ffffff;
-  --card-foreground: #12161c;
+  --card-foreground: #0B1220;
   --popover: #ffffff;
-  --popover-foreground: #12161c;
-  --primary: #1c2432;
-  --primary-foreground: #f8fafc;
-  --secondary: #f1f4f8;
-  --secondary-foreground: #1c2432;
-  --muted: #f4f6f8;
-  --muted-foreground: #6b7280;
-  --accent: #eef2f6;
-  --accent-foreground: #1c2432;
+  --popover-foreground: #0B1220;
+  --primary: #0B1220;
+  --primary-foreground: #ffffff;
+  --secondary: #F5F7FA;
+  --secondary-foreground: #0B1220;
+  --muted: #F5F7FA;
+  --muted-foreground: #6B7280;
+  --accent: #F5F7FA;
+  --accent-foreground: #0B1220;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e6eaef;
-  --input: #e6eaef;
-  --ring: #2f6fed;
-  --brand: #2f6fed;
-  --navy: #1c2432;
-  --navy-foreground: #e8edf4;
+  --border: #E3E8EF;
+  --input: #E3E8EF;
+  --ring: #2F6FED;
+  --navy: #0B1220;
+  --navy-foreground: #E8EDF4;
+
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -101,18 +128,10 @@
   }
 }
 
-@utility hero-grid {
-  background-color: #f7f8fa;
-  background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 1600px;
+  max-width: 1200px;
   padding-inline: 1.25rem;
 }
 
@@ -122,54 +141,75 @@
   }
 }
 
-@media (min-width: 1536px) {
-  .container-page {
-    padding-inline: 3rem;
+.header-band-bg {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(
+      ellipse 900px 600px at 80% 20%,
+      rgba(47, 111, 237, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+.cta-band-bg {
+  background-color: var(--ink);
+  background-image: radial-gradient(
+    ellipse 700px 300px at 90% 100%,
+    rgba(47, 111, 237, 0.18),
+    transparent 70%
+  );
+}
+
+.card-hover,
+.writing-card {
+  border: 1px solid var(--line);
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.card-hover:hover,
+.card-hover:focus-visible,
+.writing-card:hover,
+.writing-card:focus-visible {
+  border-color: var(--brand);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(11, 18, 32, 0.45);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
-.writing-card:hover,
-.writing-card:focus-visible {
-  background-color: var(--brand);
-  box-shadow: 0 14px 32px -16px rgb(15 23 42 / 0.38);
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #4ade80;
 }
 
-.writing-card:hover .writing-card-ink,
-.writing-card:focus-visible .writing-card-ink {
-  color: #ffffff;
-}
-
-.writing-card:hover .writing-card-read,
-.writing-card:focus-visible .writing-card-read {
-  color: #f26522;
-}
-
-.writing-card:hover .writing-card-badge[data-topic="ai-agent-security"],
-.writing-card:focus-visible .writing-card-badge[data-topic="ai-agent-security"] {
-  color: #9f1239;
-  background-color: #fecdd3;
-}
-
-.writing-card:hover .writing-card-badge[data-topic="cloud-security"],
-.writing-card:focus-visible .writing-card-badge[data-topic="cloud-security"] {
-  color: #1d4f8f;
-  background-color: #d6ebfe;
-}
-
-.writing-card:hover .writing-card-badge[data-topic="data-security"],
-.writing-card:focus-visible .writing-card-badge[data-topic="data-security"] {
-  color: #065f46;
-  background-color: #a7f3d0;
-}
-
-.writing-card:hover .writing-card-badge[data-topic="field-notes"],
-.writing-card:focus-visible .writing-card-badge[data-topic="field-notes"] {
-  color: #9a3412;
-  background-color: #fed7aa;
-}
-
-.writing-card:hover .writing-card-badge[data-topic="security-automation"],
-.writing-card:focus-visible .writing-card-badge[data-topic="security-automation"] {
-  color: #854d0e;
-  background-color: #fde68a;
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #4ade80;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }

@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { HeaderBand } from "@/components/header-band"
 import { PrinciplesSection } from "@/components/principles-section"
 import { ArticleCard } from "@/components/article-card"
 import { CtaBanner } from "@/components/cta-banner"
@@ -12,7 +13,8 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero-grid relative flex min-h-[calc(100vh-72px)] w-full items-center border-b border-border/70">
+      <HeaderBand />
+      <section className="relative flex min-h-[calc(100vh-76px)] w-full items-center border-b border-line bg-surface">
         <HeroIntro />
         <div className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-muted-foreground">
           <span className="text-xs font-medium tracking-[0.16em] uppercase">

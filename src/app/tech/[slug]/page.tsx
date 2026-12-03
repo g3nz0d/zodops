@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { ArticleCard } from "@/components/article-card"
 import { CaseStudyCard } from "@/components/case-study-card"
-import {
-  articlesByTopic,
-  getTopic,
-  topicSlugs,
-} from "@/lib/content"
+import { PageHeaderBand } from "@/components/header-band"
+import { articlesByTopic, getTopic, topicSlugs } from "@/lib/content"
 import { casesByTopic } from "@/lib/work"
 
 type Props = PageProps<"/tech/[slug]">
@@ -40,46 +38,52 @@ export default async function TopicPage({ params }: Props) {
   const studies = casesByTopic(topic.slug)
 
   return (
-    <section className="container-page py-14 sm:py-16">
-      <p className="text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
-        Topic
-      </p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-        {topic.name}
-      </h1>
-      <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-        {topic.longDescription}
-      </p>
+    <>
+      <PageHeaderBand
+        label={
+          <span>
+            <Link href="/tech/" className="hover:underline">
+              Topics
+            </Link>
+            {" / "}
+            {topic.label}
+          </span>
+        }
+        title={topic.name}
+        subline={topic.longDescription}
+      />
 
-      <div className="mt-10">
-        <h2 className="text-xl font-semibold tracking-tight">
-          Articles on {topic.name}
-        </h2>
-        {posts.length === 0 ? (
-          <p className="mt-4 text-muted-foreground">
-            First articles in progress. Check back soon.
-          </p>
-        ) : (
-          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
-          </div>
-        )}
-      </div>
-
-      {studies.length > 0 ? (
-        <div className="mt-14">
-          <h2 className="text-xl font-semibold tracking-tight">
-            Cases on {topic.name}
+      <section className="container-page py-16">
+        <div>
+          <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-brand">
+            Articles on {topic.name}
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {studies.map((study) => (
-              <CaseStudyCard key={study.slug} study={study} />
-            ))}
-          </div>
+          {posts.length === 0 ? (
+            <p className="mt-4 text-body">
+              First articles in progress. Check back soon.
+            </p>
+          ) : (
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {posts.map((article) => (
+                <ArticleCard key={article.slug} article={article} />
+              ))}
+            </div>
+          )}
         </div>
-      ) : null}
-    </section>
+
+        {studies.length > 0 ? (
+          <div className="mt-16">
+            <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-brand">
+              Cases on {topic.name}
+            </h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {studies.map((study) => (
+                <CaseStudyCard key={study.slug} study={study} />
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </section>
+    </>
   )
 }
