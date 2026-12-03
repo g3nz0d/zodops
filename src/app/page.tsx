@@ -1,81 +1,113 @@
 import Link from "next/link"
 
-import { HeaderBand } from "@/components/header-band"
-import { PrinciplesSection } from "@/components/principles-section"
-import { ArticleCard } from "@/components/article-card"
 import { CtaBanner } from "@/components/cta-banner"
-import { HeroIntro } from "@/components/hero-intro"
-import { TopicCard } from "@/components/topic-card"
-import { publishedArticles, topics } from "@/lib/content"
+import { AlignedHeroHeaderBand } from "@/components/header-band"
+import { AgentScannerCard, HeroIntro } from "@/components/hero-intro"
+import { firstSentence, publishedArticles, topicBySlug } from "@/lib/content"
 
 export default function HomePage() {
   const latest = publishedArticles.slice(0, 3)
 
   return (
     <>
-      <HeaderBand />
-      <section className="relative flex min-h-[calc(100vh-76px)] w-full items-center border-b border-line bg-surface">
-        <HeroIntro />
-        <div className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-muted-foreground">
-          <span className="text-xs font-medium tracking-[0.16em] uppercase">
-            Scroll to explore
-          </span>
-          <svg
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="size-4 animate-bounce"
-          >
-            <path d="M12 5v14" />
-            <path d="m19 12-7 7-7-7" />
-          </svg>
-        </div>
-      </section>
+      <AlignedHeroHeaderBand left={<HeroIntro />} right={<AgentScannerCard />} />
 
-      <PrinciplesSection />
-
-      <section className="container-page py-16 sm:py-20">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-            Latest articles
+      <section className="container-page pt-24 pb-[72px]">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-brand">
+            Latest Writing
           </h2>
           <Link
             href="/articles/"
-            className="text-[13px] font-medium text-brand hover:underline"
+            className="text-[15px] font-semibold text-brand transition-colors hover:underline"
           >
-            View all articles
+            All {publishedArticles.length} articles →
           </Link>
         </div>
+
         {latest.length > 0 ? (
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {latest.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {latest.map((article) => {
+              const topic = topicBySlug(article.topic)
+              return (
+                <article key={article.slug} className="h-full">
+                  <Link
+                    href={`/articles/${article.slug}/`}
+                    className="card-hover flex h-full flex-col rounded-[20px] bg-white p-[30px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    <p className="text-[13px] font-medium text-meta">
+                      {topic.label} · {article.minutes} min
+                    </p>
+                    <h3 className="mt-3 text-[21px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink">
+                      {article.title}
+                    </h3>
+                    <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-body">
+                      {firstSentence(article.excerpt)}
+                    </p>
+                    <span className="mt-6 text-[14px] font-semibold text-brand">
+                      Read →
+                    </span>
+                  </Link>
+                </article>
+              )
+            })}
           </div>
         ) : (
-          <p className="mt-8 text-muted-foreground">
+          <p className="mt-8 text-body">
             First essays are in progress. Check back soon.
           </p>
         )}
       </section>
 
-      <section className="container-page pb-16 sm:pb-20">
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-          Explore by topic
-        </h2>
-        <div className="mt-8 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
-          {topics.map((topic) => (
-            <TopicCard key={topic.slug} topic={topic} />
-          ))}
+      <section className="container-page pb-16">
+        <div className="grid gap-6 md:grid-cols-2">
+          <Link
+            href="/cases/"
+            className="card-hover flex items-center justify-between gap-6 rounded-[20px] bg-surface px-8 py-[30px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            <div>
+              <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                Case studies
+              </h2>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-body">
+                What I found, what I fixed, what changed.
+              </p>
+            </div>
+            <span
+              className="shrink-0 text-[20px] font-semibold text-brand"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </Link>
+
+          <Link
+            href="/anatomy/"
+            className="card-hover flex items-center justify-between gap-6 rounded-[20px] bg-surface px-8 py-[30px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            <div>
+              <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-ink">
+                Config teardowns
+              </h2>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-body">
+                Real configs, taken apart line by line.
+              </p>
+            </div>
+            <span
+              className="shrink-0 text-[20px] font-semibold text-brand"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </Link>
         </div>
       </section>
 
-      <CtaBanner />
+      <CtaBanner
+        label="Open to new roles"
+        heading="Building something bold in agent security?"
+        description="I'm looking for a team building what's next. Let's talk shop."
+      />
     </>
   )
 }

@@ -2778,3 +2778,16 @@ export function formatDate(date: string): string {
     year: "numeric",
   }).format(new Date(`${date}T00:00:00`))
 }
+
+export function formatShortDate(date: string): string {
+  const d = new Date(`${date}T00:00:00`)
+  const month = new Intl.DateTimeFormat("en-US", { month: "short" }).format(d)
+  const day = String(d.getDate()).padStart(2, "0")
+  return `${month} ${day}`
+}
+
+export function firstSentence(text: string): string {
+  const normalized = text.replace(/\s+/g, " ").trim()
+  const match = normalized.match(/^.*?[.!?](?=\s|$)/)
+  return match ? match[0] : normalized
+}
