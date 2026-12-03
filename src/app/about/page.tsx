@@ -59,26 +59,26 @@ export default function AboutPage() {
 
               <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">
                 <div>
-                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
+                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-brand">
                     {site.years}
                   </div>
-                  <div className="mt-1 text-[14px] text-faint-on-dark">
+                  <div className="mt-1 text-[14px] text-label-on-dark">
                     years in security
                   </div>
                 </div>
                 <div>
-                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
+                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-brand">
                     8+
                   </div>
-                  <div className="mt-1 text-[14px] text-faint-on-dark">
+                  <div className="mt-1 text-[14px] text-label-on-dark">
                     industries
                   </div>
                 </div>
                 <div>
-                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
+                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-brand">
                     {publishedArticles.length}
                   </div>
-                  <div className="mt-1 text-[14px] text-faint-on-dark">
+                  <div className="mt-1 text-[14px] text-label-on-dark">
                     articles published
                   </div>
                 </div>
@@ -86,14 +86,14 @@ export default function AboutPage() {
                   <a
                     href={site.book.href}
                     target="_blank"
-                    rel="noreferrer noopener"
+                    rel="noopener"
                     title={site.book.title}
                     className="group inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-light"
                   >
-                    <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-brand-light">
+                    <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-brand transition-colors group-hover:text-[#5B8DEF]">
                       1 ↗
                     </div>
-                    <div className="mt-1 text-[14px] text-faint-on-dark transition-colors group-hover:text-white">
+                    <div className="mt-1 text-[14px] text-label-on-dark group-hover:underline">
                       published book
                     </div>
                   </a>
@@ -119,45 +119,48 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <p className="text-[28px] leading-[1.3] font-semibold tracking-[-0.015em] text-brand lg:whitespace-nowrap">
-            I build security that protects the business without slowing it down.
-          </p>
+          <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-x-[72px] lg:gap-y-0">
+            <div className="about-story-col min-w-0">
+              <p className="about-lead">
+                I build security that protects the business without slowing it
+                down.
+              </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-[112px] lg:gap-y-0">
-            <div className="min-w-0 space-y-7 text-[17px] leading-[1.75] text-prose">
-              <p>
-                For 13 years I&rsquo;ve built security controls that have to
-                work in the real world, not just on a whiteboard.
-              </p>
-              <p>
-                Most of that time has been spent inside enterprise cloud,
-                DevOps, container, and data-protection programs, where the
-                stakes cut both ways. A bad control slows thousands of
-                engineers. A missing one exposes everything they ship. The craft
-                is finding the line that protects the business without getting
-                in its way.
-              </p>
-              <p>
-                Today that same problem has a new shape. Agents read your data,
-                call your tools, and act with credentials of their own. The
-                question is no longer just who has access&hellip;it&rsquo;s what
-                an agent can do with it. That&rsquo;s where I spend my time now:
-                agent permissions, tool and MCP trust, and keeping sensitive
-                data from flowing where it shouldn&rsquo;t.
-              </p>
-              <p>
-                ZodOps is my working notebook. Inside are write-ups on image
-                provenance, IAM graphs, admission policy, DSPM, DLP, and agent
-                security. Each one aims to be practical enough to use and
-                specific enough to build on. My rule of thumb: if a design
-                can&rsquo;t be committed to a repo, it isn&rsquo;t finished.
-              </p>
-              <p>
-                If you&rsquo;re building in agent or data security, or wrestling
-                with a control that keeps getting bypassed, I&rsquo;d love to
-                hear about it.
-              </p>
-              <p>Ping me and let&rsquo;s talk shop.</p>
+              <div className="space-y-7 text-[17px] leading-[1.75] text-prose">
+                <p>
+                  For 13 years I&rsquo;ve built security controls that have to
+                  work in the real world, not just on a whiteboard.
+                </p>
+                <p>
+                  Most of that time has been spent inside enterprise cloud,
+                  DevOps, container, and data-protection programs, where the
+                  stakes cut both ways. A bad control slows thousands of
+                  engineers. A missing one exposes everything they ship. The
+                  craft is finding the line that protects the business without
+                  getting in its way.
+                </p>
+                <p>
+                  Today that same problem has a new shape. Agents read your
+                  data, call your tools, and act with credentials of their own.
+                  The question is no longer just who has access&hellip;it&rsquo;s
+                  what an agent can do with it. That&rsquo;s where I spend my
+                  time now: agent permissions, tool and MCP trust, and keeping
+                  sensitive data from flowing where it shouldn&rsquo;t.
+                </p>
+                <p>
+                  ZodOps is my working notebook. Inside are write-ups on image
+                  provenance, IAM graphs, admission policy, DSPM, DLP, and agent
+                  security. Each one aims to be practical enough to use and
+                  specific enough to build on. My rule of thumb: if a design
+                  can&rsquo;t be committed to a repo, it isn&rsquo;t finished.
+                </p>
+                <p>
+                  If you&rsquo;re building in agent or data security, or
+                  wrestling with a control that keeps getting bypassed,
+                  I&rsquo;d love to hear about it.
+                </p>
+                <p>Ping me and let&rsquo;s talk shop.</p>
+              </div>
             </div>
 
             <div className="min-w-0 space-y-6">

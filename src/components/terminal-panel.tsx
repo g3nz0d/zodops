@@ -56,11 +56,11 @@ export function TerminalPanel({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[14px] border border-line shadow-[0_12px_40px_-18px_rgba(11,18,32,0.28)]",
+        "w-full max-w-full rounded-[14px] border border-line shadow-[0_12px_40px_-18px_rgba(11,18,32,0.28)]",
         showStats ? "bg-white" : "bg-ink"
       )}
     >
-      <div className="bg-ink px-5 pt-5 pb-6">
+      <div className="min-w-0 rounded-[13px] bg-ink px-5 pt-5 pb-6">
         <div className="mb-4 flex items-center gap-2">
           <span className="size-[10px] rounded-full bg-[#ff5f57]" />
           <span className="size-[10px] rounded-full bg-[#febc2e]" />
