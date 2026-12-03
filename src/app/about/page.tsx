@@ -47,7 +47,7 @@ export default function AboutPage() {
                 About · Zodi Tagedini
               </p>
               <h1 className={heroH1ClassName}>
-                Now securing what agents can touch.
+                Securing what AI agents can reach.
               </h1>
 
               <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
