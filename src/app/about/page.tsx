@@ -42,12 +42,13 @@ export default function AboutPage() {
               <p className="text-[14px] font-semibold text-label-on-dark">
                 About · Zodi Tagedini
               </p>
-              <h1 className="mt-3 text-[44px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[64px] lg:text-[72px]">
+              <h1 className="mt-3 text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[56px]">
                 Now securing what agents can touch.
               </h1>
               <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
-                Enterprise security architect. Military veteran. Based in San
-                Diego.
+                <span className="block">Enterprise security architect.</span>
+                <span className="block">Military veteran.</span>
+                <span className="block">Based in San Diego.</span>
               </p>
 
               <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">

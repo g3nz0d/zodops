@@ -60,12 +60,8 @@ export function HeaderNavGroup({ className }: { className?: string }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={cn(
-                  "text-[14px] font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-light",
-                  active
-                    ? "text-white"
-                    : "text-muted-on-dark hover:text-white"
-                )}
+                aria-current={active ? "page" : undefined}
+                className="text-[14px] font-medium text-muted-on-dark transition-colors outline-none hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-light aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]"
               >
                 {item.label}
               </Link>
@@ -149,12 +145,8 @@ export function HeaderNavGroup({ className }: { className?: string }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={cn(
-                      "rounded-lg px-2 py-3 text-[16px] font-medium transition-colors",
-                      active
-                        ? "bg-white/5 text-white"
-                        : "text-muted-on-dark hover:bg-white/5 hover:text-white"
-                    )}
+                    aria-current={active ? "page" : undefined}
+                    className="rounded-lg px-2 py-3 text-[16px] font-medium text-muted-on-dark transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:bg-white/5 aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]"
                     onClick={() => setOpen(false)}
                   >
                     {item.label}

@@ -43,7 +43,15 @@ export default function AnatomyPage() {
       <PageHeaderBand
         label="Anatomy · config teardowns"
         title="Real configs, dissected."
-        subline="Teardowns of real configurations. What they grant, and the line you'd change. Not tutorials."
+        subline={
+          <>
+            <span className="block">Teardowns of real configurations.</span>
+            <span className="block">
+              What they grant, and the line you&apos;d change.
+            </span>
+            <span className="block">Not tutorials.</span>
+          </>
+        }
         aside={
           featured ? (
             <div className={heroCardClassName}>

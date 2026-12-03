@@ -48,9 +48,9 @@ export function ArticlesIndex() {
           onClick={() => selectTopic("all")}
           aria-pressed={activeTopic === "all"}
           className={cn(
-            "rounded-full border px-4 py-[9px] text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+            "rounded-full border px-4 py-[9px] text-[14px] font-medium transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
             activeTopic === "all"
-              ? "border-ink bg-ink text-white"
+              ? "border-brand bg-brand text-white"
               : "border-[#DCE2EA] bg-white text-body hover:border-ink/40 hover:text-ink"
           )}
         >
@@ -66,9 +66,9 @@ export function ArticlesIndex() {
               onClick={() => selectTopic(topic.slug)}
               aria-pressed={isActive}
               className={cn(
-                "rounded-full border px-4 py-[9px] text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                "rounded-full border px-4 py-[9px] text-[14px] font-medium transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
                 isActive
-                  ? "border-ink bg-ink text-white"
+                  ? "border-brand bg-brand text-white"
                   : "border-[#DCE2EA] bg-white text-body hover:border-ink/40 hover:text-ink"
               )}
             >
