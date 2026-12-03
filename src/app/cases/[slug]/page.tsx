@@ -70,32 +70,34 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="flex items-center py-16 lg:min-h-[560px] lg:py-24">
-          <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="min-w-0 lg:col-span-7">
-              <nav
-                aria-label="Breadcrumb"
-                className="text-[14px] font-semibold text-label-on-dark"
+        <Container className="py-16 lg:min-h-[560px] lg:py-20">
+          <div>
+            <nav
+              aria-label="Breadcrumb"
+              className="text-[14px] font-semibold text-label-on-dark"
+            >
+              <Link href="/cases/" className="hover:underline">
+                Cases
+              </Link>
+              <span
+                className="mx-2 text-label-on-dark/60"
+                aria-hidden="true"
               >
-                <Link href="/cases/" className="hover:underline">
-                  Cases
-                </Link>
-                <span
-                  className="mx-2 text-label-on-dark/60"
-                  aria-hidden="true"
-                >
-                  /
-                </span>
-                <Link href={`/tech/${topic.slug}/`} className="hover:underline">
-                  {topic.label}
-                </Link>
-              </nav>
+                /
+              </span>
+              <Link href={`/tech/${topic.slug}/`} className="hover:underline">
+                {topic.label}
+              </Link>
+            </nav>
 
-              <h1 className="mt-3 text-[44px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[64px] lg:text-[72px]">
-                {study.title}
-              </h1>
+            <h1 className="mt-3 text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[52px] xl:text-[64px]">
+              {study.title}
+            </h1>
+          </div>
 
-              <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+            <div className="min-w-0 lg:col-span-7">
+              <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 {study.excerpt}
               </p>
             </div>

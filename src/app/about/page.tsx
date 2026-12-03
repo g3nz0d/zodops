@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
-import { HeaderBand } from "@/components/header-band"
+import { HeaderBand, heroH1ClassName } from "@/components/header-band"
 import { TerminalPanel, type TerminalLine } from "@/components/terminal-panel"
 import { publishedArticles } from "@/lib/content"
 import { site } from "@/lib/site"
@@ -36,22 +36,26 @@ export default function AboutPage() {
   return (
     <>
       <HeaderBand>
-        <Container className="flex items-stretch pt-16 lg:min-h-[560px] lg:pt-0">
-          <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="flex min-w-0 flex-col justify-center lg:col-span-7 lg:py-16">
-              <p className="text-[14px] font-semibold text-label-on-dark">
-                About · Zodi Tagedini
-              </p>
-              <h1 className="mt-3 text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[56px]">
-                Now securing what agents can touch.
-              </h1>
-              <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
-                <span className="block">Enterprise security architect.</span>
+        <Container className="pt-16 lg:min-h-[560px] lg:pt-20">
+          <div>
+            <p className="text-[14px] font-semibold text-label-on-dark">
+              About · Zodi Tagedini
+            </p>
+            <h1 className={heroH1ClassName}>
+              Now securing what agents can touch.
+            </h1>
+          </div>
+
+          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+            <div className="min-w-0 lg:col-span-7 lg:pb-20">
+              <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+                <span className="block">Hi - I&apos;m Zodi.</span>
+                <span className="block">An Enterprise Security Architect.</span>
                 <span className="block">Military veteran.</span>
-                <span className="block">Based in San Diego.</span>
+                <span className="block">San Diegan.</span>
               </p>
 
-              <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">
+              <div className="mt-10 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">
                 <div>
                   <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
                     {site.years}
@@ -95,14 +99,14 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="flex items-end lg:col-span-5 lg:pt-12">
-              <div className="relative h-[420px] w-full overflow-hidden rounded-t-[24px] lg:h-[512px]">
+            <div className="flex items-end lg:col-span-5">
+              <div className="relative h-[380px] w-full overflow-hidden rounded-t-[24px] lg:h-[420px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/zodi.jpg"
                   alt="Zodi Tagedini"
                   width={470}
-                  height={512}
+                  height={420}
                   className="size-full object-cover object-top"
                 />
                 <div

@@ -1,14 +1,14 @@
 import Link from "next/link"
 
-import { heroCardClassName } from "@/components/header-band"
+import { heroCardClassName, heroH1ClassName } from "@/components/header-band"
 import { site } from "@/lib/site"
 
 const heroButtonClassName =
   "inline-flex items-center justify-center rounded-[11px] bg-brand px-6 py-[15px] text-[15px] leading-none font-semibold text-white transition-colors hover:bg-[#235bd4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
 
-export function HeroIntro() {
+export function HeroHeading() {
   return (
-    <div className="min-w-0">
+    <div>
       <p className="flex items-center gap-2.5 text-[18px] font-medium text-label-on-dark">
         <span
           className="inline-block size-2 shrink-0 rounded-full bg-[#4ADE80]"
@@ -17,11 +17,15 @@ export function HeroIntro() {
         <span>{site.role}</span>
       </p>
 
-      <h1 className="mt-4 text-[44px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[64px] lg:text-[72px] lg:whitespace-nowrap">
-        Zodi Tagedini
-      </h1>
+      <h1 className={heroH1ClassName}>Zodi Tagedini</h1>
+    </div>
+  )
+}
 
-      <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+export function HeroIntro() {
+  return (
+    <div className="min-w-0">
+      <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
         <span className="block">
           Thirteen years securing cloud and data for enterprises.
         </span>

@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
 import { HeaderBand } from "@/components/header-band"
-import { AgentScannerCard, HeroIntro } from "@/components/hero-intro"
+import { AgentScannerCard, HeroHeading, HeroIntro } from "@/components/hero-intro"
 import { firstSentence, publishedArticles, topicBySlug } from "@/lib/content"
 
 export default function HomePage() {
@@ -12,8 +12,9 @@ export default function HomePage() {
   return (
     <>
       <HeaderBand>
-        <Container className="flex items-center py-16 lg:min-h-[560px]">
-          <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <Container className="py-16 lg:min-h-[560px] lg:py-20">
+          <HeroHeading />
+          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             <div className="min-w-0 lg:col-span-7">
               <HeroIntro />
             </div>
