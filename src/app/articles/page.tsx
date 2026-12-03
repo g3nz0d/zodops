@@ -26,6 +26,7 @@ export default function ArticlesPage() {
         label={`Articles · ${publishedArticles.length} published`}
         title="The playbook I wish I'd had."
         subline="Implementation-level guides for securing cloud, data and agents."
+        sublineClassName="lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(16px,1.53vw,22px)]"
         aside={
           latest && latestTopic ? (
             <div className={`${heroCardClassName} p-8`}>
@@ -35,7 +36,7 @@ export default function ArticlesPage() {
               <p className="mt-3 text-[13px] font-medium text-faint-on-dark">
                 {latestTopic.label} · {latest.minutes} min
               </p>
-              <h2 className="mt-2 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-white">
+              <h2 className="mt-2 text-[20px] leading-tight font-semibold tracking-[-0.015em] text-white lg:text-[clamp(14px,1.38vw,21px)] lg:whitespace-nowrap">
                 {latest.title}
               </h2>
               <p className="mt-2 text-[15px] leading-[1.55] text-muted-on-dark">

@@ -36,6 +36,7 @@ export function PageHeaderBand({
   title,
   subline,
   titleClassName,
+  sublineClassName,
   aside,
   children,
 }: {
@@ -43,6 +44,7 @@ export function PageHeaderBand({
   title: ReactNode
   subline?: ReactNode
   titleClassName?: string
+  sublineClassName?: string
   aside?: ReactNode
   children?: ReactNode
 }) {
@@ -57,7 +59,12 @@ export function PageHeaderBand({
         {title}
       </h1>
       {subline ? (
-        <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+        <p
+          className={cn(
+            "mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]",
+            sublineClassName
+          )}
+        >
           {subline}
         </p>
       ) : null}
