@@ -86,7 +86,7 @@ export function ArticlesIndex() {
               <Link
                 key={article.slug}
                 href={`/articles/${article.slug}/`}
-                className="group flex flex-col gap-2 border-b border-line px-4 py-[26px] transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:flex-row md:items-baseline md:gap-6"
+                className="group flex flex-col gap-2 border-b border-line py-[26px] transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:flex-row md:items-baseline md:gap-6"
               >
                 <time
                   dateTime={article.date}
