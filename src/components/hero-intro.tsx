@@ -69,7 +69,7 @@ const scannerFindings = [
 export function AgentScannerCard() {
   return (
     <div className="max-w-full overflow-hidden rounded-[18px] border border-[rgba(126,166,255,0.28)] bg-[rgba(7,12,22,0.85)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-      <div className="border-b border-white/[0.08] px-[26px] pt-6 pb-5">
+      <div className="border-b border-white/[0.08] px-5 pt-6 pb-5 sm:px-[26px]">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="pulse-dot shrink-0" aria-hidden="true" />
@@ -90,8 +90,8 @@ export function AgentScannerCard() {
         </p>
       </div>
 
-      <div className="px-[26px] pt-[18px] pb-[22px]">
-        <div className="overflow-x-auto font-mono text-[12.5px] leading-[1.9]">
+      <div className="px-5 pt-[18px] pb-[22px] sm:px-[26px]">
+        <div className="overflow-x-auto font-mono text-[11px] leading-[1.9] sm:text-[12.5px]">
           <div className="text-[#7EB6FF]">$ scan ./mcp.json</div>
           <div className="mt-1 space-y-0.5">
             {scannerFindings.map((row) => (
@@ -99,11 +99,11 @@ export function AgentScannerCard() {
                 key={`${row.severity}-${row.message}`}
                 className="flex items-baseline whitespace-nowrap"
               >
-                <span className={`w-[72px] shrink-0 ${row.severityClassName}`}>
+                <span className={`w-[60px] shrink-0 sm:w-[72px] ${row.severityClassName}`}>
                   {row.severity}
                 </span>
                 <span className="text-white/90">{row.message}</span>
-                <span className="ml-auto pl-5 text-[#8C9AB0]">{row.server}</span>
+                <span className="ml-auto pl-3 text-[#8C9AB0] sm:pl-5">{row.server}</span>
               </div>
             ))}
           </div>

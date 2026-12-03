@@ -52,10 +52,10 @@ export default function AnatomyPage() {
                 (row) => row.label.toLowerCase() === "the miss"
               )
               return (
-                <article key={item.slug} className="h-full">
+                <article key={item.slug} className="h-full min-w-0">
                   <Link
                     href={`/anatomy/${item.slug}/`}
-                    className="card-hover flex h-full flex-col overflow-hidden rounded-[22px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="card-hover flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     <div className="overflow-x-auto bg-ink px-[26px] py-[22px] font-mono text-[14px] leading-[1.8]">
                       <div className="whitespace-nowrap text-[#5B6B82]">

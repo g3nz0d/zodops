@@ -116,7 +116,7 @@ export default function AboutPage() {
       </HeaderBand>
 
       <section className="container-page py-16 lg:py-[88px]">
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,640px)_minmax(0,440px)] lg:items-start lg:justify-between lg:gap-14">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,492px)] lg:items-start lg:justify-between lg:gap-14">
           <div className="max-w-[640px] space-y-6 text-[19px] leading-[1.75] text-prose">
             <p className="text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[26px]">
               I&rsquo;m Zodi, a security architect and military veteran based in
