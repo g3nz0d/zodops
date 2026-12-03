@@ -154,9 +154,9 @@ export const principles: Principle[] = [
 export const articles: Article[] = [
   {
     slug: "model-misuse",
-    title: "Model Misuse: The Risk That Uses the Front Door",
+    title: "The Risk That Uses the Front Door",
     excerpt:
-      "The request is authenticated. The session is valid. The logs look normal. That's exactly why misuse gets missed.",
+      "The request is authenticated. The session is valid. The logs look normal.\nThat's exactly why model misuse gets missed.",
     topic: "ai-agent-security",
     minutes: 8,
     date: "2026-12-03",
