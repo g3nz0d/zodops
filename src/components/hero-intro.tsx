@@ -6,9 +6,9 @@ import { site } from "@/lib/site"
 const heroButtonClassName =
   "inline-flex items-center justify-center rounded-[11px] bg-brand px-6 py-[15px] text-[15px] leading-none font-semibold text-white transition-colors hover:bg-[#235bd4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
 
-export function HeroHeading() {
+export function HeroIntro() {
   return (
-    <div>
+    <div className="min-w-0">
       <p className="flex items-center gap-2.5 text-[18px] font-medium text-label-on-dark">
         <span
           className="inline-block size-2 shrink-0 rounded-full bg-[#4ADE80]"
@@ -18,14 +18,8 @@ export function HeroHeading() {
       </p>
 
       <h1 className={heroH1ClassName}>Zodi Tagedini</h1>
-    </div>
-  )
-}
 
-export function HeroIntro() {
-  return (
-    <div className="min-w-0">
-      <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+      <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
         <span className="block">
           Thirteen years securing cloud and data for enterprises.
         </span>
@@ -35,7 +29,7 @@ export function HeroIntro() {
         </span>
       </p>
 
-      <div className="mt-10 flex flex-wrap items-center gap-3">
+      <div className="mt-8 flex flex-wrap items-center gap-3">
         <Link href="/articles/" className={heroButtonClassName}>
           Read the latest
         </Link>
@@ -93,7 +87,7 @@ export function AgentScannerCard() {
       </div>
 
       <div className="pt-6">
-        <div className="overflow-x-auto font-mono text-[11px] leading-[1.8] sm:text-[12.5px]">
+        <div className="overflow-x-auto font-mono text-[11px] leading-[1.8] min-[1400px]:text-[12.5px]">
           <div className="text-[#7EB6FF]">$ scan ./mcp.json</div>
           <div className="mt-1 space-y-0.5">
             {scannerFindings.map((row) => (
@@ -101,11 +95,11 @@ export function AgentScannerCard() {
                 key={`${row.severity}-${row.message}`}
                 className="flex items-baseline whitespace-nowrap"
               >
-                <span className={`w-[60px] shrink-0 sm:w-[72px] ${row.severityClassName}`}>
+                <span className={`w-[62px] shrink-0 min-[1400px]:w-[72px] ${row.severityClassName}`}>
                   {row.severity}
                 </span>
                 <span className="text-white/90">{row.message}</span>
-                <span className="ml-auto pl-3 text-[#8C9AB0] sm:pl-5">{row.server}</span>
+                <span className="ml-auto pl-2.5 text-[#8C9AB0] min-[1400px]:pl-4">{row.server}</span>
               </div>
             ))}
           </div>

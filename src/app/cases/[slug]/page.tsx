@@ -7,7 +7,11 @@ import { CaseStudyBody } from "@/components/case-study-body"
 import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
 import { GlanceBox } from "@/components/glance-box"
-import { HeaderBand, heroCardClassName } from "@/components/header-band"
+import {
+  HeaderBand,
+  heroCardClassName,
+  heroRowClassName,
+} from "@/components/header-band"
 import { RelatedLinks } from "@/components/related-links"
 import { formatDate, slugifyHeading } from "@/lib/content"
 import { site } from "@/lib/site"
@@ -71,38 +75,36 @@ export default async function CaseStudyPage({ params }: Props) {
     <>
       <HeaderBand>
         <Container className="py-16 lg:py-[88px]">
-          <div>
-            <nav
-              aria-label="Breadcrumb"
-              className="text-[14px] font-semibold text-label-on-dark"
-            >
-              <Link href="/cases/" className="hover:underline">
-                Cases
-              </Link>
-              <span
-                className="mx-2 text-label-on-dark/60"
-                aria-hidden="true"
+          <div className={heroRowClassName}>
+            <div className="min-w-0">
+              <nav
+                aria-label="Breadcrumb"
+                className="text-[14px] font-semibold text-label-on-dark"
               >
-                /
-              </span>
-              <Link href={`/tech/${topic.slug}/`} className="hover:underline">
-                {topic.label}
-              </Link>
-            </nav>
+                <Link href="/cases/" className="hover:underline">
+                  Cases
+                </Link>
+                <span
+                  className="mx-2 text-label-on-dark/60"
+                  aria-hidden="true"
+                >
+                  /
+                </span>
+                <Link href={`/tech/${topic.slug}/`} className="hover:underline">
+                  {topic.label}
+                </Link>
+              </nav>
 
-            <h1 className="mt-4 text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[52px] xl:text-[64px]">
-              {study.title}
-            </h1>
-          </div>
+              <h1 className="mt-4 text-[36px] leading-[1.08] font-semibold tracking-[-0.02em] text-white lg:text-[clamp(34px,3.33vw,48px)]">
+                {study.title}
+              </h1>
 
-          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="min-w-0 lg:col-span-7">
-              <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+              <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 {study.excerpt}
               </p>
             </div>
 
-            <div className="min-w-0 lg:col-span-5">
+            <div className="min-w-0">
               <div className={`${heroCardClassName} p-8`}>
                 <div className="flex items-center gap-3.5 border-b border-white/[0.08] pb-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

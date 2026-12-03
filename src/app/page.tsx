@@ -2,8 +2,8 @@ import Link from "next/link"
 
 import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
-import { HeaderBand } from "@/components/header-band"
-import { AgentScannerCard, HeroHeading, HeroIntro } from "@/components/hero-intro"
+import { HeaderBand, heroRowClassName } from "@/components/header-band"
+import { AgentScannerCard, HeroIntro } from "@/components/hero-intro"
 import { firstSentence, publishedArticles, topicBySlug } from "@/lib/content"
 
 export default function HomePage() {
@@ -13,12 +13,9 @@ export default function HomePage() {
     <>
       <HeaderBand>
         <Container className="py-16 lg:py-[88px]">
-          <HeroHeading />
-          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="min-w-0 lg:col-span-7">
-              <HeroIntro />
-            </div>
-            <div className="min-w-0 lg:col-span-5">
+          <div className={heroRowClassName}>
+            <HeroIntro />
+            <div className="min-w-0">
               <AgentScannerCard />
             </div>
           </div>

@@ -2,7 +2,11 @@ import type { Metadata } from "next"
 
 import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
-import { HeaderBand, heroH1ClassName } from "@/components/header-band"
+import {
+  HeaderBand,
+  heroH1ClassName,
+  heroRowClassName,
+} from "@/components/header-band"
 import { TerminalPanel, type TerminalLine } from "@/components/terminal-panel"
 import { publishedArticles } from "@/lib/content"
 import { site } from "@/lib/site"
@@ -37,25 +41,23 @@ export default function AboutPage() {
     <>
       <HeaderBand>
         <Container className="py-16 lg:py-[88px]">
-          <div>
-            <p className="text-[14px] font-semibold text-label-on-dark">
-              About · Zodi Tagedini
-            </p>
-            <h1 className={heroH1ClassName}>
-              Now securing what agents can touch.
-            </h1>
-          </div>
+          <div className={heroRowClassName}>
+            <div className="min-w-0">
+              <p className="text-[14px] font-semibold text-label-on-dark">
+                About · Zodi Tagedini
+              </p>
+              <h1 className={heroH1ClassName}>
+                Now securing what agents can touch.
+              </h1>
 
-          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="min-w-0 lg:col-span-7">
-              <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+              <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 <span className="block">Hi - I&apos;m Zodi.</span>
                 <span className="block">An Enterprise Security Architect.</span>
                 <span className="block">Military veteran.</span>
                 <span className="block">San Diegan.</span>
               </p>
 
-              <div className="mt-10 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">
+              <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">
                 <div>
                   <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
                     {site.years}
@@ -99,14 +101,14 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="min-w-0 lg:col-span-5">
-              <div className="h-[460px] w-full overflow-hidden rounded-[24px]">
+            <div className="min-w-0">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-[24px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/zodi.jpg"
                   alt="Zodi Tagedini"
-                  width={470}
-                  height={460}
+                  width={440}
+                  height={550}
                   className="size-full object-cover object-top"
                 />
               </div>
