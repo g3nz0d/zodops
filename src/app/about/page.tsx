@@ -37,28 +37,28 @@ export default function AboutPage() {
     <>
       <HeaderBand>
         <Container className="pt-16 md:pt-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-            <div className="min-w-0 lg:col-span-8 lg:pb-12">
+          <div className="grid grid-cols-1 gap-y-12 pb-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,3fr)] lg:items-center lg:gap-x-16 lg:gap-y-0">
+            <div className="min-w-0">
               <p className="text-[14px] font-semibold text-label-on-dark">
                 About · Zodi Tagedini
               </p>
-              <h1 className="mt-3 max-w-2xl text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[48px]">
+              <h1 className="mt-3 text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[48px] lg:whitespace-nowrap">
                 Now securing what agents can touch.
               </h1>
-              <p className="mt-4 max-w-xl text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px]">
+              <p className="mt-8 text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px] lg:whitespace-nowrap">
                 Enterprise security architect. Military veteran. Based in San
                 Diego.
               </p>
             </div>
 
-            <div className="flex lg:col-span-4 lg:justify-end">
-              <div className="relative h-[380px] w-full max-w-[320px] overflow-hidden rounded-t-[28px]">
+            <div className="flex lg:justify-end">
+              <div className="relative h-[340px] w-full max-w-[288px] overflow-hidden rounded-t-[28px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/zodi.jpg"
                   alt="Zodi Tagedini"
-                  width={320}
-                  height={380}
+                  width={288}
+                  height={340}
                   className="size-full object-cover object-top"
                 />
                 <div
@@ -120,8 +120,8 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-            <div className="min-w-0 space-y-6 text-[17px] leading-[1.75] text-prose lg:col-span-7">
+          <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-[112px] lg:gap-y-0">
+            <div className="min-w-0 space-y-7 text-[17px] leading-[1.75] text-prose">
               <p className="text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[26px]">
                 I&rsquo;m Zodi, a security architect and military veteran based
                 in San Diego.
@@ -161,7 +161,7 @@ export default function AboutPage() {
               <p>Ping me and let&rsquo;s talk shop.</p>
             </div>
 
-            <div className="min-w-0 space-y-6 lg:col-span-5">
+            <div className="min-w-0 space-y-6">
               <TerminalPanel
                 title="~/about/zodi.sh"
                 lines={aboutLines}
