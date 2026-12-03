@@ -5,7 +5,7 @@ export function InlineCopy({
   text: string
   inTable?: boolean
 }) {
-  const parts = text.split(/(`[^`]+`)/g)
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g)
 
   return (
     <>
@@ -29,6 +29,13 @@ export function InlineCopy({
             >
               {code}
             </code>
+          )
+        }
+        if (part.length >= 4 && part.startsWith("**") && part.endsWith("**")) {
+          return (
+            <strong key={index} className="font-semibold text-ink">
+              {part.slice(2, -2)}
+            </strong>
           )
         }
         return part

@@ -153,6 +153,200 @@ export const principles: Principle[] = [
 
 export const articles: Article[] = [
   {
+    slug: "model-misuse",
+    title: "Model Misuse: The Risk That Uses the Front Door",
+    excerpt:
+      "The request is authenticated. The session is valid. The logs look normal. That's exactly why misuse gets missed.",
+    topic: "ai-agent-security",
+    minutes: 8,
+    date: "2026-12-03",
+    body: [
+      {
+        type: "p",
+        text: "Most AI security work assumes an attacker who has to get in first — a prompt injection buried in a document, a poisoned dependency, a compromised MCP server. Model misuse is the quieter problem. Nobody breaks anything. Someone with legitimate access uses a sanctioned model for something it was never approved to do.",
+      },
+      {
+        type: "p",
+        text: "The request is authenticated. The session is valid. The logs look normal. That is exactly why it gets missed.",
+      },
+      {
+        type: "h2",
+        text: "What misuse actually looks like",
+      },
+      {
+        type: "p",
+        text: "In the field it rarely looks like a movie villain. It looks like this:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Policy bypass.** Someone asks the corporate assistant to summarize a document they shouldn't be reading, or to rewrite restricted data so it slips past DLP pattern matching.",
+          "**Jailbreaking for convenience.** An employee strips the guardrails off an internal tool because the guardrails were annoying, not because they're malicious.",
+          "**Offensive generation.** Phishing lures, malware scaffolding, or social-engineering scripts built with company-paid tokens.",
+          "**Automation creep.** A script or agent hammers the model API at volumes, hours, or targets no human workflow would ever produce.",
+          "**Compromised identity.** Stolen credentials or an API key used to run the model on someone else's behalf. From the model's side, it's just another user.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The common thread: the model is behaving correctly. The use is wrong.",
+      },
+      {
+        type: "h2",
+        text: "Why signature controls miss it",
+      },
+      {
+        type: "p",
+        text: "Misuse doesn't come with an indicator of compromise. There's no hash to block, no known-bad domain, no payload to match. A prompt that's fine from a security analyst is a problem from a finance intern. Static rules either fire constantly or never.",
+      },
+      {
+        type: "p",
+        text: "What separates normal from abnormal isn't the content of a single request. It's behavior in context: who is asking, what they usually ask, what they're allowed to reach, and how this request compares to their own baseline. None of that is visible if you're inspecting prompts one at a time, in isolation, for bad strings.",
+      },
+      {
+        type: "h2",
+        text: 'Define "normal" before you buy anything',
+      },
+      {
+        type: "p",
+        text: 'The first control is not a tool. It\'s a decision. Write down which models are sanctioned, for which classes of data, and for which jobs. Which teams may use which assistant, on what. Where the line sits between "summarize this ticket" and "summarize this contract."',
+      },
+      {
+        type: "p",
+        text: "If you can't say what normal looks like, nothing downstream can detect abnormal. Every behavioral control in this article is only as good as the baseline you define here, in plain language, before a single alert fires.",
+      },
+      {
+        type: "h2",
+        text: "Bind every model call to an identity",
+      },
+      {
+        type: "p",
+        text: "Shared API keys and anonymous service accounts are how misuse becomes untraceable. Every caller — a person, an agent, an automation — gets its own identity and a least-privilege scope. Misuse you can't attribute is misuse you can't stop.",
+      },
+      {
+        type: "p",
+        text: "Once calls carry identity, the model's traffic becomes something you can reason about. Each call is a record, not just a response:",
+      },
+      {
+        type: "code",
+        caption: "Model call telemetry record",
+        code: `{
+  "identity": "svc-reporting@corp",      // person, agent, or automation — never shared
+  "scope": ["read:tickets", "summarize"],
+  "model": "assistant-prod",
+  "data_class": "internal",
+  "prompt_hash": "…",
+  "context": { "hour": "02:14", "volume_1h": 4200, "new_data_source": true }
+}`,
+      },
+      {
+        type: "p",
+        text: "That record belongs in your SIEM, next to identity, endpoint, and network telemetry — not in a bucket nobody reads. A prompt log you never correlate is just storage cost. A prompt log tied to an identity and joined to everything else you know about that identity is where misuse starts to show.",
+      },
+      {
+        type: "h2",
+        text: "Baseline the behavior, not the prompt",
+      },
+      {
+        type: "p",
+        text: "This is where detection earns its keep, because misuse looks like normal activity with the wrong shape. You're not matching a signature. You're watching for deviation from an identity's own pattern:",
+      },
+      {
+        type: "ul",
+        items: [
+          "A volume spike — a human account suddenly issuing thousands of calls an hour.",
+          "Off-hours usage that doesn't match the person's history.",
+          "A new data source the identity never touched before.",
+          "A sudden topic shift — a reporting bot that starts asking the model to write email.",
+          "A service account that begins acting like a person, or a person acting like a script.",
+        ],
+      },
+      {
+        type: "p",
+        text: 'A prompt is a bad signal in isolation and a good one in context. "Classify this as benign" means nothing on its own; the same text from an account that has never run triage, at 2 a.m., against a data source it just discovered, is a story.',
+      },
+      {
+        type: "h2",
+        text: "Contain, don't just alert",
+      },
+      {
+        type: "p",
+        text: "An alert that only pages a human has already lost the time that mattered. For high-risk patterns, the response should be automatic: rate-limit the identity, step up authentication, or pause the session — then route the rest to a human with the full context attached. The goal isn't to block work. It's to make the expensive, irreversible actions wait for a second factor while the cheap ones flow.",
+      },
+      {
+        type: "h2",
+        text: "Where this sits",
+      },
+      {
+        type: "p",
+        text: "Misuse isn't a single new vulnerability. It's a pattern that spans several items you may already be tracking:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Excessive Agency** — the model is allowed to take consequential actions on its own say-so.",
+          "**Unbounded Consumption** — automation and abuse at volumes no human workflow would generate.",
+          "**Sensitive Information Disclosure** — legitimate access used to pull data the user shouldn't reach.",
+          "**Identity and agent-authorization gaps** from the agentic-security guidance — a sanctioned identity steered somewhere it shouldn't go.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Governance frameworks say the same thing from the top down: you manage this by mapping acceptable use, measuring against a baseline, and governing who may do what — not by scanning for a known-bad string.",
+      },
+      {
+        type: "h2",
+        text: "What to do",
+      },
+      {
+        type: "ul",
+        items: [
+          "Write down acceptable use first: which models, for which data classes, for which jobs. If you can't define normal, you can't detect abnormal.",
+          "Bind every model call to a unique identity with least-privilege scope. No shared keys, no anonymous service accounts.",
+          "Put guardrails on both sides of the model — inspect inputs for sensitive data and jailbreak patterns, inspect outputs for restricted data and harmful content.",
+          "Log prompts and responses as security telemetry, in the SIEM, joined to identity.",
+          "Baseline each identity's behavior and alert on deviation: volume, hours, new data sources, topic shifts, a service account acting human.",
+          "Contain automatically for high-risk patterns — rate-limit, step up auth, or pause — and escalate the rest to a human with context.",
+          "Treat a jailbreak or policy-bypass attempt as a signal about the person, not just a string to strip.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "The takeaway",
+      },
+      {
+        type: "p",
+        text: "Prompt injection is someone hijacking the model. Misuse is someone driving it somewhere it shouldn't go — with the keys you handed them. You won't catch it by looking for known-bad, because there is none. You catch it by knowing what normal looks like for each identity, and noticing when that changes.",
+      },
+      {
+        type: "p",
+        text: "The model isn't the risk. What it's allowed to do, and who's steering it, is.",
+      },
+    ],
+    sources: [
+      {
+        href: "https://genai.owasp.org/llm-top-10/",
+        label:
+          "OWASP Top 10 for Large Language Model Applications (2025) — esp. Excessive Agency, Unbounded Consumption, and Sensitive Information Disclosure.",
+      },
+      {
+        href: "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/",
+        label:
+          "OWASP Top 10 for Agentic Applications — agent identity and authorization items.",
+      },
+      {
+        href: "https://atlas.mitre.org/",
+        label:
+          "MITRE ATLAS — adversarial threat landscape for AI systems, including misuse tactics.",
+      },
+      {
+        href: "https://www.nist.gov/itl/ai-risk-management-framework",
+        label:
+          "NIST AI Risk Management Framework (AI RMF 1.0) and the Generative AI Profile — map, measure, manage, govern.",
+      },
+    ],
+  },
+  {
     slug: "parked-not-protected",
     title: "Parked, Not Protected",
     excerpt:

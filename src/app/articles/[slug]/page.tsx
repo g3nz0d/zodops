@@ -9,7 +9,6 @@ import {
   HeaderBand,
   heroAsideClassName,
   heroCardClassName,
-  heroH1ClassName,
   heroRowClassName,
 } from "@/components/header-band"
 import {
@@ -78,7 +77,9 @@ export default async function ArticlePage({ params }: Props) {
                 </Link>
               </nav>
 
-              <h1 className={heroH1ClassName}>{article.title}</h1>
+              <h1 className="mt-4 text-[36px] leading-[1.08] font-semibold tracking-[-0.02em] text-white lg:text-[clamp(34px,3.33vw,48px)]">
+                {article.title}
+              </h1>
 
               <p className="mt-6 max-w-[640px] whitespace-pre-line text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 {article.excerpt}
