@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { heroCardClassName } from "@/components/header-band"
 import { site } from "@/lib/site"
 
 const heroButtonClassName =
@@ -16,11 +17,11 @@ export function HeroIntro() {
         <span>{site.role}</span>
       </p>
 
-      <h1 className="mt-4 text-[44px] leading-[1.1] font-semibold tracking-[-0.02em] text-white sm:text-[64px]">
+      <h1 className="mt-4 text-[44px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[64px] lg:text-[72px] lg:whitespace-nowrap">
         Zodi Tagedini
       </h1>
 
-      <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px]">
+      <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
         <span className="block">
           Thirteen years securing cloud and data for enterprises.
         </span>
@@ -65,8 +66,8 @@ const scannerFindings = [
 
 export function AgentScannerCard() {
   return (
-    <div className="w-full max-w-full overflow-hidden rounded-[20px] border border-[rgba(126,166,255,0.28)] bg-[rgba(7,12,22,0.85)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-      <div className="border-b border-white/[0.08] p-6 sm:p-8">
+    <div className={heroCardClassName}>
+      <div className="border-b border-white/[0.08] px-6 py-5 sm:px-7">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="pulse-dot shrink-0" aria-hidden="true" />
@@ -79,16 +80,16 @@ export function AgentScannerCard() {
           </span>
         </div>
 
-        <h2 className="mt-3.5 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-white sm:text-[26px]">
+        <h2 className="mt-3 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-white sm:text-[26px]">
           Agent config scanner
         </h2>
-        <p className="mt-2 text-[15px] leading-[1.5] text-muted-on-dark">
+        <p className="mt-1.5 text-[15px] leading-[1.5] text-muted-on-dark">
           Finds risky MCP and AI-agent configs without ever running them.
         </p>
       </div>
 
-      <div className="p-6 sm:p-8">
-        <div className="overflow-x-auto font-mono text-[11px] leading-[1.9] sm:text-[12.5px]">
+      <div className="px-6 py-5 sm:px-7">
+        <div className="overflow-x-auto font-mono text-[11px] leading-[1.75] sm:text-[12.5px]">
           <div className="text-[#7EB6FF]">$ scan ./mcp.json</div>
           <div className="mt-1 space-y-0.5">
             {scannerFindings.map((row) => (

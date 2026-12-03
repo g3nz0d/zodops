@@ -3,10 +3,11 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { Container } from "@/components/container"
-import { PageHeaderBand } from "@/components/header-band"
+import { heroCardClassName, PageHeaderBand } from "@/components/header-band"
 import { InlineCopy } from "@/components/inline-copy"
 import {
   anatomyStackLabel,
+  getAnatomy,
   isAnatomyVisible,
   primaryAnatomyTopic,
   visibleAnatomies,
@@ -35,6 +36,7 @@ export default function AnatomyPage() {
   }
 
   const items = visibleAnatomies()
+  const featured = getAnatomy("sites-read-all-is-the-index") ?? items[0]
 
   return (
     <>
@@ -42,6 +44,53 @@ export default function AnatomyPage() {
         label="Anatomy · config teardowns"
         title="Real configs, dissected."
         subline="Teardowns of real configurations. What they grant, and the line you'd change. Not tutorials."
+        aside={
+          featured ? (
+            <div className={heroCardClassName}>
+              <div className="border-b border-white/[0.08] p-7">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[12px] font-semibold tracking-[0.08em] text-label-on-dark uppercase">
+                    Config teardown
+                  </span>
+                  <span className="shrink-0 rounded-full border border-[rgba(47,111,237,0.6)] bg-[rgba(47,111,237,0.25)] px-2.5 py-0.5 text-[12px] font-medium text-white">
+                    {anatomyStackLabel[featured.stack]}
+                  </span>
+                </div>
+
+                <div className="mt-4 overflow-x-auto font-mono text-[13px] leading-[1.9]">
+                  <div className="whitespace-nowrap text-[#5B6B82]">
+                    {featured.configSnippet.comment}
+                  </div>
+                  <div className="mt-1 inline-block rounded-md bg-[rgba(252,165,165,0.1)] px-2 py-0.5 whitespace-nowrap">
+                    <span className="font-medium text-[#FCA5A5]">
+                      {featured.configSnippet.key}
+                    </span>{" "}
+                    <span className="text-[#9DBBFF]">
+                      {featured.configSnippet.value}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-7">
+                <p className="text-[14px] leading-[1.6] text-muted-on-dark">
+                  <span className="font-semibold text-[#FF7A7A]">
+                    The miss:
+                  </span>{" "}
+                  the agent reads the tenant, not the site the user opened.
+                </p>
+                <div className="mt-5">
+                  <Link
+                    href={`/anatomy/${featured.slug}/`}
+                    className="inline-flex items-center text-[14px] font-semibold text-brand-light hover:underline"
+                  >
+                    Read the teardown →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ) : null
+        }
       />
 
       <section className="py-16 md:py-24">

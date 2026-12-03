@@ -12,8 +12,8 @@ export default function HomePage() {
   return (
     <>
       <HeaderBand>
-        <Container className="py-20">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <Container className="flex items-center py-16 lg:min-h-[560px]">
+          <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="min-w-0 lg:col-span-7">
               <HeroIntro />
             </div>

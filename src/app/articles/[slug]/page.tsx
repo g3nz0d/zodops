@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { ArticleBody } from "@/components/article-body"
 import { ArticleToc } from "@/components/article-toc"
 import { Container } from "@/components/container"
-import { HeaderBand } from "@/components/header-band"
+import { HeaderBand, heroCardClassName } from "@/components/header-band"
 import {
   articles,
   canViewArticle,
@@ -51,48 +51,90 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-20">
-          <nav
-            aria-label="Breadcrumb"
-            className="text-[14px] font-semibold text-label-on-dark"
-          >
-            <Link href="/articles/" className="hover:underline">
-              Articles
-            </Link>
-            <span className="mx-2 text-label-on-dark/60" aria-hidden="true">
-              /
-            </span>
-            <Link href={`/tech/${topic.slug}/`} className="hover:underline">
-              {topic.label}
-            </Link>
-          </nav>
+        <Container className="flex items-center py-16 lg:min-h-[560px] lg:py-24">
+          <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="min-w-0 lg:col-span-7">
+              <nav
+                aria-label="Breadcrumb"
+                className="text-[14px] font-semibold text-label-on-dark"
+              >
+                <Link href="/articles/" className="hover:underline">
+                  Articles
+                </Link>
+                <span
+                  className="mx-2 text-label-on-dark/60"
+                  aria-hidden="true"
+                >
+                  /
+                </span>
+                <Link href={`/tech/${topic.slug}/`} className="hover:underline">
+                  {topic.label}
+                </Link>
+              </nav>
 
-          <h1 className="mt-4 max-w-4xl text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[48px]">
-            {article.title}
-          </h1>
+              <h1 className="mt-3 text-[44px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[64px] lg:text-[72px]">
+                {article.title}
+              </h1>
 
-          <p className="mt-4 max-w-[720px] whitespace-pre-line text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px]">
-            {article.excerpt}
-          </p>
+              <p className="mt-5 max-w-[600px] whitespace-pre-line text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+                {article.excerpt}
+              </p>
+            </div>
 
-          <div className="mt-7 flex items-center gap-3 text-[15px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/zodi.jpg"
-              alt="Zodi Tagedini"
-              width={36}
-              height={36}
-              className="size-9 shrink-0 rounded-full object-cover object-top"
-            />
-            <p className="leading-snug">
-              <span className="font-medium text-white">Zodi Tagedini</span>
-              <span className="text-faint-on-dark">
-                {" · "}
-                {formatDate(article.date)}
-                {" · "}
-                {article.minutes} min read
-              </span>
-            </p>
+            <div className="min-w-0 lg:col-span-5">
+              <div className={`${heroCardClassName} p-7`}>
+                <div className="flex items-center gap-3.5 border-b border-white/[0.08] pb-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/zodi.jpg"
+                    alt="Zodi Tagedini"
+                    width={36}
+                    height={36}
+                    className="size-9 shrink-0 rounded-full object-cover object-top"
+                  />
+                  <div>
+                    <p className="text-[15px] font-semibold text-white">
+                      Zodi Tagedini
+                    </p>
+                    <p className="text-[13px] text-faint-on-dark">
+                      {site.role}
+                    </p>
+                  </div>
+                </div>
+
+                <dl className="mt-1 divide-y divide-white/[0.08]">
+                  <div className="flex items-baseline justify-between gap-4 py-3.5">
+                    <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                      Topic
+                    </dt>
+                    <dd className="text-[15px] font-medium text-white">
+                      <Link
+                        href={`/tech/${topic.slug}/`}
+                        className="hover:text-brand-light hover:underline"
+                      >
+                        {topic.label}
+                      </Link>
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 py-3.5">
+                    <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                      Published
+                    </dt>
+                    <dd className="text-[15px] font-medium text-white">
+                      {formatDate(article.date)}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 pt-3.5">
+                    <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                      Read time
+                    </dt>
+                    <dd className="text-[15px] font-medium text-white">
+                      {article.minutes} min read
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
           </div>
         </Container>
       </HeaderBand>

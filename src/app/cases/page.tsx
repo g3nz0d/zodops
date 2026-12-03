@@ -4,7 +4,8 @@ import { notFound } from "next/navigation"
 
 import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
-import { PageHeaderBand } from "@/components/header-band"
+import { heroCardClassName, PageHeaderBand } from "@/components/header-band"
+import { topicBySlug } from "@/lib/content"
 import {
   type CaseStudy,
   isCasesVisible,
@@ -58,6 +59,16 @@ export default function CasesPage() {
   }
 
   const studies = visibleCaseStudies()
+  const industries = Array.from(
+    new Set(
+      studies
+        .map((study) => study.industry)
+        .filter((value): value is string => Boolean(value))
+    )
+  )
+  const spannedTopics = Array.from(
+    new Set(studies.flatMap((study) => study.topics))
+  ).map((slug) => topicBySlug(slug).label)
 
   return (
     <>
@@ -65,6 +76,39 @@ export default function CasesPage() {
         label="Case studies"
         title="Field work, anonymized."
         subline="Real engagements in enterprise healthcare and financial services: the problem, what I did, and what changed."
+        aside={
+          <div className={`${heroCardClassName} p-7`}>
+            <p className="text-[12px] font-semibold tracking-[0.08em] text-label-on-dark uppercase">
+              At a glance
+            </p>
+            <dl className="mt-4 divide-y divide-white/[0.08]">
+              <div className="py-3.5 first:pt-0">
+                <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                  Case studies
+                </dt>
+                <dd className="mt-1 text-[16px] font-semibold text-white">
+                  {studies.length} published
+                </dd>
+              </div>
+              <div className="py-3.5">
+                <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                  Industries
+                </dt>
+                <dd className="mt-1 text-[15px] leading-[1.5] text-muted-on-dark">
+                  {industries.join(" · ")}
+                </dd>
+              </div>
+              <div className="py-3.5 last:pb-0">
+                <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                  Topics
+                </dt>
+                <dd className="mt-1 text-[15px] leading-[1.5] text-muted-on-dark">
+                  {spannedTopics.join(" · ")}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        }
       />
 
       <section className="py-16 md:py-24">

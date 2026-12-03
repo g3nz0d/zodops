@@ -7,9 +7,10 @@ import { CaseStudyBody } from "@/components/case-study-body"
 import { Container } from "@/components/container"
 import { CtaBanner } from "@/components/cta-banner"
 import { GlanceBox } from "@/components/glance-box"
-import { HeaderBand } from "@/components/header-band"
+import { HeaderBand, heroCardClassName } from "@/components/header-band"
 import { RelatedLinks } from "@/components/related-links"
 import { formatDate, slugifyHeading } from "@/lib/content"
+import { site } from "@/lib/site"
 import {
   canViewCaseStudy,
   caseStudies,
@@ -69,35 +70,103 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-20">
-          <nav
-            aria-label="Breadcrumb"
-            className="text-[14px] font-semibold text-label-on-dark"
-          >
-            <Link href="/cases/" className="hover:underline">
-              Cases
-            </Link>
-            <span className="mx-2 text-label-on-dark/60" aria-hidden="true">
-              /
-            </span>
-            <Link href={`/tech/${topic.slug}/`} className="hover:underline">
-              {topic.label}
-            </Link>
-          </nav>
+        <Container className="flex items-center py-16 lg:min-h-[560px] lg:py-24">
+          <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="min-w-0 lg:col-span-7">
+              <nav
+                aria-label="Breadcrumb"
+                className="text-[14px] font-semibold text-label-on-dark"
+              >
+                <Link href="/cases/" className="hover:underline">
+                  Cases
+                </Link>
+                <span
+                  className="mx-2 text-label-on-dark/60"
+                  aria-hidden="true"
+                >
+                  /
+                </span>
+                <Link href={`/tech/${topic.slug}/`} className="hover:underline">
+                  {topic.label}
+                </Link>
+              </nav>
 
-          <h1 className="mt-4 max-w-4xl text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[48px]">
-            {study.title}
-          </h1>
+              <h1 className="mt-3 text-[44px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[64px] lg:text-[72px]">
+                {study.title}
+              </h1>
 
-          <p className="mt-4 max-w-[720px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px]">
-            {study.excerpt}
-          </p>
+              <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+                {study.excerpt}
+              </p>
+            </div>
 
-          <p className="mt-6 text-[15px] text-faint-on-dark">
-            {study.industry ? `${study.industry} · ` : ""}
-            {study.date ? `${formatDate(study.date)} · ` : ""}
-            {study.minutes} min read
-          </p>
+            <div className="min-w-0 lg:col-span-5">
+              <div className={`${heroCardClassName} p-7`}>
+                <div className="flex items-center gap-3.5 border-b border-white/[0.08] pb-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/zodi.jpg"
+                    alt="Zodi Tagedini"
+                    width={36}
+                    height={36}
+                    className="size-9 shrink-0 rounded-full object-cover object-top"
+                  />
+                  <div>
+                    <p className="text-[15px] font-semibold text-white">
+                      Zodi Tagedini
+                    </p>
+                    <p className="text-[13px] text-faint-on-dark">
+                      {site.role}
+                    </p>
+                  </div>
+                </div>
+
+                <dl className="mt-1 divide-y divide-white/[0.08]">
+                  {study.industry ? (
+                    <div className="flex items-baseline justify-between gap-4 py-3.5">
+                      <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                        Industry
+                      </dt>
+                      <dd className="text-[15px] font-medium text-white">
+                        {study.industry}
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div className="flex items-baseline justify-between gap-4 py-3.5">
+                    <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                      Topic
+                    </dt>
+                    <dd className="text-[15px] font-medium text-white">
+                      <Link
+                        href={`/tech/${topic.slug}/`}
+                        className="hover:text-brand-light hover:underline"
+                      >
+                        {topic.label}
+                      </Link>
+                    </dd>
+                  </div>
+                  {study.date ? (
+                    <div className="flex items-baseline justify-between gap-4 py-3.5">
+                      <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                        Published
+                      </dt>
+                      <dd className="text-[15px] font-medium text-white">
+                        {formatDate(study.date)}
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div className="flex items-baseline justify-between gap-4 pt-3.5">
+                    <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                      Read time
+                    </dt>
+                    <dd className="text-[15px] font-medium text-white">
+                      {study.minutes} min read
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </Container>
       </HeaderBand>
 

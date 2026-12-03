@@ -36,21 +36,21 @@ export default function AboutPage() {
   return (
     <>
       <HeaderBand>
-        <Container className="py-20">
-          <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,3fr)] lg:items-stretch lg:gap-x-16 lg:gap-y-0">
-            <div className="min-w-0">
+        <Container className="flex items-stretch pt-16 lg:min-h-[560px] lg:pt-0">
+          <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="flex min-w-0 flex-col justify-center lg:col-span-7 lg:py-16">
               <p className="text-[14px] font-semibold text-label-on-dark">
                 About · Zodi Tagedini
               </p>
-              <h1 className="mt-3 text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[48px] lg:whitespace-nowrap">
+              <h1 className="mt-3 text-[44px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-white sm:text-[64px] lg:text-[72px]">
                 Now securing what agents can touch.
               </h1>
-              <p className="mt-8 text-[18px] leading-[1.55] text-muted-on-dark sm:text-[20px] lg:whitespace-nowrap">
+              <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 Enterprise security architect. Military veteran. Based in San
                 Diego.
               </p>
 
-              <div className="mt-10 flex flex-wrap items-start gap-x-16 gap-y-6">
+              <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">
                 <div>
                   <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
                     {site.years}
@@ -94,15 +94,15 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="flex items-start lg:justify-end">
-              <div className="relative h-[300px] w-full max-w-[288px] overflow-hidden rounded-t-[28px] lg:h-full">
+            <div className="flex items-end lg:col-span-5 lg:pt-12">
+              <div className="relative h-[420px] w-full overflow-hidden rounded-t-[24px] lg:h-[512px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/zodi.jpg"
                   alt="Zodi Tagedini"
-                  width={288}
-                  height={300}
-                  className="absolute inset-0 size-full object-cover object-top"
+                  width={470}
+                  height={512}
+                  className="size-full object-cover object-top"
                 />
                 <div
                   aria-hidden="true"
