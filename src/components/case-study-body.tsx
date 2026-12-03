@@ -5,6 +5,7 @@ import { InlineText } from "@/components/inline-text"
 import { TableBlock } from "@/components/table-block"
 import type { CaseStudyBlock } from "@/lib/work"
 import { slugifyHeading } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
 export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
   return (
@@ -14,7 +15,7 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
           return (
             <p
               key={index}
-              className="text-[16.5px] leading-[1.75] text-foreground/85"
+              className="text-[18px] leading-[1.75] text-prose"
             >
               <InlineText text={block.text} />
             </p>
@@ -25,7 +26,10 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
             <h2
               key={index}
               id={slugifyHeading(block.text)}
-              className="scroll-mt-24 pt-4 text-xl font-semibold tracking-tight text-foreground"
+              className={cn(
+                "scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand",
+                index === 0 ? "mt-0" : "!mt-12"
+              )}
             >
               {block.text}
             </h2>
@@ -35,7 +39,7 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
           return (
             <ol
               key={index}
-              className="list-decimal space-y-2 pl-5 text-[16.5px] leading-[1.75] text-foreground/85"
+              className="list-decimal space-y-2 pl-5 text-[18px] leading-[1.75] text-prose"
             >
               {block.items.map((item) => (
                 <li key={item} className="marker:text-brand">
@@ -49,7 +53,7 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
           return (
             <ul
               key={index}
-              className="space-y-2 pl-5 text-[16.5px] leading-[1.75] text-foreground/85"
+              className="space-y-2 pl-5 text-[18px] leading-[1.75] text-prose"
             >
               {block.items.map((item) => (
                 <li key={item} className="list-disc marker:text-brand">
@@ -83,11 +87,14 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
         return (
           <ul
             key={index}
-            className="space-y-3 pl-5 text-[16.5px] leading-[1.75] text-foreground/85"
+            className="space-y-3 pl-5 text-[18px] leading-[1.75] text-prose"
           >
             {block.items.map((item) => (
               <li key={item.href} className="list-disc marker:text-brand">
-                <Link href={item.href} className="font-medium text-brand hover:underline">
+                <Link
+                  href={item.href}
+                  className="font-medium text-brand hover:underline"
+                >
                   {item.label}
                 </Link>
                 {": "}

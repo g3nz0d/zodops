@@ -27,6 +27,7 @@ export type Anatomy = {
   topics: TopicSlug[]
   minutes: number
   date: string
+  configSnippet: { comment: string; key: string; value: string }
   draft?: boolean
   glance: { label: string; value: string }[]
   body: Block[]
@@ -46,6 +47,11 @@ export const anatomies: Anatomy[] = [
     topics: ["ai-agent-security"],
     minutes: 9,
     date: "2026-10-29",
+    configSnippet: {
+      comment: "// mcp.json · shared team agent",
+      key: '"GITHUB_PERSONAL_ACCESS_TOKEN":',
+      value: '"ghp_••••••••••••••••••••"',
+    },
     glance: [
       {
         label: "System",
@@ -364,6 +370,11 @@ export const anatomies: Anatomy[] = [
     topics: ["ai-agent-security"],
     minutes: 6,
     date: "2026-08-11",
+    configSnippet: {
+      comment: "# docker-compose.yml · internal MCP server",
+      key: "AWS_ACCESS_KEY_ID:",
+      value: "AKIA••••••••••••W3KQ",
+    },
     glance: [
       {
         label: "System",
@@ -682,6 +693,11 @@ networks:
     topics: ["ai-agent-security", "data-security"],
     minutes: 7,
     date: "2026-08-25",
+    configSnippet: {
+      comment: "// Entra app · API permissions",
+      key: "Sites.Read.All",
+      value: "Application",
+    },
     glance: [
       {
         label: "System",
@@ -952,6 +968,11 @@ Files.Read.All: removed`,
     topics: ["cloud-security"],
     minutes: 7,
     date: "2026-09-08",
+    configSnippet: {
+      comment: "// IAM trust policy · prod-deploy role",
+      key: '"sub":',
+      value: '"repo:corp/*"',
+    },
     glance: [
       {
         label: "System",

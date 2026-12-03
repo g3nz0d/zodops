@@ -6,7 +6,7 @@ export function RelatedLinks({
   links: { href: string; label: string; note: string }[]
 }) {
   return (
-    <ul className="mt-10 space-y-2.5 border-t border-border pt-8 text-[16.5px] leading-snug text-foreground/85">
+    <ul className="mt-12 space-y-2.5 border-t border-line pt-8 text-[16px] leading-[1.7] text-prose">
       {links.map((link) => (
         <li key={link.href} className="list-none">
           <Link

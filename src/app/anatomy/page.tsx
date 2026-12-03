@@ -1,8 +1,15 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import { AnatomyCard } from "@/components/anatomy-card"
-import { isAnatomyVisible, visibleAnatomies } from "@/lib/anatomy"
+import { PageHeaderBand } from "@/components/header-band"
+import { InlineCopy } from "@/components/inline-copy"
+import {
+  anatomyStackLabel,
+  isAnatomyVisible,
+  primaryAnatomyTopic,
+  visibleAnatomies,
+} from "@/lib/anatomy"
 
 export function generateMetadata(): Metadata {
   if (!isAnatomyVisible()) {
@@ -29,34 +36,72 @@ export default function AnatomyPage() {
   const items = visibleAnatomies()
 
   return (
-    <section className="container-page py-14 sm:py-16">
-      <p className="text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
-        Anatomy
-      </p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight italic sm:text-4xl lg:whitespace-nowrap">
-        &ldquo;The config is the permission grant.&rdquo;
-      </h1>
-      <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-        <span className="block lg:whitespace-nowrap">
-          Teardowns of real configurations. What they grant, and the line you
-          would change.
-        </span>
-        <span className="block">Not tutorials.</span>
-      </p>
+    <>
+      <PageHeaderBand
+        label="Anatomy · config teardowns"
+        title="Real configs, dissected."
+        subline="Teardowns of real configurations. What they grant, and the line you'd change. Not tutorials."
+      />
 
-      <div className="mt-14">
+      <section className="container-page py-14 sm:py-16">
         {items.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <AnatomyCard key={item.slug} item={item} />
-            ))}
+          <div className="grid gap-6 md:grid-cols-2">
+            {items.map((item) => {
+              const topic = primaryAnatomyTopic(item)
+              const miss = item.glance.find(
+                (row) => row.label.toLowerCase() === "the miss"
+              )
+              return (
+                <article key={item.slug} className="h-full">
+                  <Link
+                    href={`/anatomy/${item.slug}/`}
+                    className="card-hover flex h-full flex-col overflow-hidden rounded-[22px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    <div className="overflow-x-auto bg-ink px-[26px] py-[22px] font-mono text-[14px] leading-[1.8]">
+                      <div className="whitespace-nowrap text-[#5B6B82]">
+                        {item.configSnippet.comment}
+                      </div>
+                      <div className="whitespace-nowrap">
+                        <span className="text-[#FCA5A5]">
+                          {item.configSnippet.key}
+                        </span>{" "}
+                        <span className="text-[#9DBBFF]">
+                          {item.configSnippet.value}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-7">
+                      <p className="text-[13px] font-semibold text-brand">
+                        {anatomyStackLabel[item.stack]} · {topic.label} ·{" "}
+                        {item.minutes} min
+                      </p>
+                      <h2 className="mt-2.5 text-[22px] leading-[1.25] font-semibold tracking-[-0.015em] text-ink">
+                        {item.title}
+                      </h2>
+                      <p className="mt-3 flex-1 whitespace-pre-line text-[16px] leading-[1.6] text-body">
+                        {item.excerpt}
+                      </p>
+                      {miss ? (
+                        <p className="mt-6 border-t border-line pt-4 text-[14px] leading-[1.55] text-body">
+                          <span className="font-bold text-[#B42318]">
+                            The miss:
+                          </span>{" "}
+                          <InlineCopy text={miss.value} />
+                        </p>
+                      ) : null}
+                    </div>
+                  </Link>
+                </article>
+              )
+            })}
           </div>
         ) : (
-          <p className="text-muted-foreground">
+          <p className="text-body">
             First teardowns are in progress. Check back soon.
           </p>
         )}
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

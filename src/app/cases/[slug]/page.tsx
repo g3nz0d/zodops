@@ -4,21 +4,17 @@ import { notFound } from "next/navigation"
 
 import { ArticleToc } from "@/components/article-toc"
 import { CaseStudyBody } from "@/components/case-study-body"
+import { CtaBanner } from "@/components/cta-banner"
 import { GlanceBox } from "@/components/glance-box"
+import { HeaderBand } from "@/components/header-band"
 import { RelatedLinks } from "@/components/related-links"
-import {
-  formatDate,
-  slugifyHeading,
-  topicBadgeClassName,
-  topicBySlug,
-} from "@/lib/content"
+import { formatDate, slugifyHeading } from "@/lib/content"
 import {
   canViewCaseStudy,
   caseStudies,
   getCaseStudy,
   primaryTopic,
 } from "@/lib/work"
-import { cn } from "@/lib/utils"
 
 type Props = PageProps<"/cases/[slug]">
 
@@ -70,70 +66,76 @@ export default async function CaseStudyPage({ params }: Props) {
   ]
 
   return (
-    <article className="container-page py-14 sm:py-16">
-      <div className="flex flex-col items-start gap-2">
-        <p className="text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
-          {study.industry
-            ? `Cases · ${study.industry} · ${study.minutes} min`
-            : `Case study · ${study.minutes} min`}
-          {study.date ? ` · ${formatDate(study.date)}` : ""}
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {study.topics.map((topicSlug) => {
-            const item = topicBySlug(topicSlug)
-            return (
-              <Link
-                key={topicSlug}
-                href={`/tech/${topicSlug}/`}
-                className={cn(
-                  "rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-[0.1em] uppercase hover:underline",
-                  topicBadgeClassName[topicSlug]
-                )}
+    <>
+      <HeaderBand>
+        <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-[72px]">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-[14px] font-semibold text-label-on-dark"
+          >
+            <Link href="/cases/" className="hover:underline">
+              Cases
+            </Link>
+            <span className="mx-2 text-label-on-dark/60" aria-hidden="true">
+              /
+            </span>
+            <Link href={`/tech/${topic.slug}/`} className="hover:underline">
+              {topic.label}
+            </Link>
+          </nav>
+
+          <h1 className="mt-4 max-w-4xl text-[34px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[46px]">
+            {study.title}
+          </h1>
+
+          <p className="mt-4 max-w-[720px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[21px]">
+            {study.excerpt}
+          </p>
+
+          <p className="mt-6 text-[15px] text-faint-on-dark">
+            {study.industry ? `${study.industry} · ` : ""}
+            {study.date ? `${formatDate(study.date)} · ` : ""}
+            {study.minutes} min read
+          </p>
+        </div>
+      </HeaderBand>
+
+      <article className="container-page py-14 sm:py-16">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,700px)_minmax(240px,280px)] lg:justify-between lg:gap-[72px]">
+          <div className="min-w-0 max-w-[700px]">
+            {study.glanceHeading ? (
+              <h2
+                id={slugifyHeading(study.glanceHeading)}
+                className="mb-4 scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand"
               >
-                {item.label}
-              </Link>
-            )
-          })}
-        </div>
-      </div>
-      <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-tight">
-        {study.title}
-      </h1>
-      <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">
-        {study.excerpt}
-      </p>
+                {study.glanceHeading}
+              </h2>
+            ) : null}
+            <div className="mb-12">
+              <GlanceBox
+                rows={study.glance}
+                caption={
+                  study.glanceCaption ??
+                  "Case study summary: environment, role, tools, and timeline"
+                }
+              />
+            </div>
 
-      {study.glanceHeading ? (
-        <h2
-          id={slugifyHeading(study.glanceHeading)}
-          className="mt-10 scroll-mt-24 text-xl font-semibold tracking-tight text-foreground"
-        >
-          {study.glanceHeading}
-        </h2>
-      ) : null}
-      <div className={study.glanceHeading ? "mt-4 max-w-2xl" : "mt-8 max-w-2xl"}>
-        <GlanceBox
-          rows={study.glance}
-          caption={
-            study.glanceCaption ??
-            "Case study summary: environment, role, tools, and timeline"
-          }
-        />
-      </div>
+            <CaseStudyBody blocks={study.body} />
 
-      <div className="mt-12 grid min-w-0 gap-10 lg:max-w-[68rem] lg:grid-cols-[minmax(0,42rem)_1fr] lg:gap-16">
-        <div className="min-w-0 max-w-2xl">
-          <CaseStudyBody blocks={study.body} />
-          {study.related && study.related.length > 0 ? (
-            <RelatedLinks links={study.related} />
-          ) : null}
+            {study.related && study.related.length > 0 ? (
+              <RelatedLinks links={study.related} />
+            ) : null}
+          </div>
+
+          <ArticleToc blocks={tocBlocks} label="ON THIS PAGE" />
         </div>
-        <ArticleToc
-          blocks={tocBlocks}
-          topic={topic}
-          label={study.glanceHeading ? "In this case" : "In this article"}
-        />
-      </div>
-    </article>
+      </article>
+
+      <CtaBanner
+        heading="Have a problem that looks like one of these?"
+        description="I'm open to new roles in agent and data security."
+      />
+    </>
   )
 }

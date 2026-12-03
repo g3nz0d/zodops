@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { ArticleBody } from "@/components/article-body"
 import { ArticleToc } from "@/components/article-toc"
 import { GlanceBox } from "@/components/glance-box"
+import { HeaderBand } from "@/components/header-band"
 import { RelatedLinks } from "@/components/related-links"
 import {
   anatomies,
@@ -12,8 +14,7 @@ import {
   getAnatomy,
   primaryAnatomyTopic,
 } from "@/lib/anatomy"
-import { formatDate, topicBadgeClassName, topicBySlug } from "@/lib/content"
-import { cn } from "@/lib/utils"
+import { formatDate } from "@/lib/content"
 
 type Props = PageProps<"/anatomy/[slug]">
 
@@ -42,7 +43,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function AnatomyPage({ params }: Props) {
+export default async function AnatomyDetailPage({ params }: Props) {
   const { slug } = await params
   const item = getAnatomy(slug)
   if (!item || !canViewAnatomy(item)) {
@@ -52,80 +53,81 @@ export default async function AnatomyPage({ params }: Props) {
   const topic = primaryAnatomyTopic(item)
 
   return (
-    <article className="container-page py-14 sm:py-16">
-      <div className="flex flex-col items-start gap-2">
-        <p className="text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
-          Anatomy
-          {" · "}
-          {anatomyStackLabel[item.stack]}
-          {" · "}
-          {item.minutes} min · {formatDate(item.date)}
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {item.topics.map((topicSlug) => {
-            const entry = topicBySlug(topicSlug)
-            return (
-              <span
-                key={topicSlug}
-                className={cn(
-                  "rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-[0.1em] uppercase",
-                  topicBadgeClassName[topicSlug]
-                )}
-              >
-                {entry.label}
-              </span>
-            )
-          })}
+    <>
+      <HeaderBand>
+        <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-[72px]">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-[14px] font-semibold text-label-on-dark"
+          >
+            <Link href="/anatomy/" className="hover:underline">
+              Anatomy
+            </Link>
+            <span className="mx-2 text-label-on-dark/60" aria-hidden="true">
+              /
+            </span>
+            <Link href={`/tech/${topic.slug}/`} className="hover:underline">
+              {topic.label}
+            </Link>
+          </nav>
+
+          <h1 className="mt-4 max-w-4xl text-[34px] leading-[1.15] font-semibold tracking-[-0.02em] text-white sm:text-[46px]">
+            {item.title}
+          </h1>
+
+          <p className="mt-4 max-w-[720px] whitespace-pre-line text-[18px] leading-[1.55] text-muted-on-dark sm:text-[21px]">
+            {item.excerpt}
+          </p>
+
+          <p className="mt-6 text-[15px] text-faint-on-dark">
+            {anatomyStackLabel[item.stack]} · {formatDate(item.date)} ·{" "}
+            {item.minutes} min read
+          </p>
         </div>
-      </div>
-      <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-tight">
-        {item.title}
-      </h1>
-      <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted-foreground whitespace-pre-line">
-        {item.excerpt}
-      </p>
+      </HeaderBand>
 
-      <div className="mt-8 max-w-2xl">
-        <GlanceBox
-          rows={item.glance}
-          caption="Anatomy summary: system, stack, and the miss"
-        />
-      </div>
-
-      <div className="mt-12 grid min-w-0 gap-10 lg:max-w-[68rem] lg:grid-cols-[minmax(0,42rem)_1fr] lg:gap-16">
-        <div className="min-w-0 max-w-2xl">
-          <ArticleBody blocks={item.body} />
-          {item.related && item.related.length > 0 ? (
-            <RelatedLinks links={item.related} />
-          ) : null}
-          {item.sources && item.sources.length > 0 ? (
-            <div className="mt-10 border-t border-border pt-8">
-              <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                Sources
-              </h2>
-              <ul className="mt-4 space-y-3 text-[16.5px] leading-[1.75] text-foreground/85">
-                {item.sources.map((source) => (
-                  <li key={source.href} className="list-none">
-                    <a
-                      href={source.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-brand hover:underline"
-                    >
-                      {source.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+      <article className="container-page py-14 sm:py-16">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,700px)_minmax(240px,280px)] lg:justify-between lg:gap-[72px]">
+          <div className="min-w-0 max-w-[700px]">
+            <div className="mb-12">
+              <GlanceBox
+                rows={item.glance}
+                caption="Anatomy summary: system, stack, and the miss"
+              />
             </div>
-          ) : null}
+
+            <ArticleBody blocks={item.body} />
+
+            {item.related && item.related.length > 0 ? (
+              <RelatedLinks links={item.related} />
+            ) : null}
+
+            {item.sources && item.sources.length > 0 ? (
+              <div className="mt-12 border-t border-line pt-8">
+                <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
+                  Sources
+                </h2>
+                <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
+                  {item.sources.map((source) => (
+                    <li key={source.href} className="list-none">
+                      <a
+                        href={source.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-brand hover:underline"
+                      >
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+
+          <ArticleToc blocks={item.body} label="ON THIS PAGE" />
         </div>
-        <ArticleToc
-          blocks={item.body}
-          topic={topic}
-          label="In this teardown"
-        />
-      </div>
-    </article>
+      </article>
+    </>
   )
 }

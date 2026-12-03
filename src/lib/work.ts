@@ -31,6 +31,7 @@ export type CaseStudy = {
   minutes: number
   date?: string
   industry?: string
+  outcome: string
   draft?: boolean
   glance: { label: string; value: string }[]
   glanceCaption?: string
@@ -53,6 +54,8 @@ export const caseStudies: CaseStudy[] = [
     minutes: 8,
     date: "2026-10-24",
     industry: "Healthcare",
+    outcome:
+      "Analysts and the AI pilot work on tokens. Clear values go only to roles whose job is the patient.",
     glanceHeading: "Case summary",
     glanceCaption: "Case summary: client, trigger, constraint, decision, outcome",
     glance: [
@@ -366,6 +369,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Cyera", "Microsoft Purview", "Zscaler"],
     minutes: 5,
     date: "2026-03-26",
+    industry: "Healthcare",
+    outcome: "False positives cut by about two-thirds.",
     glance: [
       {
         label: "Environment",
@@ -524,6 +529,9 @@ export const caseStudies: CaseStudy[] = [
     tools: ["AWS Organizations", "CloudTrail", "AWS Config", "GuardDuty"],
     minutes: 5,
     date: "2026-05-20",
+    industry: "Financial services",
+    outcome:
+      "SCPs as the ceiling that holds when IAM is wrong, plus resource control policies for the data path.",
     glance: [
       {
         label: "Environment",
@@ -691,6 +699,9 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Azure CLI", "Microsoft Entra PIM", "Azure Lighthouse"],
     minutes: 5,
     date: "2026-08-18",
+    industry: "Manufacturing",
+    outcome:
+      "Standing human Owner went to zero on production subscriptions; pipelines moved off Owner onto federated identities.",
     glance: [
       {
         label: "Environment",
