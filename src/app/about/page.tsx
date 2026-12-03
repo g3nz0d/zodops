@@ -36,7 +36,7 @@ export default function AboutPage() {
   return (
     <>
       <HeaderBand>
-        <Container className="pt-16 lg:min-h-[560px] lg:pt-20">
+        <Container className="py-16 lg:py-[88px]">
           <div>
             <p className="text-[14px] font-semibold text-label-on-dark">
               About · Zodi Tagedini
@@ -46,8 +46,8 @@ export default function AboutPage() {
             </h1>
           </div>
 
-          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-            <div className="min-w-0 lg:col-span-7 lg:pb-20">
+          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="min-w-0 lg:col-span-7">
               <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 <span className="block">Hi - I&apos;m Zodi.</span>
                 <span className="block">An Enterprise Security Architect.</span>
@@ -99,23 +99,15 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="flex items-end lg:col-span-5">
-              <div className="relative h-[380px] w-full overflow-hidden rounded-t-[24px] lg:h-[420px]">
+            <div className="min-w-0 lg:col-span-5">
+              <div className="h-[460px] w-full overflow-hidden rounded-[24px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/zodi.jpg"
                   alt="Zodi Tagedini"
                   width={470}
-                  height={420}
+                  height={460}
                   className="size-full object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to bottom, transparent 55%, #0B1220)",
-                  }}
                 />
               </div>
             </div>

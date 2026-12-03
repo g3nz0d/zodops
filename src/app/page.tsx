@@ -12,9 +12,9 @@ export default function HomePage() {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 lg:min-h-[560px] lg:py-20">
+        <Container className="py-16 lg:py-[88px]">
           <HeroHeading />
-          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="min-w-0 lg:col-span-7">
               <HeroIntro />
             </div>

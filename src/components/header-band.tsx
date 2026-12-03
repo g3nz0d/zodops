@@ -8,7 +8,7 @@ export const heroCardClassName =
   "w-full max-w-full overflow-hidden rounded-[18px] border border-[rgba(126,166,255,0.28)] bg-[rgba(7,12,22,0.85)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]"
 
 export const heroH1ClassName =
-  "mt-3 text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[52px] xl:text-[64px] lg:whitespace-nowrap"
+  "mt-4 text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[52px] xl:text-[64px] lg:whitespace-nowrap"
 
 export function HeaderBand({
   children,
@@ -42,7 +42,7 @@ export function PageHeaderBand({
 }) {
   return (
     <HeaderBand>
-      <Container className="py-16 lg:min-h-[560px] lg:py-20">
+      <Container className="py-16 lg:py-[88px]">
         <div>
           {label ? (
             <p className="text-[14px] font-semibold text-label-on-dark">
@@ -61,7 +61,7 @@ export function PageHeaderBand({
         </div>
 
         {subline || children || aside ? (
-          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div
               className={cn(
                 "min-w-0",

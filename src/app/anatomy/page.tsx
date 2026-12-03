@@ -54,8 +54,8 @@ export default function AnatomyPage() {
         }
         aside={
           featured ? (
-            <div className={heroCardClassName}>
-              <div className="border-b border-white/[0.08] p-7">
+            <div className={`${heroCardClassName} p-8`}>
+              <div className="border-b border-white/[0.08] pb-6">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[12px] font-semibold tracking-[0.08em] text-label-on-dark uppercase">
                     Config teardown
@@ -65,7 +65,7 @@ export default function AnatomyPage() {
                   </span>
                 </div>
 
-                <div className="mt-4 overflow-x-auto font-mono text-[13px] leading-[1.9]">
+                <div className="mt-4 overflow-x-auto font-mono text-[12.5px] leading-[1.8]">
                   <div className="whitespace-nowrap text-[#5B6B82]">
                     {featured.configSnippet.comment}
                   </div>
@@ -80,8 +80,8 @@ export default function AnatomyPage() {
                 </div>
               </div>
 
-              <div className="p-7">
-                <p className="text-[14px] leading-[1.6] text-muted-on-dark">
+              <div className="pt-6">
+                <p className="text-[15px] leading-[1.55] text-muted-on-dark">
                   <span className="font-semibold text-[#FF7A7A]">
                     The miss:
                   </span>{" "}

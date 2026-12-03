@@ -9,7 +9,6 @@ import {
   firstSentence,
   publishedArticles,
   topicBySlug,
-  topics,
 } from "@/lib/content"
 
 export const metadata: Metadata = {
@@ -20,14 +19,6 @@ export const metadata: Metadata = {
 export default function ArticlesPage() {
   const latest = publishedArticles[0]
   const latestTopic = latest ? topicBySlug(latest.topic) : null
-  const topicSummary = topics
-    .map((topic) => ({
-      label: topic.label,
-      count: publishedArticles.filter((a) => a.topic === topic.slug).length,
-    }))
-    .filter((entry) => entry.count > 0)
-    .map((entry) => `${entry.label} ${entry.count}`)
-    .join(" · ")
 
   return (
     <>
@@ -37,20 +28,20 @@ export default function ArticlesPage() {
         subline="Implementation-level guides for securing cloud, data and agents."
         aside={
           latest && latestTopic ? (
-            <div className={`${heroCardClassName} p-7`}>
+            <div className={`${heroCardClassName} p-8`}>
               <p className="text-[12px] font-semibold tracking-[0.08em] text-label-on-dark uppercase">
                 Latest
               </p>
               <p className="mt-3 text-[13px] font-medium text-faint-on-dark">
                 {latestTopic.label} · {latest.minutes} min
               </p>
-              <h2 className="mt-2 text-[22px] leading-snug font-semibold tracking-[-0.015em] text-white">
+              <h2 className="mt-2 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-white">
                 {latest.title}
               </h2>
-              <p className="mt-2.5 text-[15px] leading-[1.55] text-muted-on-dark">
+              <p className="mt-2 text-[15px] leading-[1.55] text-muted-on-dark">
                 {firstSentence(latest.excerpt)}
               </p>
-              <div className="mt-5">
+              <div className="mt-6">
                 <Link
                   href={`/articles/${latest.slug}/`}
                   className="inline-flex items-center justify-center rounded-[11px] bg-brand px-5 py-3 text-[14px] leading-none font-semibold text-white transition-colors hover:bg-[#235bd4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
@@ -58,11 +49,6 @@ export default function ArticlesPage() {
                   Read
                 </Link>
               </div>
-              {topicSummary ? (
-                <p className="mt-6 border-t border-white/[0.08] pt-4 text-[13px] leading-[1.6] text-faint-on-dark">
-                  {topicSummary}
-                </p>
-              ) : null}
             </div>
           ) : null
         }

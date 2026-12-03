@@ -70,8 +70,8 @@ const scannerFindings = [
 
 export function AgentScannerCard() {
   return (
-    <div className={heroCardClassName}>
-      <div className="border-b border-white/[0.08] px-6 py-5 sm:px-7">
+    <div className={`${heroCardClassName} p-8`}>
+      <div className="border-b border-white/[0.08] pb-6">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="pulse-dot shrink-0" aria-hidden="true" />
@@ -84,16 +84,16 @@ export function AgentScannerCard() {
           </span>
         </div>
 
-        <h2 className="mt-3 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-white sm:text-[26px]">
+        <h2 className="mt-3 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-white">
           Agent config scanner
         </h2>
-        <p className="mt-1.5 text-[15px] leading-[1.5] text-muted-on-dark">
+        <p className="mt-2 text-[15px] leading-[1.55] text-muted-on-dark">
           Finds risky MCP and AI-agent configs without ever running them.
         </p>
       </div>
 
-      <div className="px-6 py-5 sm:px-7">
-        <div className="overflow-x-auto font-mono text-[11px] leading-[1.75] sm:text-[12.5px]">
+      <div className="pt-6">
+        <div className="overflow-x-auto font-mono text-[11px] leading-[1.8] sm:text-[12.5px]">
           <div className="text-[#7EB6FF]">$ scan ./mcp.json</div>
           <div className="mt-1 space-y-0.5">
             {scannerFindings.map((row) => (
@@ -114,7 +114,7 @@ export function AgentScannerCard() {
           </div>
         </div>
 
-        <div className="mt-4 border-t border-white/[0.08] pt-3.5">
+        <div className="mt-5 border-t border-white/[0.08] pt-4">
           <p className="text-[13px] leading-[1.55] text-muted-on-dark">
             <span className="font-semibold text-label-on-dark">Coming:</span>{" "}
             AI explanations and fixes, poisoned-tool detection, and

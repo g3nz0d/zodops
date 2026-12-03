@@ -70,7 +70,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 lg:min-h-[560px] lg:py-20">
+        <Container className="py-16 lg:py-[88px]">
           <div>
             <nav
               aria-label="Breadcrumb"
@@ -90,12 +90,12 @@ export default async function CaseStudyPage({ params }: Props) {
               </Link>
             </nav>
 
-            <h1 className="mt-3 text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[52px] xl:text-[64px]">
+            <h1 className="mt-4 text-[40px] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-[52px] xl:text-[64px]">
               {study.title}
             </h1>
           </div>
 
-          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="mt-12 grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="min-w-0 lg:col-span-7">
               <p className="max-w-[600px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 {study.excerpt}
@@ -103,7 +103,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
 
             <div className="min-w-0 lg:col-span-5">
-              <div className={`${heroCardClassName} p-7`}>
+              <div className={`${heroCardClassName} p-8`}>
                 <div className="flex items-center gap-3.5 border-b border-white/[0.08] pb-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -126,7 +126,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 <dl className="mt-1 divide-y divide-white/[0.08]">
                   {study.industry ? (
                     <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                      <dt className="text-[12px] font-semibold tracking-[0.08em] text-faint-on-dark uppercase">
                         Industry
                       </dt>
                       <dd className="text-[15px] font-medium text-white">
@@ -135,7 +135,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     </div>
                   ) : null}
                   <div className="flex items-baseline justify-between gap-4 py-3.5">
-                    <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                    <dt className="text-[12px] font-semibold tracking-[0.08em] text-faint-on-dark uppercase">
                       Topic
                     </dt>
                     <dd className="text-[15px] font-medium text-white">
@@ -149,7 +149,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   </div>
                   {study.date ? (
                     <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                      <dt className="text-[12px] font-semibold tracking-[0.08em] text-faint-on-dark uppercase">
                         Published
                       </dt>
                       <dd className="text-[15px] font-medium text-white">
@@ -158,7 +158,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     </div>
                   ) : null}
                   <div className="flex items-baseline justify-between gap-4 pt-3.5">
-                    <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+                    <dt className="text-[12px] font-semibold tracking-[0.08em] text-faint-on-dark uppercase">
                       Read time
                     </dt>
                     <dd className="text-[15px] font-medium text-white">

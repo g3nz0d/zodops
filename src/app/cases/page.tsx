@@ -77,32 +77,29 @@ export default function CasesPage() {
         title="Field work, anonymized."
         subline="Real engagements in enterprise healthcare and financial services: the problem, what I did, and what changed."
         aside={
-          <div className={`${heroCardClassName} p-7`}>
-            <p className="text-[12px] font-semibold tracking-[0.08em] text-label-on-dark uppercase">
-              At a glance
-            </p>
-            <dl className="mt-4 divide-y divide-white/[0.08]">
-              <div className="py-3.5 first:pt-0">
-                <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+          <div className={`${heroCardClassName} p-8`}>
+            <dl className="divide-y divide-white/[0.08]">
+              <div className="py-4 first:pt-0">
+                <dt className="text-[12px] font-semibold tracking-[0.08em] text-faint-on-dark uppercase">
                   Case studies
                 </dt>
-                <dd className="mt-1 text-[16px] font-semibold text-white">
+                <dd className="mt-1.5 text-[15px] leading-[1.55] font-semibold text-white">
                   {studies.length} published
                 </dd>
               </div>
-              <div className="py-3.5">
-                <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+              <div className="py-4">
+                <dt className="text-[12px] font-semibold tracking-[0.08em] text-faint-on-dark uppercase">
                   Industries
                 </dt>
-                <dd className="mt-1 text-[15px] leading-[1.5] text-muted-on-dark">
+                <dd className="mt-1.5 text-[15px] leading-[1.55] text-muted-on-dark">
                   {industries.join(" · ")}
                 </dd>
               </div>
-              <div className="py-3.5 last:pb-0">
-                <dt className="text-[12px] font-semibold tracking-[0.06em] text-faint-on-dark uppercase">
+              <div className="py-4 last:pb-0">
+                <dt className="text-[12px] font-semibold tracking-[0.08em] text-faint-on-dark uppercase">
                   Topics
                 </dt>
-                <dd className="mt-1 text-[15px] leading-[1.5] text-muted-on-dark">
+                <dd className="mt-1.5 text-[15px] leading-[1.55] text-muted-on-dark">
                   {spannedTopics.join(" · ")}
                 </dd>
               </div>
