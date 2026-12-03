@@ -9,6 +9,7 @@ import { CtaBanner } from "@/components/cta-banner"
 import { GlanceBox } from "@/components/glance-box"
 import {
   HeaderBand,
+  heroAsideClassName,
   heroCardClassName,
   heroRowClassName,
 } from "@/components/header-band"
@@ -104,7 +105,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </p>
             </div>
 
-            <div className="min-w-0">
+            <div className={heroAsideClassName}>
               <div className={`${heroCardClassName} p-8`}>
                 <div className="flex items-center gap-3.5 border-b border-white/[0.08] pb-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

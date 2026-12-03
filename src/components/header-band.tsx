@@ -10,6 +10,9 @@ export const heroCardClassName =
 export const heroRowClassName =
   "grid w-full grid-cols-1 gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-center lg:gap-[72px]"
 
+export const heroAsideClassName =
+  "min-w-0 lg:flex lg:aspect-[4/5] lg:w-full lg:items-center"
+
 export const heroH1ClassName =
   "mt-4 text-[36px] leading-[1.08] font-semibold tracking-[-0.02em] text-white lg:text-[clamp(34px,3.33vw,48px)] lg:whitespace-nowrap"
 
@@ -68,7 +71,7 @@ export function PageHeaderBand({
         {aside ? (
           <div className={heroRowClassName}>
             {textBlock}
-            <div className="min-w-0">{aside}</div>
+            <div className={heroAsideClassName}>{aside}</div>
           </div>
         ) : (
           textBlock

@@ -8,6 +8,7 @@ import { Container } from "@/components/container"
 import { GlanceBox } from "@/components/glance-box"
 import {
   HeaderBand,
+  heroAsideClassName,
   heroCardClassName,
   heroH1ClassName,
   heroRowClassName,
@@ -90,7 +91,7 @@ export default async function AnatomyDetailPage({ params }: Props) {
               </p>
             </div>
 
-            <div className="min-w-0">
+            <div className={heroAsideClassName}>
               <div className={`${heroCardClassName} p-8`}>
                 <div className="flex items-center gap-3.5 border-b border-white/[0.08] pb-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

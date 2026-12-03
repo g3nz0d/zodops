@@ -52,7 +52,7 @@ export default function AboutPage() {
 
               <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 <span className="block">Hi - I&apos;m Zodi.</span>
-                <span className="block">An Enterprise Security Architect.</span>
+                <span className="block">Enterprise Security Architect.</span>
                 <span className="block">Military veteran.</span>
                 <span className="block">San Diegan.</span>
               </p>
@@ -122,8 +122,8 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-[112px] lg:gap-y-0">
             <div className="min-w-0 space-y-7 text-[17px] leading-[1.75] text-prose">
               <p className="text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-[26px]">
-                I&rsquo;m Zodi, a security architect and military veteran based
-                in San Diego.
+                I build security that protects the business without slowing it
+                down.
               </p>
               <p>
                 For 13 years I&rsquo;ve built security controls that have to
