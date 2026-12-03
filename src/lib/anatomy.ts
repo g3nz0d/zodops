@@ -46,7 +46,7 @@ export const anatomies: Anatomy[] = [
     stack: "terraform",
     topics: ["ai-agent-security", "cloud-security"],
     minutes: 8,
-    date: "2026-12-03",
+    date: "2026-11-18",
     configSnippet: {
       comment: "# outputs.tf",
       key: "sensitive =",
