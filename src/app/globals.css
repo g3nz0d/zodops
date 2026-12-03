@@ -270,9 +270,25 @@
   margin: 0 0 32px;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .about-lead {
     white-space: normal;
     font-size: 24px;
+  }
+}
+
+.terminal-fit-body {
+  container-type: inline-size;
+}
+
+.terminal-pre-fit {
+  font-size: clamp(11px, calc((100cqi - 40px) / 35), 13.5px);
+  white-space: pre;
+}
+
+@media (max-width: 639px) {
+  .terminal-pre-fit {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }

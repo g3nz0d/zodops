@@ -48,10 +48,12 @@ export function TerminalPanel({
   title = "~/notes/posture.sh",
   lines = postureLines,
   showStats = true,
+  fit = false,
 }: {
   title?: string
   lines?: TerminalLine[]
   showStats?: boolean
+  fit?: boolean
 }) {
   return (
     <div
@@ -60,7 +62,12 @@ export function TerminalPanel({
         showStats ? "bg-white" : "bg-ink"
       )}
     >
-      <div className="min-w-0 rounded-[13px] bg-ink px-5 pt-5 pb-6">
+      <div
+        className={cn(
+          "min-w-0 rounded-[13px] bg-ink px-5 pt-5 pb-6",
+          fit && "terminal-fit-body"
+        )}
+      >
         <div className="mb-4 flex items-center gap-2">
           <span className="size-[10px] rounded-full bg-[#ff5f57]" />
           <span className="size-[10px] rounded-full bg-[#febc2e]" />
@@ -70,7 +77,12 @@ export function TerminalPanel({
             {title}
           </span>
         </div>
-        <pre className="overflow-x-auto font-mono text-[12px] leading-[1.8]">
+        <pre
+          className={cn(
+            "font-mono leading-[1.8]",
+            fit ? "terminal-pre-fit" : "overflow-x-auto text-[12px]"
+          )}
+        >
           {lines.map((line, index) => (
             <div key={`${line.text}-${index}`} className={kindClass[line.kind]}>
               {line.text || "\u00A0"}

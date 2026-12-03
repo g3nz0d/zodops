@@ -119,7 +119,7 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-x-[72px] lg:gap-y-0">
+          <div className="grid grid-cols-1 gap-y-12 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:items-start xl:gap-x-[64px] xl:gap-y-0">
             <div className="about-story-col min-w-0">
               <p className="about-lead">
                 I build security that protects the business without slowing it
@@ -163,11 +163,12 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="min-w-0 space-y-6">
+            <div className="min-w-0 w-full max-w-[720px] space-y-6 xl:max-w-none">
               <TerminalPanel
                 title="~/about/zodi.sh"
                 lines={aboutLines}
                 showStats={false}
+                fit
               />
 
               <div className="rounded-[20px] border border-line bg-white p-8">
