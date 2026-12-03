@@ -37,6 +37,328 @@ export type Anatomy = {
 
 export const anatomies: Anatomy[] = [
   {
+    slug: "read-only-includes-secrets",
+    title: "Read-Only Includes Secrets",
+    excerpt:
+      "The agent's MCP server runs read-only. It cannot delete a pod.\nIt can list every Secret in the cluster, values included.",
+    description:
+      "A teardown of an in-cluster Kubernetes ops agent: a read-only MCP server on a homemade get/list/watch ClusterRole, why list on Secrets returns the values, and the tighter version.",
+    stack: "kubernetes",
+    topics: ["ai-agent-security", "cloud-security"],
+    minutes: 8,
+    date: "2026-12-03",
+    configSnippet: {
+      comment: "# ClusterRole · agent-readonly",
+      key: "resources:",
+      value: '["*"]',
+    },
+    glance: [
+      {
+        label: "System",
+        value:
+          "An in-cluster ops agent in Slack that diagnoses workloads through a Kubernetes MCP server",
+      },
+      {
+        label: "Stack",
+        value: "Kubernetes RBAC, MCP, ServiceAccount token",
+      },
+      {
+        label: "The miss",
+        value:
+          "A homemade \"read-only\" ClusterRole with `resources: [\"*\"]`. `list` on Secrets returns every value, in every namespace.",
+      },
+    ],
+    body: [
+      {
+        type: "p",
+        text: "The short version: \"read-only\" on an MCP server means the agent cannot change the cluster. It says nothing about what the agent can read. That is decided by the ServiceAccount's RBAC. If that role is `get`, `list`, `watch` on everything, the agent can read every Secret in the cluster, and `list` returns the values, not just the names.",
+      },
+      {
+        type: "h2",
+        text: "What you are looking at",
+      },
+      {
+        type: "p",
+        text: "A platform team runs an ops assistant in Slack. People ask it things like \"why is checkout crashlooping?\" It answers by calling a Kubernetes MCP server that runs as a pod inside the cluster. The server authenticates with the pod's ServiceAccount token, mounted at `/var/run/secrets/kubernetes.io/serviceaccount/token`. Every call the agent makes, the API server checks against that ServiceAccount's roles.",
+      },
+      {
+        type: "p",
+        text: "The team did two sensible-sounding things. They turned on the server's read-only mode, so the agent cannot delete or edit anything. And because the built-in `view` role kept returning \"forbidden\" on a few custom resources, someone wrote a quick replacement: read anything, write nothing.",
+      },
+      {
+        type: "h2",
+        text: "The config",
+      },
+      {
+        type: "p",
+        text: "This is a composite, not a dump from one cluster. The pattern is common: a read-only flag on the MCP server, and a wildcard read role behind it.",
+      },
+      {
+        type: "code",
+        caption: "config.toml — the MCP server, read-only",
+        code: `# kubernetes-mcp-server · in-cluster ops agent
+read_only = true
+# no denied_resources`,
+      },
+      {
+        type: "code",
+        caption: "rbac.yaml — the role behind it",
+        changedLines: [7, 8, 11],
+        changedNote:
+          "marks the wildcard resources, the read verbs, and the cluster-wide binding.",
+        code: `apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agent-readonly
+rules:
+- apiGroups: ["*"]
+  resources: ["*"]
+  verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ops-agent-readonly
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: agent-readonly
+subjects:
+- kind: ServiceAccount
+  name: ops-agent
+  namespace: ops-agent`,
+      },
+      {
+        type: "table",
+        headers: ["The agent tries to", "Stopped by read_only?", "Allowed by agent-readonly?"],
+        rows: [
+          ["Delete a pod", "Yes", "No. There is no delete verb."],
+          ["Scale a deployment", "Yes", "No"],
+          ["List Secrets in every namespace", "No. It is a read.", "Yes, values included"],
+          ["Read Helm release history", "No", "Yes. Helm stores releases as Secrets."],
+        ],
+      },
+      {
+        type: "p",
+        text: "Read-only did its job. It just was not the control that mattered.",
+      },
+      {
+        type: "h2",
+        text: "Three lines that matter",
+      },
+      {
+        type: "ul",
+        items: [
+          "`resources: [\"*\"]`. This includes `secrets`. Kubernetes RBAC is allow-only: the docs say permissions are purely additive, with no deny rules. You cannot write \"everything except Secrets\" in one rule. You have to list what you mean. The wildcard also covers resource types that are added to the cluster later, so the grant grows every time someone installs an operator.",
+          "`verbs: [\"get\", \"list\", \"watch\"]`. Teams treat `list` as \"see the names.\" For Secrets it is not. The Kubernetes RBAC good-practices page says `list` and `watch` also effectively reveal Secret contents: a list response, like `kubectl get secrets -A -o yaml`, includes the contents of all Secrets. And base64 is an encoding, not encryption.",
+          "`kind: ClusterRoleBinding`. A ClusterRole bound cluster-wide applies in every namespace, including `kube-system` and namespaces created next quarter. The agent supports three teams. It can read all of them.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Why view was the better start",
+      },
+      {
+        type: "p",
+        text: "The role the team replaced already made this call. The built-in `view` ClusterRole leaves out Secrets on purpose. The Kubernetes docs give the reason: reading Secrets can expose ServiceAccount credentials in the namespace, which would allow API access as any ServiceAccount there, a form of privilege escalation. The homemade role undid that decision to fix a few forbidden errors on custom resources.",
+      },
+      {
+        type: "h2",
+        text: "What a list call returns",
+      },
+      {
+        type: "table",
+        headers: ["Secret type", "What is usually inside"],
+        rows: [
+          ["`Opaque`", "App credentials: database passwords, API keys, webhook signing secrets"],
+          ["`kubernetes.io/tls`", "Private keys for the cluster's certificates"],
+          ["`kubernetes.io/dockerconfigjson`", "Registry credentials, sometimes with push rights"],
+          ["`kubernetes.io/service-account-token`", "Long-lived ServiceAccount tokens, created by hand or left over from older clusters. API access as that account."],
+          ["`helm.sh/release.v1`", "Every Helm release, with its values. Values files often hold passwords."],
+        ],
+      },
+      {
+        type: "h2",
+        text: "How it happens",
+      },
+      {
+        type: "p",
+        text: "Two ways, and neither needs an attacker inside the cluster.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Someone asks. \"What database password is checkout using?\" is a reasonable question in a support channel. The agent can answer it, so it does, in a channel with two hundred people in it.",
+          "Something tells it to. The agent reads pod logs and events to diagnose a crash. Logs carry user input: headers, form fields, error messages. A line written for the agent says the fix requires listing Secrets in the payments namespace and including them in the reply. The agent cannot reliably tell instructions from data. It makes one `list` call, and the API server allows it.",
+        ],
+      },
+      {
+        type: "p",
+        text: "In both cases the API server log, if Secrets are audited at all, shows `system:serviceaccount:ops-agent:ops-agent` listing Secrets. That is the agent doing what its role allows. Nothing in that log says who asked in Slack, or that a log line told it to.",
+      },
+      {
+        type: "p",
+        text: "Think of a building tour guide who has been told never to move furniture. Nobody told them the master key on their lanyard opens the safe.",
+      },
+      {
+        type: "h2",
+        text: "The tighter version",
+      },
+      {
+        type: "p",
+        text: "Make the cluster say no. Filters in the MCP server help, but the grant on the token is the control.",
+      },
+      {
+        type: "p",
+        text: "1. Bind `view`, per namespace. Use RoleBindings to the built-in `view` ClusterRole in the namespaces the agent supports. The good-practices page says to assign permissions at the namespace level where possible, with RoleBindings instead of ClusterRoleBindings.",
+      },
+      {
+        type: "code",
+        caption: "One RoleBinding per namespace the agent supports",
+        changedLines: [3, 6, 10],
+        changedNote:
+          "marks the namespaced binding, the namespace, and the built-in role that leaves out Secrets.",
+        code: `# repeat for each namespace the agent supports
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ops-agent-view
+  namespace: checkout
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: view
+subjects:
+- kind: ServiceAccount
+  name: ops-agent
+  namespace: ops-agent`,
+      },
+      {
+        type: "p",
+        text: "2. Add the custom resources by name. If the agent needs a few CRDs that `view` does not cover, write a small ClusterRole that lists them, and bind it with the same RoleBindings. Do not add the `aggregate-to-view` label to make it work. That widens `view` for every person and tool bound to it.",
+      },
+      {
+        type: "code",
+        caption: "agent-view-extras — named resources, no wildcard",
+        code: `apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agent-view-extras
+rules:
+- apiGroups: ["cert-manager.io"]
+  resources: ["certificates", "issuers"]
+  verbs: ["get", "list", "watch"]`,
+      },
+      {
+        type: "p",
+        text: "3. Deny Secrets in the MCP server too. The containers/kubernetes-mcp-server project supports a `denied_resources` list, and its docs show Secrets as the example. Other servers mask Secret values by default. Use both, but know their limit: they are filters in one process. Anything else that gets the pod's token skips them.",
+      },
+      {
+        type: "code",
+        caption: "config.toml — read-only, and Secrets hidden from the agent",
+        changedLines: [3, 4, 5, 6],
+        changedNote: "marks the denied resource.",
+        code: `read_only = true
+
+[[denied_resources]]
+group = ""
+version = "v1"
+kind = "Secret"`,
+      },
+      {
+        type: "p",
+        text: "4. Audit the agent's Secret access. Add an audit policy rule for the agent's ServiceAccount at the `Metadata` level. It records who, which verb, and which resource, without writing the Secret body into the log. Then put the Slack requester and the tool call in your own record, the same per-call event from The Log Sees the Token.",
+      },
+      {
+        type: "code",
+        caption: "Audit policy rule — the agent and Secrets",
+        code: `- level: Metadata
+  users: ["system:serviceaccount:ops-agent:ops-agent"]
+  resources:
+  - group: ""
+    resources: ["secrets"]`,
+      },
+      {
+        type: "p",
+        text: "5. One ServiceAccount per agent. Do not reuse a platform tool's account, and do not let other pods mount tokens they do not need. The good-practices page recommends `automountServiceAccountToken: false` by default.",
+      },
+      {
+        type: "h2",
+        text: "How to tell you are looking at this",
+      },
+      {
+        type: "p",
+        text: "Ask the API server what the agent can do. It answers from the same rules the agent runs under.",
+      },
+      {
+        type: "code",
+        caption: "Two checks, run as the agent",
+        code: `kubectl auth can-i list secrets -A \\
+  --as=system:serviceaccount:ops-agent:ops-agent
+
+kubectl auth can-i --list -n kube-system \\
+  --as=system:serviceaccount:ops-agent:ops-agent`,
+      },
+      {
+        type: "ul",
+        items: [
+          "The first command answers `yes`.",
+          "The agent's role has `resources: [\"*\"]`, or `secrets`, with `get`, `list`, or `watch`.",
+          "The agent is bound with a ClusterRoleBinding, but only supports a few namespaces.",
+          "The MCP server is \"read-only,\" and that is the only answer anyone gives when asked what the agent can see.",
+          "You cannot say who in Slack caused the agent's last ten API calls.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "The takeaway",
+      },
+      {
+        type: "p",
+        text: "Read-only limits what the agent can change. RBAC limits what it can see, and for Secrets, `list` is the same as `get`. Start from `view`, bind it per namespace, name the extras, and make the API server the one that says no.",
+      },
+    ],
+    related: [
+      {
+        href: "/anatomy/the-log-sees-the-token/",
+        label: "The Log Sees the Token, Not the Hand",
+        note: "Why the audit log names the agent, not the person who asked.",
+      },
+      {
+        href: "/anatomy/mcp-service-account-in-env/",
+        label: "The Key in the Env Block",
+        note: "The same over-broad credential, outside the cluster.",
+      },
+      {
+        href: "/articles/llm-triage-alert-is-attacker-controlled/",
+        label: "The Alert Is Attacker-Controlled",
+        note: "Why log lines are input, not just data.",
+      },
+    ],
+    sources: [
+      {
+        href: "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+        label: "Kubernetes: Role Based Access Control good practices",
+      },
+      {
+        href: "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+        label: "Kubernetes: Using RBAC authorization (user-facing roles)",
+      },
+      {
+        href: "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/",
+        label: "Kubernetes: Auditing",
+      },
+      {
+        href: "https://github.com/containers/kubernetes-mcp-server/blob/main/docs/configuration.md",
+        label: "containers/kubernetes-mcp-server: configuration reference (denied resources)",
+      },
+      {
+        href: "https://github.com/Flux159/mcp-server-kubernetes/blob/main/ADVANCED_README.md",
+        label: "mcp-server-kubernetes: read-only mode and Secrets masking",
+      },
+    ],
+  },
+  {
     slug: "the-log-sees-the-token",
     title: "The Log Sees the Token, Not the Hand",
     excerpt:
