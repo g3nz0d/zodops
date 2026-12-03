@@ -75,7 +75,8 @@ export default function CasesPage() {
       <PageHeaderBand
         label="Case studies"
         title="Field work, anonymized."
-        subline="Real engagements in enterprise healthcare and financial services: the problem, what I did, and what changed."
+        subline="Real engagements: the problem, what I did, and the solution."
+        sublineClassName="lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(16px,1.53vw,22px)]"
         aside={
           <div className={`${heroCardClassName} p-8`}>
             <dl className="divide-y divide-white/[0.08]">

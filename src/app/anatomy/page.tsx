@@ -43,15 +43,8 @@ export default function AnatomyPage() {
       <PageHeaderBand
         label="Anatomy · config teardowns"
         title="Real configs, dissected."
-        subline={
-          <>
-            <span className="block">Teardowns of real configurations.</span>
-            <span className="block">
-              What they grant, and the line you&apos;d change.
-            </span>
-            <span className="block">Not tutorials.</span>
-          </>
-        }
+        subline="Teardowns of real configs, and how to tighten them up."
+        sublineClassName="lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(16px,1.53vw,22px)]"
         aside={
           featured ? (
             <div className={`${heroCardClassName} p-8`}>
