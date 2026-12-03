@@ -2,7 +2,14 @@ import { site } from "@/lib/site"
 import { publishedArticles } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
-export type TerminalLineKind = "cmd" | "dim" | "ok" | "warn" | "err" | "out" | "blank"
+export type TerminalLineKind =
+  | "cmd"
+  | "dim"
+  | "ok"
+  | "warn"
+  | "err"
+  | "out"
+  | "blank"
 
 export type TerminalLine = {
   kind: TerminalLineKind
@@ -49,11 +56,11 @@ export function TerminalPanel({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-brand shadow-[0_12px_40px_-18px_rgba(15,23,42,0.28)]",
-        showStats ? "bg-white" : "bg-navy"
+        "overflow-hidden rounded-[14px] border border-line shadow-[0_12px_40px_-18px_rgba(11,18,32,0.28)]",
+        showStats ? "bg-white" : "bg-ink"
       )}
     >
-      <div className="bg-navy px-4 pt-4 pb-5 sm:px-6 sm:pt-5 sm:pb-6">
+      <div className="bg-ink px-6 pt-5 pb-6">
         <div className="mb-4 flex items-center gap-2">
           <span className="size-[10px] rounded-full bg-[#ff5f57]" />
           <span className="size-[10px] rounded-full bg-[#febc2e]" />
@@ -63,16 +70,16 @@ export function TerminalPanel({
             {title}
           </span>
         </div>
-        <pre className="overflow-x-auto font-mono text-[11.5px] leading-[1.8] sm:text-[12.5px] xl:text-[13.5px]">
+        <pre className="overflow-x-auto font-mono text-[12.5px] leading-[1.8]">
           {lines.map((line, index) => (
             <div key={`${line.text}-${index}`} className={kindClass[line.kind]}>
-              {line.text || " "}
+              {line.text || "\u00A0"}
             </div>
           ))}
         </pre>
       </div>
       {showStats ? (
-        <div className="grid grid-cols-3 divide-x divide-border">
+        <div className="grid grid-cols-3 divide-x divide-line">
           <Stat value={`${site.years}`} label="Years" />
           <Stat value={`${site.domains}`} label="Domains" />
           <Stat value={`${publishedArticles.length}`} label="Articles" />
@@ -104,10 +111,10 @@ function TerminalPromptIcon() {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="px-2 py-4 text-center sm:py-5">
-      <div className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+      <div className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
         {value}
       </div>
-      <div className="mt-0.5 text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+      <div className="mt-0.5 text-[10px] font-medium tracking-[0.16em] text-meta uppercase">
         {label}
       </div>
     </div>
