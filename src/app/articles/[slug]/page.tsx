@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 md:py-24">
+        <Container className="py-20">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -101,57 +101,55 @@ export default async function ArticlePage({ params }: Props) {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             <div className="min-w-0 lg:col-span-8">
-              <div className="max-w-[72ch]">
-                <ArticleBody blocks={article.body} />
+              <ArticleBody blocks={article.body} />
 
-                {article.sources && article.sources.length > 0 ? (
-                  <div className="mt-12 border-t border-line pt-8">
-                    <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
-                      Sources
-                    </h2>
-                    <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
-                      {article.sources.map((source) => (
-                        <li key={source.href} className="list-none">
-                          <a
-                            href={source.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-medium text-brand hover:underline"
-                          >
-                            {source.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
+              {article.sources && article.sources.length > 0 ? (
+                <div className="mt-12 border-t border-line pt-8">
+                  <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
+                    Sources
+                  </h2>
+                  <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
+                    {article.sources.map((source) => (
+                      <li key={source.href} className="list-none">
+                        <a
+                          href={source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-brand hover:underline"
+                        >
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
-                <div className="mt-14 flex flex-col items-start gap-5 border-t border-line pt-10 sm:flex-row sm:items-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/zodi.jpg"
-                    alt="Zodi Tagedini"
-                    width={64}
-                    height={64}
-                    className="size-16 shrink-0 rounded-full object-cover object-top"
-                  />
-                  <div>
-                    <p className="text-[17px] font-semibold text-ink">
-                      Written by Zodi Tagedini
-                    </p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-body">
-                      Enterprise security architect and veteran. Thirteen years in
-                      cloud and data security.
-                    </p>
-                    <a
-                      href={site.linkedin}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="mt-2.5 inline-block text-[14px] font-semibold text-brand hover:underline"
-                    >
-                      Connect on LinkedIn →
-                    </a>
-                  </div>
+              <div className="mt-14 flex flex-col items-start gap-5 border-t border-line pt-10 sm:flex-row sm:items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/zodi.jpg"
+                  alt="Zodi Tagedini"
+                  width={64}
+                  height={64}
+                  className="size-16 shrink-0 rounded-full object-cover object-top"
+                />
+                <div>
+                  <p className="text-[17px] font-semibold text-ink">
+                    Written by Zodi Tagedini
+                  </p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-body">
+                    Enterprise security architect and veteran. Thirteen years in
+                    cloud and data security.
+                  </p>
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-2.5 inline-block text-[14px] font-semibold text-brand hover:underline"
+                  >
+                    Connect on LinkedIn →
+                  </a>
                 </div>
               </div>
             </div>

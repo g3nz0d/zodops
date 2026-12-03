@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 md:py-24">
+        <Container className="py-20">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -105,31 +105,29 @@ export default async function CaseStudyPage({ params }: Props) {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             <div className="min-w-0 lg:col-span-8">
-              <div className="max-w-[72ch]">
-                {study.glanceHeading ? (
-                  <h2
-                    id={slugifyHeading(study.glanceHeading)}
-                    className="mb-4 scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand"
-                  >
-                    {study.glanceHeading}
-                  </h2>
-                ) : null}
-                <div className="mb-12">
-                  <GlanceBox
-                    rows={study.glance}
-                    caption={
-                      study.glanceCaption ??
-                      "Case study summary: environment, role, tools, and timeline"
-                    }
-                  />
-                </div>
-
-                <CaseStudyBody blocks={study.body} />
-
-                {study.related && study.related.length > 0 ? (
-                  <RelatedLinks links={study.related} />
-                ) : null}
+              {study.glanceHeading ? (
+                <h2
+                  id={slugifyHeading(study.glanceHeading)}
+                  className="mb-4 scroll-mt-10 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-brand"
+                >
+                  {study.glanceHeading}
+                </h2>
+              ) : null}
+              <div className="mb-12">
+                <GlanceBox
+                  rows={study.glance}
+                  caption={
+                    study.glanceCaption ??
+                    "Case study summary: environment, role, tools, and timeline"
+                  }
+                />
               </div>
+
+              <CaseStudyBody blocks={study.body} />
+
+              {study.related && study.related.length > 0 ? (
+                <RelatedLinks links={study.related} />
+              ) : null}
             </div>
 
             <ArticleToc

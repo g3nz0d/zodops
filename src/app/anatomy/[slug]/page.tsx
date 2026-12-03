@@ -56,7 +56,7 @@ export default async function AnatomyDetailPage({ params }: Props) {
   return (
     <>
       <HeaderBand>
-        <Container className="py-16 md:py-24">
+        <Container className="py-20">
           <nav
             aria-label="Breadcrumb"
             className="text-[14px] font-semibold text-label-on-dark"
@@ -91,42 +91,40 @@ export default async function AnatomyDetailPage({ params }: Props) {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             <div className="min-w-0 lg:col-span-8">
-              <div className="max-w-[72ch]">
-                <div className="mb-12">
-                  <GlanceBox
-                    rows={item.glance}
-                    caption="Anatomy summary: system, stack, and the miss"
-                  />
-                </div>
-
-                <ArticleBody blocks={item.body} />
-
-                {item.related && item.related.length > 0 ? (
-                  <RelatedLinks links={item.related} />
-                ) : null}
-
-                {item.sources && item.sources.length > 0 ? (
-                  <div className="mt-12 border-t border-line pt-8">
-                    <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
-                      Sources
-                    </h2>
-                    <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
-                      {item.sources.map((source) => (
-                        <li key={source.href} className="list-none">
-                          <a
-                            href={source.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-medium text-brand hover:underline"
-                          >
-                            {source.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
+              <div className="mb-12">
+                <GlanceBox
+                  rows={item.glance}
+                  caption="Anatomy summary: system, stack, and the miss"
+                />
               </div>
+
+              <ArticleBody blocks={item.body} />
+
+              {item.related && item.related.length > 0 ? (
+                <RelatedLinks links={item.related} />
+              ) : null}
+
+              {item.sources && item.sources.length > 0 ? (
+                <div className="mt-12 border-t border-line pt-8">
+                  <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
+                    Sources
+                  </h2>
+                  <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
+                    {item.sources.map((source) => (
+                      <li key={source.href} className="list-none">
+                        <a
+                          href={source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-brand hover:underline"
+                        >
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
 
             <ArticleToc

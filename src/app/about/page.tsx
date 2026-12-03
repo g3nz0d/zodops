@@ -36,8 +36,8 @@ export default function AboutPage() {
   return (
     <>
       <HeaderBand>
-        <Container className="pt-16 md:pt-24">
-          <div className="grid grid-cols-1 gap-y-12 pb-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,3fr)] lg:items-center lg:gap-x-16 lg:gap-y-0">
+        <Container className="py-20">
+          <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,3fr)] lg:items-stretch lg:gap-x-16 lg:gap-y-0">
             <div className="min-w-0">
               <p className="text-[14px] font-semibold text-label-on-dark">
                 About · Zodi Tagedini
@@ -49,17 +49,60 @@ export default function AboutPage() {
                 Enterprise security architect. Military veteran. Based in San
                 Diego.
               </p>
+
+              <div className="mt-10 flex flex-wrap items-start gap-x-16 gap-y-6">
+                <div>
+                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
+                    {site.years}
+                  </div>
+                  <div className="mt-1 text-[14px] text-faint-on-dark">
+                    years in security
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
+                    8+
+                  </div>
+                  <div className="mt-1 text-[14px] text-faint-on-dark">
+                    industries
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
+                    {publishedArticles.length}
+                  </div>
+                  <div className="mt-1 text-[14px] text-faint-on-dark">
+                    articles published
+                  </div>
+                </div>
+                <div>
+                  <a
+                    href={site.book.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    title={site.book.title}
+                    className="group inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-light"
+                  >
+                    <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-brand-light">
+                      1 ↗
+                    </div>
+                    <div className="mt-1 text-[14px] text-faint-on-dark transition-colors group-hover:text-white">
+                      published book
+                    </div>
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <div className="flex lg:justify-end">
-              <div className="relative h-[340px] w-full max-w-[288px] overflow-hidden rounded-t-[28px]">
+            <div className="flex items-start lg:justify-end">
+              <div className="relative h-[300px] w-full max-w-[288px] overflow-hidden rounded-t-[28px] lg:h-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/zodi.jpg"
                   alt="Zodi Tagedini"
                   width={288}
-                  height={340}
-                  className="size-full object-cover object-top"
+                  height={300}
+                  className="absolute inset-0 size-full object-cover object-top"
                 />
                 <div
                   aria-hidden="true"
@@ -70,49 +113,6 @@ export default function AboutPage() {
                   }}
                 />
               </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-6 border-t border-white/[0.08] py-[26px] sm:grid-cols-4">
-            <div>
-              <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
-                {site.years}
-              </div>
-              <div className="mt-1 text-[14px] text-faint-on-dark">
-                years in security
-              </div>
-            </div>
-            <div>
-              <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
-                8+
-              </div>
-              <div className="mt-1 text-[14px] text-faint-on-dark">
-                industries
-              </div>
-            </div>
-            <div>
-              <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white">
-                {publishedArticles.length}
-              </div>
-              <div className="mt-1 text-[14px] text-faint-on-dark">
-                articles published
-              </div>
-            </div>
-            <div>
-              <a
-                href={site.book.href}
-                target="_blank"
-                rel="noreferrer noopener"
-                title={site.book.title}
-                className="group inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-light"
-              >
-                <div className="text-[30px] leading-tight font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-brand-light">
-                  1 ↗
-                </div>
-                <div className="mt-1 text-[14px] text-faint-on-dark transition-colors group-hover:text-white">
-                  published book
-                </div>
-              </a>
             </div>
           </div>
         </Container>

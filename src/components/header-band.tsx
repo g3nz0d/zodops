@@ -34,7 +34,7 @@ export function PageHeaderBand({
 }) {
   return (
     <HeaderBand>
-      <Container className="py-16 md:py-24">
+      <Container className="py-20">
         {label ? (
           <p className="text-[14px] font-semibold text-label-on-dark">
             {label}
