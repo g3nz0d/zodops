@@ -45,7 +45,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "encrypted-still-readable",
     title: "Encrypted. Still Readable.",
     excerpt:
-      "The warehouse was encrypted. Every analyst could still read every Social Security number. This is how a hospital stopped moving real patient identifiers into places that only needed to join on them.",
+      "The warehouse was encrypted.\nEvery analyst could still read SSNs.\nA hospital stopped moving real IDs.\nIt kept joins working without them.",
     description:
       "The warehouse was encrypted. Every analyst could still read every SSN. How a hospital tokenized patient identifiers at ingest so analysts and an AI pilot work on tokens, not patients.",
     subtitle: "Cases · Healthcare · 8 min",
@@ -55,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     date: "2026-10-24",
     industry: "Healthcare",
     outcome:
-      "Analysts and the AI pilot work on tokens. Clear values go only to roles whose job is the patient.",
+      "Analysts work on tokens.\nThe AI pilot does too.\nClear values go only to care roles.",
     glanceHeading: "Case summary",
     glanceCaption: "Case summary: client, trigger, constraint, decision, outcome",
     glance: [
@@ -103,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The AI team wanted their assistant pilot connected to the analytics warehouse, so staff could ask questions about readmissions and capacity in plain English. Security was asked to sign off.",
+        text: "The AI team wanted their assistant pilot connected to the analytics warehouse.\nStaff would ask about readmissions and capacity in plain English.\nSecurity was asked to sign off.",
       },
       {
         type: "p",
@@ -111,7 +111,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The answer was \"the warehouse is encrypted.\" True, and not the question. A nightly job copied name, Social Security number, medical record number, date of birth, address, phone, email, and insurance member ID into the warehouse in clear text. Encryption at rest protected the disk. The database decrypted on read for every analyst, every data scientist, the platform admins, and now, the AI pilot's service account.",
+        text: "The answer was \"the warehouse is encrypted.\"\nTrue, and not the question.\nA nightly job copied patient identifiers into the warehouse in clear text.\nThat included name, SSN, medical record number, date of birth, and address.\nIt also copied phone, email, and insurance member ID.\nEncryption at rest protected the disk.\nThe database decrypted on read for every analyst, data scientist, and platform admin.\nNow it would do the same for the AI pilot's service account.",
       },
       {
         type: "p",
@@ -124,11 +124,11 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "Analytics could not break. Dashboards and the readmissions model join across a dozen tables on MRN.",
+          "Analytics could not break.\nDashboards and the readmissions model join across a dozen tables on MRN.",
           "The call center verifies callers with the last four of the SSN.",
           "Revenue cycle needs real values for claims and insurance member IDs.",
-          "The EHR was off limits. No changes to clinical workflows or the source system.",
-          "Dev and test still needed realistic data. Synthetic data had been tried and never matched production.",
+          "The EHR was off limits.\nNo changes to clinical workflows or the source system.",
+          "Dev and test still needed realistic data.\nSynthetic data had been tried and never matched production.",
         ],
       },
       {
@@ -137,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Five approaches were on the table. Only one kept the joins working without putting real identifiers in the warehouse.",
+        text: "Five approaches were on the table.\nOnly one kept joins working without putting real identifiers in the warehouse.",
       },
       {
         type: "table",
@@ -177,14 +177,14 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ol",
         items: [
-          "The warehouse and the AI pilot first. That is where the blast radius was largest. Identifiers were tokenized in the ETL job, before they reached the warehouse, and the AI service account was set to get nulls for every identifier.",
-          "Dev and test next. New copies are refreshed from the tokenized warehouse, so real patients stop appearing in lower environments.",
-          "The role policy last. Detokenize permission was granted field by field, role by role, in the central policy server, starting from no access.",
+          "The warehouse and the AI pilot first.\nThat is where the blast radius was largest.\nIdentifiers were tokenized in the ETL job before they reached the warehouse.\nThe AI service account was set to get nulls for every identifier.",
+          "Dev and test next.\nNew copies refresh from the tokenized warehouse.\nReal patients stop appearing in lower environments.",
+          "The role policy last.\nDetokenize permission was granted field by field, role by role.\nEverything started from no access in the central policy server.",
         ],
       },
       {
         type: "p",
-        text: "Vaultless tokenization generates tokens with an algorithm where the data is processed. There is no central lookup table of real values to steal, or to bottleneck on. Two properties carried the analytics. The same input always produces the same token, so a medical record number still joins to a medical record number. And tokens keep the original format, so schemas and BI tools did not break.",
+        text: "Vaultless tokenization generates tokens with an algorithm where data is processed.\nThere is no central lookup table of real values to steal or bottleneck on.\nTwo properties carried the analytics.\nThe same input always produces the same token, so MRNs still join to MRNs.\nTokens keep the original format, so schemas and BI tools did not break.",
       },
       {
         type: "table",
@@ -230,7 +230,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Diagnosis and procedure codes stayed in the clear. They are the analytics. With the identifiers tokenized, a code is no longer attached to a name anyone in the warehouse can read.",
+        text: "Diagnosis and procedure codes stayed in the clear.\nThey are the analytics.\nWith identifiers tokenized, a code is no longer tied to a readable name.",
       },
       {
         type: "h2",
@@ -238,7 +238,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Each role gets tokenize or detokenize permission per field. Roles without detokenize get a null, the token, or an error. Masks apply on detokenize, so a role can see the last four and nothing else.",
+        text: "Each role gets tokenize or detokenize permission per field.\nRoles without detokenize get a null, the token, or an error.\nMasks apply on detokenize, so a role can see the last four and nothing else.",
       },
       {
         type: "table",
@@ -290,7 +290,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The AI row is what got the pilot approved. A fooled assistant still runs as its service account, and that account only ever receives nulls for identifiers.",
+        text: "The AI row is what got the pilot approved.\nA fooled assistant still runs as its service account.\nThat account only ever receives nulls for identifiers.",
       },
       {
         type: "code",
@@ -312,10 +312,10 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**Will my dashboards break?** The analysts' first question, every time. The answer was a side-by-side run: the same dashboards on tokenized data, with the same counts.",
-          "**Everyone wanted detokenize access.** \"Just in case\" requests came from every team. Each one needed a named job reason, or it was a no.",
-          "**Free text.** Clinical notes and comment fields carry names and numbers in prose. Structured tokenization does not touch them. They became a separate workstream with discovery first.",
-          "**Time.** Tokenization services, field definitions, policy, and every pipeline that touches the fields. This was a program measured in months, not a setting someone flipped.",
+          "**Will my dashboards break?**\nThe analysts' first question, every time.\nThe answer was a side-by-side run on tokenized data with the same counts.",
+          "**Everyone wanted detokenize access.**\n\"Just in case\" requests came from every team.\nEach one needed a named job reason, or it was a no.",
+          "**Free text.**\nClinical notes and comment fields carry names and numbers in prose.\nStructured tokenization does not touch them.\nThey became a separate workstream with discovery first.",
+          "**Time.**\nTokenization services, field definitions, policy, and every pipeline took work.\nThis was a program measured in months, not a setting someone flipped.",
         ],
       },
       {
@@ -325,15 +325,15 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "The AI pilot went live on tokenized data. Identifiers come back as nulls.",
-          "Analysts kept their dashboards and joins. The readmissions model trains on tokens.",
+          "The AI pilot went live on tokenized data.\nIdentifiers come back as nulls.",
+          "Analysts kept their dashboards and joins.\nThe readmissions model trains on tokens.",
           "Dev and test stopped holding real patients.",
-          "\"Who can see a clear SSN outside the EHR?\" now has an answer by role: the call center, masked to the last four, and revenue cycle.",
+          "\"Who can see a clear SSN outside the EHR?\" now has an answer by role.\nOnly the call center (masked to the last four) and revenue cycle.",
         ],
       },
       {
         type: "p",
-        text: "One line stayed in every review: tokenized data is not automatically de-identified under HIPAA. It is still PHI, with a much smaller blast radius.",
+        text: "One line stayed in every review: tokenized data is not de-identified under HIPAA.\nIt is still PHI, with a much smaller blast radius.",
       },
       {
         type: "h2",
@@ -342,9 +342,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "Start with the policy conversation, not the tooling. Deciding who truly needs detokenize access took longer than the engineering.",
-          "Run discovery on free text in parallel, not after. It was always going to be the next finding.",
-          "Treat the detokenize list like any other grant. Put it on a quarterly review from day one, before it quietly grows back to \"all analysts.\"",
+          "Start with the policy conversation, not the tooling.\nDeciding who truly needs detokenize access took longer than the engineering.",
+          "Run discovery on free text in parallel, not after.\nIt was always going to be the next finding.",
+          "Treat the detokenize list like any other grant.\nPut it on a quarterly review from day one.\nOtherwise it quietly grows back to \"all analysts.\"",
         ],
       },
       {
@@ -353,7 +353,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The analyst needed the join, not the patient. Tokenize identifiers before they land, give clear values only to the roles whose job is the patient, and give the AI agent nulls.",
+        text: "The analyst needed the join, not the patient.\nTokenize identifiers before they land.\nGive clear values only to roles whose job is the patient.\nGive the AI agent nulls.",
       },
     ],
   },
@@ -361,7 +361,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "finding-shadow-ai",
     title: "Finding Shadow Assistants Before They Found Us",
     excerpt:
-      "Employees were sending sensitive data, including AWS secret keys, to assistants nobody had approved. I paired DSPM with endpoint and inline DLP to find it, then rebuilt policy around corporate versus personal assistant instances, cutting false positives by about two-thirds.",
+      "Staff sent sensitive data to AI tools.\nThat included AWS secret keys.\nI paired DSPM with endpoint and inline DLP.\nInstance policy cut noise by two-thirds.",
     description:
       "How I paired DSPM with endpoint and inline DLP to find shadow-assistant usage and leaked credentials, and cut false positives by distinguishing corporate from personal assistant instances.",
     subtitle: "Case study · Data Security · Agent Security",
@@ -370,7 +370,7 @@ export const caseStudies: CaseStudy[] = [
     minutes: 5,
     date: "2026-03-26",
     industry: "Healthcare",
-    outcome: "False positives cut by about two-thirds.",
+    outcome: "False positives cut by two-thirds.",
     glance: [
       {
         label: "Environment",
@@ -397,7 +397,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Employees had started using assistants faster than security could approve them. Some used the company's sanctioned enterprise assistant. Many used personal accounts on public assistants. Nobody could say which ones, how often, or what data was going into them.",
+        text: "Employees adopted assistants faster than security could approve them.\nSome used the company's sanctioned enterprise assistant.\nMany used personal accounts on public assistants.\nNobody could say which ones, how often, or what data was going into them.",
       },
       {
         type: "p",
@@ -408,7 +408,7 @@ export const caseStudies: CaseStudy[] = [
         items: [
           "Which assistants are people actually using?",
           "What sensitive data is being sent to them?",
-          "How do we reduce that risk without blocking the approved tools people rely on?",
+          "How do we reduce risk without blocking the approved tools people rely on?",
         ],
       },
       {
@@ -418,9 +418,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**No single tool saw the whole picture.** DSPM knew where sensitive data lived, but not where it went. DLP saw data moving, but not which of it mattered most.",
-          "**The same assistant service often served both corporate and personal accounts** through the same domain, so traffic-based rules couldn't tell them apart.",
-          "**Blocking everything wasn't an option.** The business had approved assistants for real work, and a heavy-handed rollout would have pushed people to unmanaged devices.",
+          "**No single tool saw the whole picture.**\nDSPM knew where sensitive data lived, but not where it went.\nDLP saw data moving, but not which of it mattered most.",
+          "**Corporate and personal accounts often shared one domain.**\nTraffic-based rules couldn't tell them apart.",
+          "**Blocking everything wasn't an option.**\nThe business had approved assistants for real work.\nA heavy-handed rollout would have pushed people to unmanaged devices.",
         ],
       },
       {
@@ -429,23 +429,23 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Connected discovery to enforcement.** I used Cyera to discover and classify sensitive data across cloud and SaaS stores, then aligned those classifications with Purview sensitivity labels and DLP policies, so both tools meant the same thing by \"sensitive.\"",
+        text: "**Connected discovery to enforcement.**\nI used Cyera to discover and classify sensitive data across cloud and SaaS stores.\nThen I aligned those classifications with Purview sensitivity labels and DLP policies.\nBoth tools finally meant the same thing by \"sensitive.\"",
       },
       {
         type: "p",
-        text: "**Watched the paths data actually takes.** Purview covered paste and upload activity on managed devices. Zscaler covered inline traffic to assistant applications. Together they showed which assistants were in use and what was being sent.",
+        text: "**Watched the paths data actually takes.**\nPurview covered paste and upload activity on managed devices.\nZscaler covered inline traffic to assistant applications.\nTogether they showed which assistants were in use and what was being sent.",
       },
       {
         type: "p",
-        text: "**Ran in audit mode first.** Before enforcing anything, I ran the policies in monitor-only mode to measure what they would catch and how much of it was noise.",
+        text: "**Ran in audit mode first.**\nBefore enforcing anything, I ran the policies in monitor-only mode.\nThat measured what they would catch and how much of it was noise.",
       },
       {
         type: "p",
-        text: "**Rebuilt policy around instance, not destination.** Early results were dominated by false positives from people using the approved assistants correctly. I changed the policy to key on which instance the user was in (the corporate tenant versus a personal account) and on the class of data involved, rather than on the assistant service's domain.",
+        text: "**Rebuilt policy around instance, not destination.**\nEarly results were dominated by false positives from approved assistant use.\nI changed policy to key on instance (corporate tenant versus personal account).\nIt also keyed on data class instead of the assistant service's domain.",
       },
       {
         type: "p",
-        text: "**Treated credentials as their own class.** Credentials got the strictest rule: blocked everywhere, including in approved tools, with leaked keys handed off for rotation.",
+        text: "**Treated credentials as their own class.**\nCredentials got the strictest rule: blocked everywhere, even in approved tools.\nLeaked keys were handed off for rotation.",
       },
       {
         type: "code",
@@ -466,9 +466,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**Shadow-assistant usage was broader than expected:** 8 assistant applications in use, most of them unsanctioned.",
-          "**Sensitive data was leaving through prompts and pastes,** including patient-adjacent records, internal protocol documents, and engineering config.",
-          "**The most serious findings were credentials.** AWS secret keys and other secrets were being pasted into chats, usually by engineers debugging an error with logs or config files.",
+          "**Shadow-assistant usage was broader than expected.**\nEight assistant applications were in use, most of them unsanctioned.",
+          "**Sensitive data was leaving through prompts and pastes.**\nThat included patient-adjacent records, internal protocols, and engineering config.",
+          "**The most serious findings were credentials.**\nAWS secret keys and other secrets were being pasted into chats.\nUsually it was engineers debugging an error with logs or config files.",
         ],
       },
       {
@@ -478,10 +478,10 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**False positives dropped by about two-thirds** once policy distinguished the corporate tenant from personal accounts.",
-          "**Leaked credentials were deactivated within hours** through a defined response: confirm the IAM user, set the key inactive, then rotate and delete.",
-          "**Most flagged users moved to the sanctioned assistant** after an in-the-moment coaching prompt instead of a ticket two days later.",
-          "**Leadership got the first complete inventory of assistant usage** across the company, including which tools were approved and which were not.",
+          "**False positives dropped by about two-thirds.**\nThat happened once policy split the corporate tenant from personal accounts.",
+          "**Leaked credentials were deactivated within hours.**\nA defined response handled it: confirm the IAM user, disable, rotate, delete.",
+          "**Most flagged users moved to the sanctioned assistant.**\nAn in-the-moment coaching prompt beat a ticket two days later.",
+          "**Leadership got the first complete inventory of assistant usage.**\nIt showed every tool across the company, approved or not.",
         ],
       },
       {
@@ -490,11 +490,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Align data classifications across tools on day one.** We spent time reconciling DSPM categories with DLP labels after policies were already running. Agreeing on a shared set of data classes first would have saved weeks.",
+        text: "**Align data classifications across tools on day one.**\nWe spent time reconciling DSPM categories with DLP labels after launch.\nAgreeing on a shared set of data classes first would have saved weeks.",
       },
       {
         type: "p",
-        text: "**Build the credential response before turning on detection.** Finding leaked keys is only useful if rotating them is fast. That process should exist before the first alert fires.",
+        text: "**Build the credential response before turning on detection.**\nFinding leaked keys is only useful if rotating them is fast.\nThat process should exist before the first alert fires.",
       },
       {
         type: "h2",
@@ -506,7 +506,7 @@ export const caseStudies: CaseStudy[] = [
           {
             href: "/articles/dspm-dlp-shadow-ai-leaks/",
             label: "The Paste Is the Leak",
-            note: "the full write-up on DSPM, DLP, and policy design for shadow assistants.",
+            note: "DSPM, DLP, and policy design for shadow assistants.",
           },
           {
             href: "/articles/data-security-shadow-data-inventory/",
@@ -521,7 +521,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "the-deny-still-held",
     title: "The Deny Still Held",
     excerpt:
-      "A weekend AdministratorAccess grant outlived the migration. The SCP kept the role from leaving the org or turning off CloudTrail. It couldn't stop a bucket policy from trusting an account we didn't own. I treated the deny as the ceiling, then added resource control policies for the data path.",
+      "A weekend admin grant outlived the move.\nThe SCP still kept CloudTrail on.\nIt could not stop an external bucket.\nI added RCPs for the data path.",
     description:
       "How I used SCPs as a ceiling that still holds when IAM is wrong, then paired them with resource control policies after a bucket trusted an account outside the organization.",
     subtitle: "Case study · Cloud Security",
@@ -531,7 +531,7 @@ export const caseStudies: CaseStudy[] = [
     date: "2026-05-20",
     industry: "Financial services",
     outcome:
-      "SCPs as the ceiling that holds when IAM is wrong, plus resource control policies for the data path.",
+      "SCPs cap identity grants.\nRCPs cap the data path.",
     glance: [
       {
         label: "Environment",
@@ -558,11 +558,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The platform team reviewed IAM policies carefully — who can do what inside an account — and treated the organization-level deny as a footnote. Member accounts could still leave the organization. Security services could still be turned off in an account that had drifted. And a migration weekend left AdministratorAccess attached to a deployment role on Monday morning.",
+        text: "The platform team reviewed IAM policies carefully inside each account.\nThey treated the organization-level deny as a footnote.\nMember accounts could still leave the organization.\nSecurity services could still be turned off in an account that had drifted.\nA migration weekend left AdministratorAccess on a deploy role Monday morning.",
       },
       {
         type: "p",
-        text: "The organization needed a ceiling that still held when someone attached a broad IAM policy. It also needed to stop pretending that ceiling was the whole perimeter around the data.",
+        text: "The org needed a ceiling that still held when someone attached broad IAM.\nIt also needed to stop pretending that ceiling was the whole data perimeter.",
       },
       {
         type: "h2",
@@ -571,9 +571,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**SCPs only constrain principals in member accounts.** They don't stop a bucket or KMS key policy from granting access to an account outside the organization.",
-          "**SCPs don't apply to the management account.** Identities there, including that account's root user, sit outside the ceiling. Workloads had been run there \"just for bootstrap.\"",
-          "**A useful guardrail still has to leave a path for the people who operate security tooling.** A blanket deny on CloudTrail, Config, and GuardDuty changes would lock out the team responsible for running them.",
+          "**SCPs only constrain principals in member accounts.**\nThey don't stop a bucket or KMS policy from trusting an outside account.",
+          "**SCPs don't apply to the management account.**\nIdentities there, including root, sit outside the ceiling.\nWorkloads had been run there \"just for bootstrap.\"",
+          "**A useful guardrail still leaves a path for security operators.**\nA blanket deny on CloudTrail, Config, and GuardDuty locks out the team running them.",
         ],
       },
       {
@@ -582,22 +582,22 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Wrote the deny as a ceiling, not a room.** The guardrail SCP kept security logging and detection on: no one in a member account could stop or delete CloudTrail, turn off Config, or disable GuardDuty. It also blocked leaving the organization. An explicit deny in an SCP overrides any allow in a member account, including that account's root user.",
+        text: "**Wrote the deny as a ceiling, not a room.**\nThe guardrail SCP kept security logging and detection on.\nNo one in a member account could stop CloudTrail, Config, or GuardDuty.\nIt also blocked leaving the organization.\nAn explicit SCP deny overrides any allow in a member account, including root.",
       },
       {
         type: "p",
-        text: "**Denied the regions the company doesn't use.** A region deny has to exempt global services such as IAM, Organizations, and CloudFront, which run through a single region, or it breaks them in every account.",
+        text: "**Denied the regions the company doesn't use.**\nA region deny must exempt global services like IAM, Organizations, and CloudFront.\nThey run through a single region, so denying it breaks them in every account.",
       },
       {
         type: "p",
-        text: "**Left a named exception for security operators.** The SCP used an ArnNotLike condition so a SecurityAdmin role could still manage the services the deny was protecting. Everyone else hit the ceiling.",
+        text: "**Left a named exception for security operators.**\nThe SCP used ArnNotLike so SecurityAdmin could manage protected services.\nEveryone else hit the ceiling.",
       },
       {
         type: "code",
         caption: "SCP — SecurityAdmin exception",
         changedLines: [5],
         changedNote:
-          "marks the named role that can still operate logging. Everyone else hits the deny.",
+          "marks the named role that can still operate logging.\nEveryone else hits the deny.",
         code: `{
   "Condition": {
     "ArnNotLike": {
@@ -609,7 +609,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Paired SCPs with resource control policies on data accounts.** After we found a migration bucket that trusted an account outside the organization, I added RCPs so resource policies on supported services couldn't grant access to principals outside the organization.",
+        text: "**Paired SCPs with resource control policies on data accounts.**\nWe found a migration bucket that trusted an account outside the organization.\nI added RCPs on supported services to block grants to external principals.",
       },
       {
         type: "code",
@@ -627,7 +627,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Moved bootstrap work out of the management account.** SCPs and RCPs don't apply to the management account, so anything that looked like a workload came out of it.",
+        text: "**Moved bootstrap work out of the management account.**\nSCPs and RCPs don't apply there, so anything like a workload came out.",
       },
       {
         type: "h2",
@@ -636,9 +636,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**The weekend admin grant was still attached.** The SCP had done its job: the role couldn't stop CloudTrail or leave the org. But it could read any bucket in the account whose own policy didn't block it, because SCPs are guardrails, not a list of every sensitive read.",
-          "**A bucket policy from the same migration trusted an external account.** The SCP never saw that grant. Identity policies constrain principals you own. Resource policies can invite principals you don't.",
-          "**The management account had more than break-glass in it.** Two CI roles and a leftover sandbox had been created there because it was convenient.",
+          "**The weekend admin grant was still attached.**\nThe SCP held: the role couldn't stop CloudTrail or leave the org.\nIt could still read any bucket whose policy didn't block it.\nSCPs are guardrails, not a list of every sensitive read.",
+          "**A migration bucket policy trusted an external account.**\nThe SCP never saw that grant.\nIdentity policies constrain principals you own.\nResource policies can invite principals you don't.",
+          "**The management account had more than break-glass in it.**\nTwo CI roles and a leftover sandbox had been created there for convenience.",
         ],
       },
       {
@@ -648,10 +648,10 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**Leave-org, security-tooling, and region denials applied to every member account**, with a documented SecurityAdmin exception.",
-          "**RCPs landed on the accounts that hold customer data**, so a bucket policy can no longer quietly grant access outside the organization.",
-          "**The AdministratorAccess grant came off the deployment role**, and the IAM review started treating the SCP as the first read, not the last.",
-          "**Leadership had a one-page picture of the data perimeter:** SCPs for identities, RCPs for resources, and a clear note that the management account is outside both.",
+          "**Leave-org, security-tooling, and region denials applied to every member account.**\nA documented SecurityAdmin exception stayed in place.",
+          "**RCPs landed on the accounts that hold customer data.**\nA bucket policy can no longer quietly grant access outside the org.",
+          "**The AdministratorAccess grant came off the deployment role.**\nIAM review started treating the SCP as the first read, not the last.",
+          "**Leadership got a one-page picture of the data perimeter.**\nSCPs cover identities, RCPs cover resources, and the management account sits outside.",
         ],
       },
       {
@@ -660,11 +660,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Inventory resource policies in the same week as SCPs.** We found the trusted-outside-account bucket after the identity guardrails were already in review. The data-perimeter model treats those as a set.",
+        text: "**Inventory resource policies in the same week as SCPs.**\nWe found the external bucket after identity guardrails were already in review.\nThe data-perimeter model treats those as a set.",
       },
       {
         type: "p",
-        text: "**Test the SecurityAdmin exception in a non-prod account first.** A deny that locks your own security team out of logging is worse than no deny. The exception is part of the design, not a hotfix.",
+        text: "**Test the SecurityAdmin exception in a non-prod account first.**\nA deny that locks your own security team out of logging is worse than no deny.\nThe exception is part of the design, not a hotfix.",
       },
       {
         type: "h2",
@@ -676,12 +676,12 @@ export const caseStudies: CaseStudy[] = [
           {
             href: "/articles/scp-deny-is-the-perimeter/",
             label: "The Deny Is the Perimeter",
-            note: "why the org-level deny is the ceiling, and why it still needs RCPs.",
+            note: "why org-level deny is the ceiling, and why it needs RCPs.",
           },
           {
             href: "/articles/azure-owner-means-root/",
             label: "Owner Means Root",
-            note: "the Azure version of standing privilege that outlives the incident.",
+            note: "the Azure version of standing privilege that outlives an incident.",
           },
         ],
       },
@@ -691,7 +691,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "the-owners-who-were-not-people",
     title: "The Owners Who Were Not People",
     excerpt:
-      "A tenant-wide inventory of standing Owner and User Access Administrator found four assignments on one subscription. Three of them were not people. PIM could cover the human. It could not cover the pipeline, the vendor identity, or the Global Administrator setting left on from a cleanup.",
+      "One subscription had four Owners.\nThree of them were not people.\nPIM could cover the human.\nIt could not cover the rest.",
     description:
       "How I inventoried standing Azure Owner across an Entra tenant, left MS-PIM alone, and moved humans to PIM while tightening the identities PIM cannot cover.",
     subtitle: "Case study · Cloud Security",
@@ -701,7 +701,7 @@ export const caseStudies: CaseStudy[] = [
     date: "2026-08-18",
     industry: "Manufacturing",
     outcome:
-      "Standing human Owner went to zero on production subscriptions; pipelines moved off Owner onto federated identities.",
+      "Standing human Owner hit zero.\nPipelines moved to federation.",
     glance: [
       {
         label: "Environment",
@@ -728,11 +728,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Owner looks like just another Azure role. At a subscription it is root for everything underneath it, including the right to grant roles to anyone else. User Access Administrator cannot change those resources directly. It can assign itself Owner. So it is Owner with one extra step.",
+        text: "Owner looks like just another Azure role.\nAt a subscription it is root for everything underneath it.\nThat includes the right to grant roles to anyone else.\nUser Access Administrator cannot change those resources directly.\nIt can assign itself Owner.\nSo it is Owner with one extra step.",
       },
       {
         type: "p",
-        text: "The tenant had standing assignments of both: access that was on all the time, with no request and no expiry. Nobody had a complete list. A command that only covered one subscription had been treated as the inventory.",
+        text: "The tenant had standing assignments of both: always on, no request, no expiry.\nNobody had a complete list.\nA command covering one subscription had been treated as the inventory.",
       },
       {
         type: "h2",
@@ -741,9 +741,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**PIM is the right shape for people and the wrong shape for pipelines.** You cannot make a service principal or managed identity eligible for an Azure role. They cannot complete an activation flow.",
-          "**Root depends on scope.** Owner on a resource group is root for that group. Owner at the tenant root management group is root for all of Azure. Saying \"Owner means root\" without the scope misses the assignment that actually matters.",
-          "**A naive tenant-root query looks clean and is wrong.** Listing assignments at scope \"/\" only works if elevate access is already on. For everyone else it errors or returns nothing, which looks like no root assignments.",
+          "**PIM fits people, not pipelines.**\nYou cannot make a service principal or managed identity eligible for an Azure role.\nThey cannot complete an activation flow.",
+          "**Root depends on scope.**\nOwner on a resource group is root for that group.\nOwner at the tenant root management group is root for all of Azure.\nSaying \"Owner means root\" without scope misses the assignment that matters.",
+          "**A naive tenant-root query looks clean and is wrong.**\nListing assignments at scope \"/\" only works if elevate access is already on.\nFor everyone else it errors or returns nothing, looking like zero root grants.",
         ],
       },
       {
@@ -752,7 +752,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Inventoried every Enabled subscription in the tenant.** I looped az account list filtered to this tenant and Enabled subscriptions, then listed Owner and User Access Administrator with --all and --include-inherited. That surfaces assignments inherited from management groups without querying tenant root.",
+        text: "**Inventoried every Enabled subscription in the tenant.**\nI looped az account list filtered to this tenant and Enabled subscriptions.\nThen I listed Owner and User Access Administrator with --all and --include-inherited.\nThat surfaces management-group grants without querying tenant root.",
       },
       {
         type: "code",
@@ -765,19 +765,19 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Left MS-PIM alone.** Microsoft's MS-PIM service principal holds User Access Administrator so Privileged Identity Management can manage Azure resource roles. Deleting that assignment would have broken PIM. Confirm the display name before you treat a service principal as a finding.",
+        text: "**Left MS-PIM alone.**\nMicrosoft's MS-PIM service principal holds User Access Administrator.\nThat lets Privileged Identity Management manage Azure resource roles.\nDeleting that assignment would have broken PIM.\nConfirm the display name before you treat a service principal as a finding.",
       },
       {
         type: "p",
-        text: "**Moved humans to just-in-time.** Standing Owner for people became PIM-eligible assignments with approval, an audit trail, and phishing-resistant MFA.",
+        text: "**Moved humans to just-in-time.**\nStanding Owner for people became PIM-eligible assignments.\nActivations now require approval, an audit trail, and phishing-resistant MFA.",
       },
       {
         type: "p",
-        text: "**Treated workload identities as a different control.** Pipeline service principals moved off client secrets onto workload identity federation, with a narrower role than Owner. Vendor Lighthouse grants were scoped and time-boxed instead of standing.",
+        text: "**Treated workload identities as a different control.**\nPipeline service principals moved off client secrets onto workload identity federation.\nThey also dropped to a narrower role than Owner.\nVendor Lighthouse grants were scoped and time-boxed instead of standing.",
       },
       {
         type: "p",
-        text: "**Turned off leftover elevate access.** A Global Administrator had flipped \"Access management for Azure resources\" to Yes during a tenant cleanup and never flipped it back. That setting is Owner for the whole tenant for as long as it stays on.",
+        text: "**Turned off leftover elevate access.**\nA Global Admin flipped \"Access management for Azure resources\" to Yes during cleanup.\nThey never flipped it back.\nThat setting is Owner for the whole tenant for as long as it stays on.",
       },
       {
         type: "h2",
@@ -786,9 +786,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**Four standing Owners on a single subscription:** a platform engineer from an outage two years ago, a vendor deployment identity, a pipeline service principal with a secret in a variable group, and a Global Administrator with elevate access still on.",
-          "**Three of the four were not people.** PIM could cover one of them. The other three needed a different control.",
-          "**Lighthouse grants from a prior managed-service engagement** still had Owner at subscription scope after the engagement ended.",
+          "**Four standing Owners sat on a single subscription.**\nOne was a platform engineer from an outage two years ago.\nTwo more were a vendor deployment identity and a pipeline with a stored secret.\nThe fourth was a Global Administrator with elevate access still on.",
+          "**Three of the four were not people.**\nPIM could cover one of them.\nThe other three needed a different control.",
+          "**Old Lighthouse grants still held subscription Owner.**\nThey outlived a prior managed-service engagement.",
         ],
       },
       {
@@ -798,10 +798,10 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "ul",
         items: [
-          "**Standing human Owner went to zero** on production subscriptions. Activations now go through PIM.",
-          "**Pipeline identities dropped from Owner to a scoped deployment role** and authenticated with federation instead of a stored secret.",
-          "**The elevate-access setting was turned off**, and sign-in to the break-glass path is monitored.",
-          "**The inventory script became a recurring control**, not a one-off cleanup. New standing Owner in an Enabled subscription shows up the next run.",
+          "**Standing human Owner went to zero on production subscriptions.**\nActivations now go through PIM.",
+          "**Pipeline identities dropped from Owner to a scoped deployment role.**\nThey now authenticate with federation instead of a stored secret.",
+          "**The elevate-access setting was turned off.**\nSign-in to the break-glass path is monitored.",
+          "**The inventory script became a recurring control, not a one-off cleanup.**\nNew standing Owner in an Enabled subscription shows up on the next run.",
         ],
       },
       {
@@ -810,11 +810,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "**Start with the identities PIM cannot cover.** The human Owner was the easy conversation. The pipeline and the vendor grant were the ones that still had standing root after the first cleanup pass.",
+        text: "**Start with the identities PIM cannot cover.**\nThe human Owner was the easy conversation.\nThe pipeline and vendor grant still held standing root after the first pass.",
       },
       {
         type: "p",
-        text: "**Document MS-PIM before the first removal.** Someone will flag that User Access Administrator service principal. If you have not already written down why it exists, it gets deleted in the same sweep as the real findings.",
+        text: "**Document MS-PIM before the first removal.**\nSomeone will flag that User Access Administrator service principal.\nWithout written context, it gets deleted alongside the real findings.",
       },
       {
         type: "h2",
@@ -826,12 +826,12 @@ export const caseStudies: CaseStudy[] = [
           {
             href: "/articles/azure-owner-means-root/",
             label: "Owner Means Root",
-            note: "the full write-up on standing Owner, PIM gaps, and the identities PIM cannot cover.",
+            note: "standing Owner, PIM gaps, and non-human identities.",
           },
           {
             href: "/articles/scp-deny-is-the-perimeter/",
             label: "The Deny Is the Perimeter",
-            note: "the AWS version of a ceiling that still holds when a standing grant appears.",
+            note: "the AWS ceiling that holds when a standing grant appears.",
           },
         ],
       },

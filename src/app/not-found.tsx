@@ -8,7 +8,7 @@ export default function NotFound() {
       <PageHeaderBand
         label="404"
         title="That page is not in the repo."
-        subline="It may have moved, or it never shipped. The articles index is the safest next hop."
+        subline={"It may have moved, or it never shipped.\nThe articles index is the safest next hop."}
       >
         <div className="mt-8">
           <Link

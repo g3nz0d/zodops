@@ -129,7 +129,7 @@ export default function CasesPage() {
                       <h2 className="mt-3 text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink sm:text-[28px]">
                         {study.title}
                       </h2>
-                      <p className="mt-3.5 max-w-[560px] flex-1 text-[16px] leading-[1.6] text-body sm:text-[17px]">
+                      <p className="prose-lines mt-3.5 max-w-[560px] flex-1 text-[16px] leading-[1.6] text-body sm:text-[17px]">
                         {study.excerpt}
                       </p>
                       <span className="mt-7 inline-block text-[15px] font-semibold text-brand">
@@ -155,7 +155,7 @@ export default function CasesPage() {
                         <p className="text-[12px] font-bold tracking-[0.06em] text-brand uppercase">
                           OUTCOME
                         </p>
-                        <p className="mt-1.5 text-[15px] leading-[1.45] font-semibold text-ink">
+                        <p className="prose-lines mt-1.5 text-[15px] leading-[1.45] font-semibold text-ink">
                           {study.outcome}
                         </p>
                       </div>

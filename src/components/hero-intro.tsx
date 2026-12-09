@@ -19,14 +19,8 @@ export function HeroIntro() {
 
       <h1 className={heroH1ClassName}>Zodi Tagedini</h1>
 
-      <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
-        <span className="block">
-          Thirteen years securing cloud and data for enterprises.
-        </span>
-        <span className="mt-1 block">
-          Now I write about securing what AI agents can reach —
-          implementation-level, verified, no slideware.
-        </span>
+      <p className="prose-lines mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+        {"Thirteen years securing cloud and data for enterprises.\nNow I write about securing what AI agents can reach.\nImplementation-level, verified, no slideware."}
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -81,8 +75,8 @@ export function AgentScannerCard() {
         <h2 className="mt-3 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-white">
           Agent config scanner
         </h2>
-        <p className="mt-2 text-[15px] leading-[1.55] text-muted-on-dark">
-          Finds risky MCP and AI-agent configs without ever running them.
+        <p className="prose-lines mt-2 text-[15px] leading-[1.55] text-muted-on-dark">
+          {"Finds risky MCP and AI-agent configs.\nNever runs them."}
         </p>
       </div>
 
@@ -109,13 +103,12 @@ export function AgentScannerCard() {
         </div>
 
         <div className="mt-5 border-t border-white/[0.08] pt-4">
-          <p className="text-[13px] leading-[1.55] text-muted-on-dark">
-            <span className="font-semibold text-label-on-dark">Coming:</span>{" "}
-            AI explanations and fixes, poisoned-tool detection, and
-            cross-server leak paths.
+          <p className="prose-lines text-[13px] leading-[1.55] text-muted-on-dark">
+            <span className="font-semibold text-label-on-dark">Coming:</span>
+            {" AI explanations and fixes.\nPoisoned-tool detection.\nCross-server leak paths."}
           </p>
-          <p className="mt-2.5 font-mono text-[11px] leading-[1.5] text-[#6B7280] italic">
-            Example output. Checks may change before launch.
+          <p className="prose-lines mt-2.5 font-mono text-[11px] leading-[1.5] text-[#6B7280] italic">
+            {"Example output.\nChecks may change before launch."}
           </p>
         </div>
       </div>

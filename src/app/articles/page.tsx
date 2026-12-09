@@ -39,7 +39,7 @@ export default function ArticlesPage() {
               <h2 className="mt-2 text-[20px] leading-tight font-semibold tracking-[-0.015em] text-white lg:text-[clamp(14px,1.38vw,21px)] lg:whitespace-nowrap">
                 {latest.title}
               </h2>
-              <p className="mt-2 text-[15px] leading-[1.55] text-muted-on-dark">
+              <p className="prose-lines mt-2 text-[15px] leading-[1.55] text-muted-on-dark">
                 {firstSentence(latest.excerpt)}
               </p>
               <div className="mt-6">
@@ -59,10 +59,10 @@ export default function ArticlesPage() {
         <Container>
           <Suspense
             fallback={
-              <p className="text-body">
+              <p className="prose-lines text-body">
                 {publishedArticles.length > 0
                   ? "Loading articles…"
-                  : "First essays are in progress. Check back soon."}
+                  : "First essays are in progress.\nCheck back soon."}
               </p>
             }
           >

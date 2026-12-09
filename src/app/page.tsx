@@ -56,7 +56,7 @@ export default function HomePage() {
                       <h3 className="mt-3 text-[21px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink">
                         {article.title}
                       </h3>
-                      <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-body">
+                      <p className="prose-lines mt-3 flex-1 text-[15px] leading-[1.6] text-body">
                         {firstSentence(article.excerpt)}
                       </p>
                       <span className="mt-6 text-[14px] font-semibold text-brand">
@@ -68,8 +68,8 @@ export default function HomePage() {
               })}
             </div>
           ) : (
-            <p className="mt-10 text-body">
-              First essays are in progress. Check back soon.
+            <p className="prose-lines mt-10 text-body">
+              {"First essays are in progress.\nCheck back soon."}
             </p>
           )}
         </Container>
@@ -86,7 +86,7 @@ export default function HomePage() {
                 <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-ink">
                   Case studies
                 </h2>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-body">
+                <p className="prose-lines mt-1.5 text-[15px] leading-relaxed text-body">
                   What I found, what I fixed, what changed.
                 </p>
               </div>
@@ -106,7 +106,7 @@ export default function HomePage() {
                 <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-ink">
                   Config teardowns
                 </h2>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-body">
+                <p className="prose-lines mt-1.5 text-[15px] leading-relaxed text-body">
                   Real configs, taken apart line by line.
                 </p>
               </div>
@@ -124,7 +124,7 @@ export default function HomePage() {
       <CtaBanner
         label="Open to new roles"
         heading="Building something bold in agent security?"
-        description="I'm looking for a team building what's next. Let's talk shop."
+        description={"I'm looking for a team building what's next.\nLet's talk shop."}
       />
     </>
   )

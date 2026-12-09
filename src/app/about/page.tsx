@@ -50,11 +50,8 @@ export default function AboutPage() {
                 Securing what AI agents can reach.
               </h1>
 
-              <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
-                <span className="block">Hi - I&apos;m Zodi.</span>
-                <span className="block">Enterprise Security Architect.</span>
-                <span className="block">Military veteran.</span>
-                <span className="block">San Diegan.</span>
+              <p className="prose-lines mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+                {"Hi - I'm Zodi.\nEnterprise Security Architect.\nMilitary veteran.\nSan Diegan."}
               </p>
 
               <div className="mt-8 flex flex-wrap items-start gap-x-10 gap-y-5 xl:gap-x-12">
@@ -126,38 +123,21 @@ export default function AboutPage() {
                 down.
               </p>
 
-              <div className="space-y-7 text-[17px] leading-[1.75] text-prose">
+              <div className="prose-lines space-y-7 text-[17px] leading-[1.75] text-prose">
                 <p>
-                  For 13 years I&rsquo;ve built security controls that have to
-                  work in the real world, not just on a whiteboard.
+                  {"For 13 years I’ve built security controls for the real world.\nNot just for a whiteboard."}
                 </p>
                 <p>
-                  Most of that time has been spent inside enterprise cloud,
-                  DevOps, container, and data-protection programs, where the
-                  stakes cut both ways. A bad control slows thousands of
-                  engineers. A missing one exposes everything they ship. The
-                  craft is finding the line that protects the business without
-                  getting in its way.
+                  {"Most of that time was in enterprise cloud, DevOps, container, and data programs.\nThe stakes cut both ways.\nA bad control slows thousands of engineers.\nA missing one exposes everything they ship.\nThe craft is protecting the business without getting in its way."}
                 </p>
                 <p>
-                  Today that same problem has a new shape. Agents read your
-                  data, call your tools, and act with credentials of their own.
-                  The question is no longer just who has access&hellip;it&rsquo;s
-                  what an agent can do with it. That&rsquo;s where I spend my
-                  time now: agent permissions, tool and MCP trust, and keeping
-                  sensitive data from flowing where it shouldn&rsquo;t.
+                  {"Today that same problem has a new shape.\nAgents read your data, call tools, and act with their own credentials.\nThe question is no longer just who has access.\nIt’s what an agent can do with it.\nThat’s where I spend my time now: agent permissions and tool and MCP trust.\nAnd keeping sensitive data from flowing where it shouldn’t."}
                 </p>
                 <p>
-                  ZodOps is my working notebook. Inside are write-ups on image
-                  provenance, IAM graphs, admission policy, DSPM, DLP, and agent
-                  security. Each one aims to be practical enough to use and
-                  specific enough to build on. My rule of thumb: if a design
-                  can&rsquo;t be committed to a repo, it isn&rsquo;t finished.
+                  {"ZodOps is my working notebook.\nInside are write-ups on image provenance, IAM graphs, and admission policy.\nThey also cover DSPM, DLP, and agent security.\nEach one aims to be practical enough to use and specific enough to build on.\nMy rule of thumb: if a design can’t be committed to a repo, it isn’t finished."}
                 </p>
                 <p>
-                  If you&rsquo;re building in agent or data security, or
-                  wrestling with a control that keeps getting bypassed,
-                  I&rsquo;d love to hear about it.
+                  {"Building in agent or data security?\nWrestling with a control that keeps getting bypassed?\nI’d love to hear about it."}
                 </p>
                 <p>Ping me and let&rsquo;s talk shop.</p>
               </div>
@@ -188,7 +168,7 @@ export default function AboutPage() {
 
       <CtaBanner
         heading="Building in agent or data security?"
-        description="Or wrestling with a control that keeps getting bypassed? Let's talk shop."
+        description={"Or wrestling with a control that keeps getting bypassed?\nLet's talk shop."}
       />
     </>
   )

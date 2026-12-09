@@ -74,11 +74,11 @@ export default function AnatomyPage() {
               </div>
 
               <div className="pt-6">
-                <p className="text-[15px] leading-[1.55] text-muted-on-dark">
+                <p className="prose-lines text-[15px] leading-[1.55] text-muted-on-dark">
                   <span className="font-semibold text-[#FF7A7A]">
                     The miss:
-                  </span>{" "}
-                  the agent reads the tenant, not the site the user opened.
+                  </span>
+                  {"\nThe agent reads the tenant.\nNot the site the user opened."}
                 </p>
                 <div className="mt-5">
                   <Link
@@ -131,14 +131,15 @@ export default function AnatomyPage() {
                         <h2 className="mt-2.5 text-[22px] leading-[1.25] font-semibold tracking-[-0.015em] text-ink">
                           {item.title}
                         </h2>
-                        <p className="mt-3 flex-1 whitespace-pre-line text-[16px] leading-[1.6] text-body">
+                        <p className="prose-lines mt-3 flex-1 text-[16px] leading-[1.6] text-body">
                           {item.excerpt}
                         </p>
                         {miss ? (
-                          <p className="mt-6 border-t border-line pt-4 text-[14px] leading-[1.55] text-body">
+                          <p className="prose-lines mt-6 border-t border-line pt-4 text-[14px] leading-[1.55] text-body">
                             <span className="font-bold text-[#B42318]">
                               The miss:
-                            </span>{" "}
+                            </span>
+                            {"\n"}
                             <InlineCopy text={miss.value} />
                           </p>
                         ) : null}
@@ -149,8 +150,8 @@ export default function AnatomyPage() {
               })}
             </div>
           ) : (
-            <p className="text-body">
-              First teardowns are in progress. Check back soon.
+            <p className="prose-lines text-body">
+              {"First teardowns are in progress.\nCheck back soon."}
             </p>
           )}
         </Container>

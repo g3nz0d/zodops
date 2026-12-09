@@ -7,6 +7,7 @@ import { CaseStudyCard } from "@/components/case-study-card"
 import { Container } from "@/components/container"
 import { PageHeaderBand } from "@/components/header-band"
 import { articlesByTopic, getTopic, topicSlugs } from "@/lib/content"
+import { collapseWhitespace } from "@/lib/utils"
 import { casesByTopic } from "@/lib/work"
 
 type Props = PageProps<"/tech/[slug]">
@@ -24,7 +25,7 @@ export async function generateMetadata({
     return {}
   }
   return {
-    description: topic.longDescription,
+    description: collapseWhitespace(topic.longDescription),
   }
 }
 
@@ -61,8 +62,8 @@ export default async function TopicPage({ params }: Props) {
               Articles on {topic.name}
             </h2>
             {posts.length === 0 ? (
-              <p className="mt-10 text-body">
-                First articles in progress. Check back soon.
+              <p className="prose-lines mt-10 text-body">
+                {"First articles in progress.\nCheck back soon."}
               </p>
             ) : (
               <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">

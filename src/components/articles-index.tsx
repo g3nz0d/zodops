@@ -99,7 +99,7 @@ export function ArticlesIndex() {
                   <h2 className="text-[21px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-brand">
                     {article.title}
                   </h2>
-                  <p className="mt-1.5 text-[16px] leading-[1.6] text-body">
+                  <p className="prose-lines mt-1.5 text-[16px] leading-[1.6] text-body">
                     {firstSentence(article.excerpt)}
                   </p>
                 </div>
@@ -112,13 +112,13 @@ export function ArticlesIndex() {
           })}
         </div>
       ) : (
-        <p className="mt-10 text-body">
-          No articles in this topic yet. Check back soon.
+        <p className="prose-lines mt-10 text-body">
+          {"No articles in this topic yet.\nCheck back soon."}
         </p>
       )}
 
       <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[18px] border border-line bg-surface px-7 py-6 sm:flex-row sm:items-center">
-        <p className="text-[15px] leading-relaxed text-body">
+        <p className="prose-lines text-[15px] leading-relaxed text-body">
           Get new articles in your feed reader.
         </p>
         <a
