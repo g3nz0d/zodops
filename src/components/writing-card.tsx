@@ -13,7 +13,7 @@ export const writingCardTitleClassName =
   "mt-3 text-[20px] leading-snug font-semibold tracking-[-0.015em] text-ink"
 
 export const writingCardExcerptClassName =
-  "mt-3 flex-1 text-[15px] leading-relaxed text-body"
+  "prose-lines mt-3 flex-1 text-[15px] leading-relaxed text-body"
 
 export const writingCardMetaClassName =
   "mt-3 text-[13px] text-meta"

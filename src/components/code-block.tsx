@@ -15,7 +15,7 @@ export function CodeBlock({
   return (
     <div>
       {changed.size > 0 ? (
-        <p className="mb-2 text-[14px] leading-relaxed text-meta">
+        <p className="prose-lines mb-2 text-[14px] leading-relaxed text-meta">
           <span className="font-medium text-[#ED7014]">Orange</span>{" "}
           {changedNote ?? "marks what changed from the config above."}
         </p>

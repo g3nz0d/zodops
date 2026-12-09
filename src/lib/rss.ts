@@ -4,6 +4,7 @@ import {
 } from "@/lib/anatomy"
 import { publishedArticles, topicBySlug } from "@/lib/content"
 import { site } from "@/lib/site"
+import { collapseWhitespace } from "@/lib/utils"
 import { publishedCaseStudies, primaryTopic } from "@/lib/work"
 
 const BASE_URL = "https://zodops.io"
@@ -30,7 +31,7 @@ export function buildRssFeed(): string {
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${pubDate}</pubDate>
       <category>${escapeXml(topic.label)}</category>
-      <description>${escapeXml(article.excerpt)}</description>
+      <description>${escapeXml(collapseWhitespace(article.excerpt))}</description>
     </item>`,
     }
   })
@@ -48,7 +49,7 @@ export function buildRssFeed(): string {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>${pubDate}
       <category>${escapeXml(topic.label)}</category>
-      <description>${escapeXml(study.excerpt)}</description>
+      <description>${escapeXml(collapseWhitespace(study.excerpt))}</description>
     </item>`,
     }
   })
@@ -64,7 +65,7 @@ export function buildRssFeed(): string {
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${pubDate}</pubDate>
       <category>${escapeXml(anatomyStackLabel[item.stack])}</category>
-      <description>${escapeXml(item.excerpt)}</description>
+      <description>${escapeXml(collapseWhitespace(item.excerpt))}</description>
     </item>`,
     }
   })
@@ -83,7 +84,7 @@ export function buildRssFeed(): string {
   <channel>
     <title>${escapeXml(site.name)}</title>
     <link>${BASE_URL}/</link>
-    <description>${escapeXml(site.description)}</description>
+    <description>${escapeXml(collapseWhitespace(site.description))}</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${BASE_URL}/rss.xml" rel="self" type="application/rss+xml"/>

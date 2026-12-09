@@ -7,7 +7,8 @@
     "build": "node scripts/check-placeholders.mjs && next build",
     "start": "serve out -l tcp://0.0.0.0:43123",
     "lint": "eslint",
-    "check:placeholders": "node scripts/check-placeholders.mjs"
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:lines": "node scripts/check-lines.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

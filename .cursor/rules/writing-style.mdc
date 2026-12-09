@@ -1,0 +1,5 @@
+---
+alwaysApply: true
+---
+
+All site prose: one sentence per line. Every line must fit on one line at 1280px with no wrapping. Split long sentences into shorter ones. Never rely on text wrapping.

@@ -23,6 +23,7 @@ import {
 } from "@/lib/anatomy"
 import { formatDate } from "@/lib/content"
 import { site } from "@/lib/site"
+import { collapseWhitespace } from "@/lib/utils"
 
 type Props = PageProps<"/anatomy/[slug]">
 
@@ -39,7 +40,7 @@ export async function generateMetadata({
     return {}
   }
   const title = `${item.title} · ZodOps`
-  const description = item.description
+  const description = collapseWhitespace(item.description)
   return {
     title,
     description,
@@ -86,7 +87,7 @@ export default async function AnatomyDetailPage({ params }: Props) {
 
               <h1 className={heroH1ClassName}>{item.title}</h1>
 
-              <p className="mt-6 max-w-[640px] whitespace-pre-line text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+              <p className="prose-lines mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 {item.excerpt}
               </p>
             </div>
@@ -179,7 +180,7 @@ export default async function AnatomyDetailPage({ params }: Props) {
                   <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
                     Sources
                   </h2>
-                  <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
+                  <ul className="prose-lines mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
                     {item.sources.map((source) => (
                       <li key={source.href} className="list-none">
                         <a

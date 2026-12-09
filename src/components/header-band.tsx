@@ -61,7 +61,7 @@ export function PageHeaderBand({
       {subline ? (
         <p
           className={cn(
-            "mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]",
+            "prose-lines mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]",
             sublineClassName
           )}
         >

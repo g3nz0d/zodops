@@ -292,3 +292,7 @@
     overflow-wrap: anywhere;
   }
 }
+
+.prose-lines {
+  white-space: pre-line;
+}

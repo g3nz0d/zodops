@@ -16,6 +16,7 @@ import {
 import { RelatedLinks } from "@/components/related-links"
 import { formatDate, slugifyHeading } from "@/lib/content"
 import { site } from "@/lib/site"
+import { collapseWhitespace } from "@/lib/utils"
 import {
   canViewCaseStudy,
   caseStudies,
@@ -38,7 +39,7 @@ export async function generateMetadata({
     return {}
   }
   const title = `${study.title} · ZodOps`
-  const description = study.description
+  const description = collapseWhitespace(study.description)
   return {
     title,
     description,
@@ -100,7 +101,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 {study.title}
               </h1>
 
-              <p className="mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+              <p className="prose-lines mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 {study.excerpt}
               </p>
             </div>

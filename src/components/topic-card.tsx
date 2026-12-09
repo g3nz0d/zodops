@@ -32,7 +32,7 @@ export function TopicCard({
           <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             {topic.name}
           </h3>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-body">
+          <p className="prose-lines mt-3 max-w-xl text-[15px] leading-relaxed text-body">
             {topic.description}
           </p>
         </div>
@@ -51,7 +51,7 @@ export function TopicCard({
       <h3 className="text-[18px] font-semibold tracking-tight text-ink">
         {topic.name}
       </h3>
-      <p className="mt-2 flex-1 text-[14px] leading-relaxed text-body">
+      <p className="prose-lines mt-2 flex-1 text-[14px] leading-relaxed text-body">
         {topic.description}
       </p>
       <p className="mt-4 text-[14px] font-semibold text-brand">

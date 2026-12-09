@@ -20,6 +20,7 @@ import {
   topicBySlug,
 } from "@/lib/content"
 import { site } from "@/lib/site"
+import { collapseWhitespace } from "@/lib/utils"
 
 type Props = PageProps<"/articles/[slug]">
 
@@ -36,7 +37,7 @@ export async function generateMetadata({
     return {}
   }
   return {
-    description: article.excerpt,
+    description: collapseWhitespace(article.excerpt),
   }
 }
 
@@ -81,7 +82,7 @@ export default async function ArticlePage({ params }: Props) {
                 {article.title}
               </h1>
 
-              <p className="mt-6 max-w-[640px] whitespace-pre-line text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
+              <p className="prose-lines mt-6 max-w-[640px] text-[18px] leading-[1.55] text-muted-on-dark sm:text-[22px]">
                 {article.excerpt}
               </p>
             </div>
@@ -155,7 +156,7 @@ export default async function ArticlePage({ params }: Props) {
                   <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-brand">
                     Sources
                   </h2>
-                  <ul className="mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
+                  <ul className="prose-lines mt-4 space-y-2.5 text-[16px] leading-[1.7] text-prose">
                     {article.sources.map((source) => (
                       <li key={source.href} className="list-none">
                         <a
@@ -185,9 +186,8 @@ export default async function ArticlePage({ params }: Props) {
                   <p className="text-[17px] font-semibold text-ink">
                     Written by Zodi Tagedini
                   </p>
-                  <p className="mt-1 text-[15px] leading-relaxed text-body">
-                    Enterprise security architect and veteran. Thirteen years in
-                    cloud and data security.
+                  <p className="prose-lines mt-1 text-[15px] leading-relaxed text-body">
+                    {"Enterprise security architect and veteran.\nThirteen years in cloud and data security."}
                   </p>
                   <a
                     href={site.linkedin}

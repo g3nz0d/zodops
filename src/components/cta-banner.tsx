@@ -4,7 +4,7 @@ import { site } from "@/lib/site"
 export function CtaBanner({
   label,
   heading = "Building something bold in agent security?",
-  description = "I'm looking for a team building what's next. Let's talk shop.",
+  description = "I'm looking for a team building what's next.\nLet's talk shop.",
 }: {
   label?: string
   heading?: string
@@ -23,7 +23,7 @@ export function CtaBanner({
             <h2 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-white sm:text-[34px]">
               {heading}
             </h2>
-            <p className="mt-3 text-[17px] leading-[1.55] text-muted-on-dark sm:text-[18px]">
+            <p className="prose-lines mt-3 text-[17px] leading-[1.55] text-muted-on-dark sm:text-[18px]">
               {description}
             </p>
           </div>

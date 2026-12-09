@@ -15,7 +15,7 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
           return (
             <p
               key={index}
-              className="text-[17px] leading-[1.75] text-prose"
+              className="prose-lines text-[17px] leading-[1.75] text-prose"
             >
               <InlineText text={block.text} />
             </p>
@@ -42,7 +42,7 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
               className="list-decimal space-y-2 pl-5 text-[17px] leading-[1.75] text-prose"
             >
               {block.items.map((item) => (
-                <li key={item} className="marker:text-brand">
+                <li key={item} className="prose-lines marker:text-brand">
                   <InlineText text={item} />
                 </li>
               ))}
@@ -56,7 +56,7 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
               className="space-y-2 pl-5 text-[17px] leading-[1.75] text-prose"
             >
               {block.items.map((item) => (
-                <li key={item} className="list-disc marker:text-brand">
+                <li key={item} className="prose-lines list-disc marker:text-brand">
                   <InlineText text={item} />
                 </li>
               ))}
@@ -90,7 +90,7 @@ export function CaseStudyBody({ blocks }: { blocks: CaseStudyBlock[] }) {
             className="space-y-3 pl-5 text-[17px] leading-[1.75] text-prose"
           >
             {block.items.map((item) => (
-              <li key={item.href} className="list-disc marker:text-brand">
+              <li key={item.href} className="prose-lines list-disc marker:text-brand">
                 <Link
                   href={item.href}
                   className="font-medium text-brand hover:underline"
