@@ -25,7 +25,7 @@ const aboutLines: TerminalLine[] = [
   { kind: "blank", text: "" },
   { kind: "cmd", text: "$ cat credentials.log" },
   { kind: "ok", text: "+  AWS Certified Cloud Practitioner — AWS" },
-  { kind: "ok", text: "+  Certified DSPM Architect — Cyera" },
+  { kind: "ok", text: "+  Certified DSPM/DLP Architect" },
   { kind: "blank", text: "" },
   { kind: "cmd", text: "$ ls ./currently/" },
   { kind: "out", text: "studying/   CompTIA SecAI+ Certification" },
